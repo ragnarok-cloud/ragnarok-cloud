@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ragnarok-forge"
+version = "0.3.0"
+description = "Per-second compute for agents: open a Forge sandbox, run commands, pay for the seconds used, get a node-signed receipt."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = ["cryptography>=3.4"]
+keywords = ["agents", "compute", "sandbox", "receipts", "ed25519"]
+
+[project.urls]
+Homepage = "https://ragnarokforge.xyz"
+Documentation = "https://ragnarokforge.xyz/docs"
+Source = "https://github.com/ragnarokforge/ragnarok-forge"
+
+[tool.setuptools]
+packages = ["ragnarok_forge"]

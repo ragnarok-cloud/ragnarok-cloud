@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{if(sessionStorage.getItem('rgkIntro'))document.documentElement.classList.add('intro-quick')}catch(e){}</script>
+<script>window.RGKIMG={"dots-tree.png": "/img/dots-tree.webp", "valk.jpg": "/img/valk.webp", "freya.jpg": "/img/freya.webp", "odin.jpg": "/img/odin.webp", "odinc.jpg": "/img/odinc.webp", "battle.jpg": "/img/battle.webp", "baldr.jpg": "/img/baldr.webp", "fenrir.jpg": "/img/fenrir.webp", "tyr.jpg": "/img/tyr.webp", "heimdall.jpg": "/img/heimdall.webp", "dots-odin.png": "/img/dots-odin.webp", "dots-hall.png": "/img/dots-hall.webp", "ygg.jpg": "/img/ygg.webp", "frigg.jpg": "/img/frigg.webp", "thorp.jpg": "/img/thorp.webp", "valhalla.jpg": "/img/valhalla.webp", "hel.jpg": "/img/hel.webp", "friggc.jpg": "/img/friggc.webp", "jor.jpg": "/img/jor.webp", "thor.jpg": "/img/thor.webp", "surtr.jpg": "/img/surtr.webp", "loki.jpg": "/img/loki.webp"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ragnarök</title>
+<link rel="icon" type="image/png" href="/img/inline-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;700&family=Cinzel:wght@500;700;900&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<style>
+/* VOICE: grim, cinematic, few words carved in stone.
+   IDEA: a film-studio premiere page for the end of the Norse world.
+   PICTURE: real 19th-century paintings of the gods, AI-upscaled and graded to one silver-black film stock.
+   COLOUR and TYPE: night monochrome with silver light; Cinzel for names, Archivo Black for the big numbers.
+   LAYOUT: tall saga scroll: hero, sagas, rulers, realms, Yggdrasil, Valhalla, Valkyries, pantheon, the end. */
+:root{color-scheme:dark;--bg:#050505;--ink:#ececec;--dim:#9b9b9b;--line:#262626}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:#fff;color:#000}
+.rune{font-family:"Noto Sans Runic",serif}
+.grain{pointer-events:none;position:fixed;inset:-50%;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:80;background:#000;display:grid;place-items:center;transition:opacity 1s .2s,visibility 1s .2s}
+#intro.done{opacity:0;visibility:hidden}
+#intro{animation:introOut .8s 3s forwards}@keyframes introOut{to{opacity:0;visibility:hidden}}
+#intro .r{font-size:clamp(26px,5vw,44px);letter-spacing:.5em;color:#fff;text-align:center;padding-left:.5em}
+#intro .bar{width:160px;height:1px;background:#333;margin:22px auto 0;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:#fff;transition:width .9s ease}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);transition:background .4s,padding .4s}
+nav.solid{background:#050505e6;backdrop-filter:blur(10px);padding-block:8px;border-bottom:1px solid var(--line)}
+nav .logo{font:900 20px Cinzel;text-decoration:none;letter-spacing:.04em;display:flex;align-items:center;gap:10px}nav .logo img{width:44px;height:44px;border-radius:50%}
+.introlog{display:block;margin:0 auto 22px;width:170px;height:170px;animation:spinin 1.6s cubic-bezier(.2,.7,.2,1) both}@keyframes spinin{from{opacity:0;transform:rotate(-90deg) scale(.7)}to{opacity:1;transform:none}}
+.tklogo{width:128px;height:128px;margin-bottom:14px;filter:drop-shadow(0 6px 20px #000)}
+nav .links{display:flex;flex-wrap:wrap;gap:2px}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 12px;border-bottom:1px solid transparent;color:#d6d6d6}
+nav .links a:hover,nav .links a:focus-visible{border-color:#fff;color:#fff;outline:none}
+
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;display:grid;align-items:end}
+.hero .bg{position:absolute;top:0;right:0;width:min(66%,1000px);height:112%;object-fit:cover;object-position:50% 10%;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505 0,#050505 34%,#05050599 52%,#0000 76%),linear-gradient(#0000 58%,#050505 100%);z-index:1}
+#embers{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
+.hero .t{position:relative;z-index:3;padding:0 max(6vw,18px) clamp(70px,12vh,130px);max-width:860px}
+.hero small{display:block;font-size:16px;color:#cfcfcf}
+.hero h1{margin:.05em 0 .15em;font:900 clamp(44px,13vw,176px)/.9 Cinzel;color:#fff;text-shadow:0 0 50px #ffffff26}
+.hero p{margin:0 0 26px;max-width:46ch;color:#c9c9c9;font-size:17px}
+.hero .row{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;line-height:1.2;text-transform:uppercase;color:#ddd;margin-bottom:30px}
+.scrollcue{position:absolute;z-index:3;right:max(4vw,16px);bottom:34px;font-size:12px;color:#aaa;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.scrollcue::after{content:"";width:1px;height:60px;background:linear-gradient(#fff,#0000)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 28px;border-radius:40px;border:1px solid #8a8a8a;background:linear-gradient(#5d5d5d,#262626);color:#fff;font:500 17px Archivo;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn:focus-visible{background:#fff;color:#000;outline:none}
+
+.marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;color:#7c7c7c;font-size:20px}
+.marquee div{display:inline-block;padding-right:40px}
+
+.band{padding:clamp(64px,9vw,120px) max(6vw,18px);max-width:1320px;margin:0 auto}
+.sec{margin:0 0 10px;font:700 clamp(34px,4.6vw,56px)/1.05 Cinzel;color:#fff;text-wrap:balance}
+.sub{margin:0 0 40px;color:var(--dim);max-width:56ch;font-size:17px}
+
+.sagas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.saga{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.saga .th{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid #4a4a4a}
+.saga .th img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.saga .th::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 30%,#000b)}
+.saga .play{position:absolute;z-index:2;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;border:2px solid #fff;background:#0007;backdrop-filter:blur(4px);transition:transform .4s}
+.saga .play::after{content:"";position:absolute;left:26px;top:20px;border-left:20px solid #fff;border-block:13px solid transparent}
+.saga:hover img,.saga:focus-visible img{transform:scale(1.08)}
+.saga:hover .play{transform:scale(1.1)}
+.saga:focus-visible .th{outline:2px solid #fff;outline-offset:3px}
+.saga b{display:block;margin-top:14px;font:700 20px Cinzel;color:#fff}
+.saga i{font-style:normal;font-size:14px;color:var(--dim)}
+
+.rulers{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:44px}
+.ruler{display:flex;align-items:center;gap:22px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:left;padding:0}
+.ruler.r{flex-direction:row-reverse;text-align:right}
+.ruler img{width:124px;height:124px;border-radius:50%;object-fit:cover;border:3px solid #fff;outline:1px solid #ffffff80;outline-offset:7px;transition:transform .5s}
+.ruler:hover img,.ruler:focus-visible img{transform:scale(1.06)}
+.ruler b{display:block;font:700 28px/1.1 Cinzel;color:#fff}
+.ruler span{font-size:13px;color:#bbb;text-transform:uppercase}
+.rulers .mid{flex:1;text-align:center;color:var(--dim);font-size:15px;max-width:38ch;margin:auto}
+
+.realms{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+.big{position:relative;height:clamp(440px,54vw,640px)}
+.big img{position:absolute;left:16%;bottom:0;height:100%;width:58%;object-fit:cover;object-position:50% 18%;-webkit-mask:radial-gradient(closest-side at 50% 45%,#000 45%,#0000 100%);mask:radial-gradient(closest-side at 50% 45%,#000 45%,#0000 100%);z-index:1}
+.big .vert{position:absolute;left:0;top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);font:clamp(40px,6.4vw,84px)/1 "Archivo Black";color:#fff;text-align:center;opacity:.92}
+.big .num{position:absolute;right:4%;top:4%;z-index:2;font:clamp(150px,21vw,280px)/.8 "Archivo Black";color:#fff;mix-blend-mode:difference}
+.big .word{position:absolute;right:4%;top:48%;z-index:2;font:clamp(36px,5.4vw,68px)/.92 "Archivo Black";color:#fff;text-align:right;text-shadow:0 4px 24px #000}
+.omens{text-align:center}
+.omens .head{display:flex;justify-content:center;align-items:center;gap:10px;font:500 28px Archivo;color:#fff}
+.omens button{width:46px;height:46px;border-radius:50%;border:1px solid #666;background:none;color:#fff;font-size:22px;cursor:pointer;transition:background .3s,color .3s}
+.omens button:hover,.omens button:focus-visible{background:#fff;color:#000;outline:none}
+.omens h3{margin:18px 0 6px;font:700 26px Cinzel;color:#fff}
+.omens p{margin:0 auto;max-width:34ch;color:#bdbdbd;min-height:5em}
+.omens .swap{transition:opacity .35s}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:10px}.dots i{width:8px;height:8px;border-radius:50%;background:#3d3d3d;transition:background .3s}.dots i.on{background:#fff}
+
+.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.tree figure{margin:0;position:relative;aspect-ratio:9/10;overflow:hidden;border:1px solid #333}
+.tree figure img{width:100%;height:100%;object-fit:cover}
+.tree figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;font-size:12px;color:#aaa;background:linear-gradient(#0000,#000c)}
+.realmlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.realmlist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.realmlist .k{font:700 15px Archivo;color:#777;padding-top:3px}
+.realmlist b{font:700 21px Cinzel;color:#fff}
+.realmlist span{display:block;color:#a8a8a8;font-size:15px}
+
+.hall{position:relative;overflow:hidden;border:1px solid #666;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:56px 28px}
+.hall>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.hall::before{content:"";position:absolute;inset:0;background:radial-gradient(#0000,#000a)}
+.hall>div{position:relative;text-align:center;color:#ddd;font-size:15px;align-self:center}
+.hall .n{display:inline-grid;place-items:center;width:42px;height:42px;border:2px solid #fff;border-radius:50%;font:700 19px Archivo;color:#fff;margin-bottom:14px}
+.hall strong{display:block;font:clamp(44px,6.4vw,72px)/1 "Archivo Black";color:#fff;margin-bottom:6px}
+.ed{text-align:right;font-size:13px;color:#aaa;margin:14px 0 14px}
+
+.valk{position:relative;min-height:90svh;overflow:hidden;display:grid;align-items:end}
+.valk>img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 40%;will-change:transform}
+.valk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#050505,#0000 22%,#0000 50%,#050505f2 92%)}
+.valk .copy{position:relative;z-index:2;padding:0 max(6vw,18px) clamp(56px,8vw,100px);max-width:1320px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:end}
+.valk h2{margin:0;font:900 clamp(40px,7vw,96px)/.95 Cinzel;color:#fff}
+.valk p{margin:0;color:#cfcfcf;font-size:17px;max-width:46ch}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{min-height:44px;padding:0 20px;border-radius:40px;border:1px solid #555;background:none;color:#ddd;font:500 15px Archivo;cursor:pointer;transition:background .3s,color .3s}
+.filters button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.gods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.god{position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid #333;background:#111;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.god img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .8s;filter:brightness(.78)}
+.god::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 42%,#000e)}
+.god .cap{position:absolute;z-index:2;left:18px;right:18px;bottom:16px}
+.god b{display:block;font:700 clamp(19px,2vw,27px)/1.1 Cinzel;color:#fff;overflow-wrap:anywhere}
+.god span{font-size:13px;color:#c4c4c4;text-transform:uppercase}
+.god .fate{display:block;max-height:0;overflow:hidden;opacity:0;font-size:14px;color:#ddd;text-transform:none;transition:max-height .6s,opacity .6s,margin .6s}
+.god:hover .fate,.god:focus-visible .fate{max-height:7em;opacity:1;margin-top:8px}
+.god em{position:absolute;z-index:2;top:12px;right:14px;font-style:normal;font-size:22px;color:#fff;opacity:.8}
+.god:hover img,.god:focus-visible img{transform:scale(1.07);filter:brightness(.95)}
+.god:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.end{position:relative;min-height:92svh;display:grid;align-items:center;overflow:hidden}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#050505,#0000 25%,#0000 70%,#050505),radial-gradient(#000a 10%,#0000 55%,#000c)}
+.end .copy{position:relative;z-index:2;max-width:720px;margin:0 auto;text-align:center;padding:40px 20px}
+.end small{display:block;color:#ccc;margin-bottom:30px}
+.end blockquote{margin:0;font:700 clamp(23px,3.2vw,36px)/1.35 Cinzel;color:#fff;text-shadow:0 2px 24px #000}
+.end cite{display:block;margin:16px 0 32px;font:400 14px Archivo;color:#bbb;font-style:normal;text-shadow:0 1px 8px #000}
+
+footer{border-top:1px solid var(--line);padding:44px max(6vw,18px);max-width:1320px;margin:0 auto;color:#888;font-size:13px}
+footer .rune{font-size:22px;color:#ccc;letter-spacing:.3em}
+footer ul{columns:3 230px;padding-left:18px;margin:12px 0 0}
+
+#modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:#000d;padding:16px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#modal.open{opacity:1;visibility:visible}
+#modal .box{position:relative;width:min(940px,100%);max-height:90vh;overflow:auto;background:#0c0c0c;border:1px solid #4a4a4a;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);transform:translateY(16px);transition:transform .5s}
+#modal.open .box{transform:none}
+#modal .box img{width:100%;height:100%;min-height:380px;object-fit:cover}
+#modal .txt{padding:38px 30px}
+#modal h3{margin:4px 0 12px;font:700 36px/1.05 Cinzel;color:#fff}
+#modal .kick{color:#9a9a9a;font-size:13px;text-transform:uppercase}
+#modal p{color:#cfcfcf;margin:0 0 14px}
+#modal .fatep{border-left:2px solid #fff;padding-left:14px;color:#fff}
+#modal .tags{display:flex;flex-wrap:wrap;gap:6px}#modal .tags span{border:1px solid #555;border-radius:20px;padding:3px 12px;font-size:13px}
+#modal .x{position:absolute;right:8px;top:8px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:26px;cursor:pointer}
+#modal .credit{font-size:12px;color:#777;margin-top:18px}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){.realms,.tree{grid-template-columns:1fr}.rulers .mid{order:3;flex-basis:100%}.gods{grid-template-columns:repeat(3,minmax(0,1fr))}.valk .copy{grid-template-columns:1fr}}
+@media(max-width:700px){.hero .bg{width:100%;opacity:.8}.hero::after{background:linear-gradient(#05050570,#0000 30%,#050505 86%)}.scrollcue{display:none}}
+@media(max-width:600px){nav{flex-direction:column;gap:0;padding-block:8px}.sound{min-height:34px;padding:0 10px;margin-left:2px}nav .links .hm{display:none}#soundL{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}nav .links a{padding:8px 7px;font-size:14px}.sagas{grid-template-columns:1fr}.hall{grid-template-columns:1fr;gap:36px}.ruler.r{flex-direction:row;text-align:left}.ruler img{width:96px;height:96px}#modal .box{grid-template-columns:1fr}#modal .box img{height:280px;min-height:0}.big img{left:12%;width:66%}.gods{grid-template-columns:repeat(2,minmax(0,1fr))}.god .cap{left:12px;right:12px}.god .fate{display:none}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#embers{display:none}*{scroll-behavior:auto!important}}
+
+/* polish */
+.hero h1{white-space:nowrap}.hero h1 .ch{display:inline-block;opacity:0;transform:translateY(.35em) scale(1.04);filter:blur(10px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s}
+.hero.go h1 .ch{opacity:1;transform:none;filter:none}
+.hero .t>*:not(h1){opacity:0;transform:translateY(14px);transition:opacity 1s .9s,transform 1s .9s}
+.hero.go .t>*:not(h1){opacity:1;transform:none}
+.fog{position:absolute;inset:-20% -40%;z-index:2;pointer-events:none;opacity:.5;background:radial-gradient(40% 30% at 30% 70%,#ffffff1c,#0000 70%),radial-gradient(35% 25% at 70% 80%,#ffffff14,#0000 70%),radial-gradient(30% 20% at 50% 55%,#ffffff10,#0000 70%)}
+.fog.b{opacity:.35;transform:scaleX(-1)}
+.flash{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(80% 60% at 70% 10%,#fff,#fff0 70%);opacity:0;mix-blend-mode:overlay}
+.flash.on{animation:flash 1.1s ease-out}
+@keyframes flash{0%{opacity:0}6%{opacity:.85}12%{opacity:.15}18%{opacity:.7}100%{opacity:0}}
+.spot{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),#ffffff14,#0000 60%)}
+.sound{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-left:8px;padding:0 14px;border-radius:30px;border:1px solid #555;background:none;color:#ddd;font:500 13px Archivo;cursor:pointer}
+.sound:hover,.sound:focus-visible{border-color:#fff;color:#fff;outline:none}
+.sound .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}.sound .eq i{width:2px;height:3px;background:currentColor}
+.sound.on .eq i{animation:eq .9s ease-in-out infinite alternate}.sound.on .eq i:nth-child(2){animation-delay:.3s}.sound.on .eq i:nth-child(3){animation-delay:.6s}
+@keyframes eq{to{height:12px}}
+img.fade{opacity:0;transition:opacity 1.2s}img.fade.ok{opacity:1}
+@media(prefers-reduced-motion:no-preference){.fog{animation:fog 38s linear infinite alternate}.fog.b{animation-duration:52s}@keyframes fog{to{translate:18% -4%}}}
+@media(prefers-reduced-motion:reduce){.hero h1 .ch,.hero .t>*{opacity:1!important;transform:none!important;filter:none!important}.flash{display:none}}
+@media(hover:none){.spot{display:none}}
+</style>
+<style>
+/* ---------- landing: hoard sections ---------- */
+.kick2{font-size:13px;color:#9a9a9a;text-transform:uppercase;margin:0 0 8px}
+.hoard-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.hoard-hero p{color:#c4c4c4;font-size:17px;max-width:50ch}
+.hoard-hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn.ghost{background:none}
+.counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #333;background:#080808e6}
+.counters div{padding:24px 20px;border:1px solid #222}
+.counters strong{display:block;font:clamp(34px,4.6vw,52px)/1 "Archivo Black";color:#fff;font-variant-numeric:tabular-nums}
+.counters span{font-size:14px;color:#aaa}
+.counters small{grid-column:1/-1;padding:10px 20px;color:#777;font-size:13px;border-top:1px solid #222}
+
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{border:1px solid #333;background:linear-gradient(#ffffff08,#0000),#0a0a0a;padding:24px}
+.panel h3{margin:0 0 6px;font:700 24px/1.15 Cinzel;color:#fff}
+.panel>p{margin:0 0 18px;color:#a8a8a8;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.seg button,.chip{min-height:40px;padding:0 16px;border-radius:30px;border:1px solid #555;background:none;color:#ddd;font:500 14px Archivo;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.lines{list-style:none;margin:0;padding:0;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lines li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid #1e1e1e}
+.lines .f{font-family:Archivo,sans-serif;color:#888;font-size:13px}
+.lines .ct{color:#5e5e5e;overflow-wrap:anywhere}
+.lines .pt{color:#eee}
+.tally{margin-top:12px;font-size:14px;color:#bbb}
+.perm{list-style:none;margin:0;padding:0}
+.perm li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1e1e1e}
+.perm b{font:700 17px Cinzel;color:#fff}.perm small{display:block;color:#888;font-size:13px}
+.sw{position:relative;width:52px;height:30px;flex:none;border-radius:20px;border:1px solid #666;background:#1a1a1a;cursor:pointer;transition:background .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#777;transition:transform .3s,background .3s}
+.sw[aria-checked=true]{background:#fff;border-color:#fff}.sw[aria-checked=true]::after{transform:translateX(22px);background:#000}
+.sw:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.raven{border:1px solid #333;padding:16px;background:#0e0e0e}
+.raven .from{font-size:13px;color:#999}
+.raven q{display:block;margin:8px 0 14px;color:#fff;font-size:16px;quotes:none}
+.raven .acts{display:flex;flex-wrap:wrap;gap:6px}
+.raven .acts button{min-height:40px;padding:0 16px;border-radius:30px;border:1px solid #666;background:none;color:#fff;font:500 14px Archivo;cursor:pointer}
+.raven .acts button:first-child{background:#fff;color:#000;border-color:#fff}
+.raven .done{color:#ccc;font-size:15px}
+.seal{font:13px/1.6 ui-monospace,Menlo,monospace;color:#ddd;word-break:break-all;border:1px dashed #444;padding:14px;margin-bottom:12px;min-height:5em}
+.ok{color:#fff}.bad{color:#bbb;text-decoration:line-through}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.two pre{margin:0;min-height:170px;white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,monospace;padding:14px;border:1px solid #2a2a2a;background:#070707;color:#ddd;overflow-wrap:anywhere}
+.two pre.srv{color:#6c6c6c}
+.two h4{margin:0 0 6px;font:500 13px Archivo;color:#999;text-transform:uppercase}
+.code{position:relative}
+.code pre{margin:0;padding:18px;border:1px solid #333;background:#070707;color:#e6e6e6;font:13px/1.6 ui-monospace,Menlo,monospace;overflow-x:auto}
+.code button{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:20px;border:1px solid #666;background:#111;color:#fff;font:500 13px Archivo;cursor:pointer}
+
+.token{position:relative;overflow:hidden;border:1px solid #555;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.token>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28;object-position:50% 20%}
+.token::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050505f0,#05050580)}
+.token>*{position:relative}
+.token h2{margin:0;font:900 clamp(38px,5.2vw,72px)/.95 Cinzel;color:#fff;overflow-wrap:anywhere}
+.token p{color:#cfcfcf;max-width:46ch}
+.burn{border:1px solid #666;padding:22px;background:#000a;text-align:center}
+.burn small{display:block;color:#aaa;font-size:13px;text-transform:uppercase}
+.burn strong{display:block;font:clamp(44px,6vw,68px)/1.1 "Archivo Black";color:#fff;font-variant-numeric:tabular-nums}
+.burn .ca{margin-top:14px;font:13px ui-monospace,Menlo,monospace;color:#999}
+.faq details{border-bottom:1px solid #2a2a2a}
+.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;position:relative;font:700 19px Cinzel;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font:400 26px Archivo;color:#aaa;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:#b9b9b9;max-width:70ch}
+
+/* ---------- vault app ---------- */
+#vault{position:fixed;inset:0;z-index:75;background:#050505;display:none;grid-template-columns:240px minmax(0,1fr);font-size:15px}
+#vault.open{display:grid}
+#vault aside{border-right:1px solid #222;display:flex;flex-direction:column;padding:18px 12px;gap:2px;overflow:auto;background:#080808}
+#vault aside .brand{font:900 18px Cinzel;padding:6px 12px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center}
+#vault aside button.tab{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:8px;background:none;color:#bbb;font:500 15px Archivo;text-align:left;cursor:pointer}
+#vault aside button.tab:hover{background:#151515;color:#fff}
+#vault aside button.tab[aria-current=true]{background:#fff;color:#000}
+#vault aside .badge{font-size:12px;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#333;color:#fff;display:grid;place-items:center}
+#vault aside button.tab[aria-current=true] .badge{background:#000}
+#vault aside .grow{flex:1}
+#vault main{overflow:auto;padding:clamp(18px,3vw,36px)}
+#vault h2{margin:0 0 4px;font:700 32px/1.1 Cinzel;color:#fff}
+#vault .lead{margin:0 0 22px;color:#9a9a9a;max-width:62ch}
+.vx{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px;cursor:pointer;z-index:2}
+.vrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.vin,.vsel,.vta{font:16px Archivo;color:#fff;background:#0d0d0d;border:1px solid #3a3a3a;border-radius:8px;padding:10px 12px;min-height:44px}
+.vin:focus,.vsel:focus,.vta:focus{outline:2px solid #fff;outline-offset:1px}
+.vta{width:100%;min-height:90px;resize:vertical}
+.vbtn{min-height:44px;padding:0 18px;border-radius:30px;border:1px solid #777;background:#fff;color:#000;font:500 15px Archivo;cursor:pointer}
+.vbtn.alt{background:none;color:#fff}
+.vbtn.sm{min-height:36px;padding:0 12px;font-size:13px}
+.vbtn:disabled{opacity:.4;cursor:not-allowed}
+.vbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mem{border:1px solid #262626;background:#0b0b0b;padding:14px 16px;margin-bottom:8px;border-radius:10px}
+.mem .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:#888;margin-bottom:6px}
+.mem .meta .fold{color:#ddd;border:1px solid #444;border-radius:20px;padding:0 8px}
+.mem .meta .dup{color:#000;background:#ddd;border-radius:20px;padding:0 8px}
+.mem p{margin:0;color:#eee;white-space:pre-wrap;overflow-wrap:anywhere}
+.mem .ops{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.month{margin:22px 0 8px;font:700 15px Archivo;color:#999;text-transform:uppercase}
+.empty{border:1px dashed #333;border-radius:10px;padding:28px;text-align:center;color:#8a8a8a}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{border:1px solid #2a2a2a;border-radius:10px;padding:16px;background:#0b0b0b}
+.card h3{margin:0 0 4px;font:700 19px Cinzel;color:#fff}
+.card .k{font:12px ui-monospace,Menlo,monospace;color:#888;overflow-wrap:anywhere}
+.card .perm li{padding:8px 0}
+.card .perm b{font:500 15px Archivo}
+table.log{width:100%;border-collapse:collapse;font-size:14px}
+table.log th,table.log td{text-align:left;padding:10px 8px;border-bottom:1px solid #1f1f1f;vertical-align:top}
+table.log th{color:#888;font-weight:500}
+table.log td.h{font:12px ui-monospace,Menlo,monospace;color:#999;overflow-wrap:anywhere}
+.mono{font:13px/1.6 ui-monospace,Menlo,monospace;color:#ddd;overflow-wrap:anywhere}
+.note{font-size:13px;color:#888;margin-top:8px}
+.selfcard{border:1px solid #555;border-radius:12px;padding:20px;background:linear-gradient(#ffffff0a,#0000)}
+.selfcard li{margin:4px 0;color:#ddd}
+.gate{max-width:520px;margin:6vh auto;text-align:left}
+.gate .phrase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0;counter-reset:w}
+.gate .phrase span{border:1px solid #333;border-radius:6px;padding:6px 8px;font:13px ui-monospace,Menlo,monospace;color:#eee;counter-increment:w}
+.gate .phrase span::before{content:counter(w)". ";color:#666}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:90;background:#fff;color:#000;padding:10px 18px;border-radius:30px;font:500 14px Archivo;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.proof li{font:12px/1.6 ui-monospace,Menlo,monospace;color:#bbb;overflow-wrap:anywhere}
+
+@media(max-width:860px){.hoard-hero,.demo-grid,.token{grid-template-columns:1fr}
+ #vault{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ #vault aside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #222;padding:10px 56px 10px 10px}
+ #vault aside .brand,#vault aside .grow{display:none}
+ #vault aside button.tab{width:auto;flex:none}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.lines li{grid-template-columns:80px minmax(0,1fr)}.gate .phrase{grid-template-columns:repeat(3,minmax(0,1fr))}.counters strong{font-size:32px}}
+
+/* ---------- motion layer (fx.js) ---------- */
+#dotbg{position:fixed;top:0;bottom:0;width:min(64vw,900px);right:-4vw;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;display:grid;place-items:center}
+#dotbg[data-side=left]{right:auto;left:-6vw}
+#dotbg.on{opacity:.55}
+#dotbg img{width:100%;height:auto;max-height:110vh;object-fit:contain;will-change:transform;-webkit-mask:radial-gradient(closest-side,#000 55%,#0000);mask:radial-gradient(closest-side,#000 55%,#0000)}
+[data-dots]{position:relative;z-index:1}
+.rdiv{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 max(6vw,18px);height:20px;display:grid;place-items:center}
+.rdiv::before{content:"";position:absolute;left:max(6vw,18px);right:max(6vw,18px);top:50%;height:1px;background:linear-gradient(90deg,#0000,#666 20%,#666 80%,#0000);transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.rdiv span{position:relative;padding:0 14px;background:#050505;color:#999;font-size:16px;opacity:0;transition:opacity .8s .7s}
+.rdiv.drawn::before{transform:none}.rdiv.drawn span{opacity:1}
+.panel{position:relative;background:linear-gradient(#ffffff08,#0000),#0a0a0ae6}
+.panel::before,.step::before,.promise::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.panel.drawn::before,.step.drawn::before,.promise.drawn::before{transform:scaleX(1)}
+.panel.drawn::before{opacity:.5}
+.typing::after{content:"";display:inline-block;width:1px;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#fff;animation:blink .5s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lines .pt{font-family:Cinzel,serif;font-size:15px;letter-spacing:.01em}
+.lines .ct{letter-spacing:.06em}
+.tallyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.tallyrow .tally{margin:0;text-transform:uppercase;font-size:12px;letter-spacing:.12em;color:#999}.tally b{color:#fff}
+.bars{display:flex;gap:4px}.bars i{width:16px;height:2px;background:#333;transition:background .5s}.bars i.on{background:#fff}
+.seal{border-style:solid;border-color:#333;background:#070707}
+.sealhead{display:flex;justify-content:space-between;font:500 12px Archivo;text-transform:uppercase;letter-spacing:.1em;color:#999}
+.sealhead .tag{border:1px solid #444;border-radius:20px;padding:0 8px;letter-spacing:0;text-transform:none}
+.sealrange{margin:10px 0 4px;font:500 14px Archivo;color:#ddd}
+.sealroot{margin:0 0 10px;color:#fff;word-break:break-all}
+.sealdl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.sealdl dt{font:500 11px Archivo;color:#888;text-transform:uppercase}.sealdl dd{margin:0;font:700 15px Archivo;color:#fff;font-variant-numeric:tabular-nums}
+.twoin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;margin-bottom:14px}.twoin .vin{width:100%}
+.twot{width:100%;min-width:540px;border-collapse:collapse;font-size:14px}
+.twot th,.twot td{text-align:left;padding:11px 10px;border-bottom:1px solid #1f1f1f;vertical-align:top}
+.twot thead th{font:500 12px Archivo;color:#888;text-transform:uppercase}
+.twot tbody th{font:500 13px Archivo;color:#999;width:130px}
+.twot td{color:#eee;overflow-wrap:anywhere}.twot td.srv{font:12px ui-monospace,Menlo,monospace;color:#6f6f6f}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.step,.promise{position:relative;padding-top:20px;border-top:1px solid #2a2a2a}
+.step .k,.howburn .k{font:700 13px Archivo;color:#777}
+.step h3,.promise h3,.howburn h3{margin:8px 0 6px;font:700 21px/1.2 Cinzel;color:#fff}
+.step p,.promise p{margin:0;color:#a9a9a9;font-size:15px}
+.promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:30px}
+.howburn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.tkstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #333;margin-top:18px;background:#0a0a0ae6}
+.tkstats div{padding:22px 20px;border-right:1px solid #222}.tkstats div:last-child{border:0}
+.tkstats span{display:block;font:500 12px Archivo;color:#999;text-transform:uppercase;letter-spacing:.08em}
+.tkstats strong{display:block;margin-top:6px;font:clamp(22px,2.6vw,34px)/1.1 "Archivo Black";color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tkstats small{display:block;margin-top:4px;color:#888;font-size:13px}
+.burn .ca{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;overflow-wrap:anywhere}
+.chip.sm{min-height:32px;padding:0 12px;font-size:12px}
+.chip:disabled,a[aria-disabled=true]{opacity:.4;cursor:not-allowed;pointer-events:none}
+.linkchip{display:inline-flex;align-items:center;text-decoration:none}
+table.burns td.num,table.burns th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.burns a{color:#fff}
+.empty-row{color:#888;text-align:center;padding:22px 8px}
+.btn{position:relative;transition:background .3s,color .3s,transform .25s,box-shadow .25s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #ffffff55}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.promises,.howburn{grid-template-columns:1fr}.tkstats{grid-template-columns:repeat(2,minmax(0,1fr))}.tkstats div:nth-child(2){border-right:0}.tkstats div:nth-child(-n+2){border-bottom:1px solid #222}#dotbg{width:110vw;right:-30vw}#dotbg.on{opacity:.3}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.twoin{grid-template-columns:1fr}.sealdl{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.rdiv::before{transform:none}.rdiv span{opacity:1}.panel::before,.step::before,.promise::before{transition:none}.btn:hover{transform:none}}
+
+
+
+
+/* ===== motion polish ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);interpolate-size:allow-keywords}
+.rv{transition-timing-function:var(--ease)}
+#rgkProg{position:fixed;top:0;left:0;right:0;height:2px;z-index:31;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,rgba(255,255,255,0),#fff 35%);pointer-events:none;opacity:.8;will-change:transform}
+nav .links{position:relative}
+nav .links a{transition:color .35s ease}
+nav .links a:hover,nav .links a:focus-visible{border-color:transparent}
+nav .links a.cur{color:#fff}
+#navInk{position:absolute;left:0;bottom:4px;height:1px;width:0;background:#fff;opacity:0;pointer-events:none;transition:transform .55s var(--ease),width .55s var(--ease),opacity .3s ease}
+.btn{transition:background .35s var(--ease),color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(255,255,255,.6)}
+.btn:active{transform:translateY(0) scale(.98);transition-duration:.12s}
+.filters button{transition:background .35s var(--ease),color .35s var(--ease),border-color .35s,transform .2s var(--ease)}
+.filters button:active{transform:scale(.96)}
+.faq details::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .55s var(--ease),opacity .45s ease,content-visibility .55s allow-discrete}
+.faq details[open]::details-content{block-size:auto;opacity:1}
+.faq summary{transition:padding-left .45s var(--ease),color .3s}
+.faq summary:hover{padding-left:8px}
+.faq summary::after{transition:transform .45s var(--ease),color .3s}
+.faq summary:hover::after{color:#fff}
+#modal{transition:opacity .45s var(--ease),visibility .45s}
+#modal .box{transform:translateY(22px) scale(.97);transition:transform .65s var(--ease)}
+#modal.open .box{transform:none}
+#modal .box img{transform:scale(1.06);transition:transform 1.4s var(--ease)}
+#modal.open .box img{transform:none}
+::view-transition-group(*){animation-duration:.6s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){#rgkProg,#navInk{transition:none}.btn:hover,.btn:focus-visible{transform:none}.faq details::details-content{transition:none}#modal .box,#modal .box img{transform:none;transition:none}}
+
+/* ===== visual polish ===== */
+/* consistent section rhythm after rune dividers */
+.rdiv + section.band{padding-top:clamp(56px,6vw,84px)!important}
+/* hero hierarchy */
+.hero small{display:flex;align-items:center;gap:14px;font-size:clamp(12px,1vw,14px);letter-spacing:.42em;text-transform:uppercase;color:#bdbdbd;margin:0 0 6px .2em}
+.hero small::before{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,#fff)}
+.hero p{font-size:clamp(17px,1.35vw,20px);line-height:1.6;color:#d2d2d2}
+.hero .row{gap:0;letter-spacing:.16em;color:#bcbcbc;font-size:12px}
+.hero .row>span{padding:2px 22px;border-left:1px solid #ffffff30}
+.hero .row>span:first-child{padding-left:0;border-left:0}
+/* token panel legibility */
+.token>img{opacity:.22;filter:grayscale(1) contrast(1.05)}
+.token::before{background:linear-gradient(90deg,#050505f5 0%,#050505d0 38%,#05050540 100%),linear-gradient(#0000 60%,#050505b0)}
+.token p{color:#d6d6d6;text-shadow:0 1px 18px #000}
+.burn{background:#000c;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:#ffffff40}
+/* one hover language for every card */
+.panel,.step,.promise,.howburn>div,.tkstats>div,.saga .th,.burn{transition:transform .55s var(--ease),border-color .45s ease,background-color .45s ease,box-shadow .55s var(--ease)}
+@media(hover:hover){
+ .panel:hover,.howburn>div:hover{transform:translateY(-4px);border-color:#ffffff55;box-shadow:0 22px 50px -30px #000}
+ .step:hover,.promise:hover{transform:translateY(-3px);border-top-color:#ffffff80}
+ .tkstats>div:hover{background-color:#ffffff08}
+ .burn:hover{border-color:#ffffff80}
+}
+/* sound toggle reads as part of the menu on desktop */
+@media(min-width:601px){
+ .sound{border-color:transparent;font:500 15px Archivo;color:#d6d6d6;padding:0 12px;min-height:40px;transition:color .35s ease,border-color .35s ease}
+ .sound:hover,.sound:focus-visible{border-color:transparent;color:#fff}
+ .sound:focus-visible{outline:1px solid #fff;outline-offset:2px}
+}
+@media(prefers-reduced-motion:reduce){.panel:hover,.howburn>div:hover,.step:hover,.promise:hover{transform:none}}
+
+/* keep intentionally dimmed images dim after the fade-in */
+.token>img,.token>img.fade.ok{opacity:.6}
+.hall>img.fade.ok{opacity:.4}
+.token>img{z-index:0}.token::before{z-index:1}.token>:not(img){z-index:2}
+@media(max-width:600px){.hero .row{row-gap:12px}.hero .row>span:nth-child(3){flex-basis:100%;border-left:0;padding-left:0}}
+
+/* ===== The Forge ===== */
+.forge .fg-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.forge .sub{margin-bottom:28px}
+.fg-term{border:1px solid #ffffff2e;background:#070707;box-shadow:0 30px 80px -40px #000,inset 0 1px 0 #ffffff10;overflow:hidden}
+.fg-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #ffffff18;font:12px ui-monospace,Menlo,monospace;color:#777}
+.fg-bar i{width:9px;height:9px;border-radius:50%;border:1px solid #555}.fg-bar span{margin-left:8px}
+#fgTerm{margin:0;padding:18px 18px 22px;min-height:300px;font:13px/1.75 ui-monospace,Menlo,monospace;color:#cfcfcf;white-space:pre-wrap;overflow-wrap:anywhere}
+#fgTerm .p{color:#fff}#fgTerm .d{color:#7d7d7d}#fgTerm .ok{color:#fff;font-weight:700}
+#fgTerm .cur{display:inline-block;width:8px;height:1.1em;background:#fff;vertical-align:-3px;animation:fgBlink 1s steps(1) infinite}
+@keyframes fgBlink{50%{opacity:0}}
+.fg-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(48px,6vw,80px)}
+.fg-pt{padding-top:20px;border-top:1px solid #2a2a2a;transition:transform .55s var(--ease),border-color .45s}
+.fg-pt .rune{font-size:22px;color:#fff}.fg-pt h3{margin:10px 0 6px;font:700 21px/1.2 Cinzel;color:#fff}.fg-pt p{margin:0;color:#a9a9a9;font-size:15px}
+.fg-h3{margin:0;font:700 clamp(26px,3vw,38px)/1.1 Cinzel;color:#fff}
+.fg-flow{margin-top:clamp(56px,7vw,96px)}
+.fg-steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fg-steps li{position:relative;border:1px solid #2c2c2c;background:#0a0a0ae6;padding:20px;transition:border-color .5s ease,background-color .5s ease,transform .55s var(--ease)}
+.fg-steps li::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.fg-steps li.on{border-color:#ffffff70;background:#141414}.fg-steps li.on::after{transform:none}
+.fg-steps .k{font:700 13px Archivo;color:#777}.fg-steps h4{margin:8px 0 6px;font:700 19px/1.2 Cinzel;color:#fff}.fg-steps p{margin:0;color:#a9a9a9;font-size:14.5px}
+.fg-meter{margin-top:14px;border:1px solid #2c2c2c;background:#070707;padding:18px 20px}
+.fg-mtop{display:flex;flex-wrap:wrap;gap:8px 28px;font:13px ui-monospace,Menlo,monospace;color:#8a8a8a}.fg-mtop b{color:#fff;font-weight:700}
+#fgState{color:#fff;text-transform:uppercase;letter-spacing:.14em;min-width:110px}
+.fg-track{height:2px;background:#222;margin:14px 0;overflow:hidden}.fg-track i{display:block;height:100%;width:0;background:#fff;transition:width .6s var(--ease)}
+.fg-vouchers{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.fg-vouchers span{font:11px ui-monospace,Menlo,monospace;color:#cfcfcf;border:1px solid #ffffff38;padding:4px 8px;animation:fgIn .5s var(--ease) both}
+.fg-vouchers span.settle{background:#fff;color:#000;border-color:#fff}
+@keyframes fgIn{from{opacity:0;transform:translateY(6px) scale(.96)}}
+.fg-hallhead{margin-top:clamp(56px,7vw,96px)}
+.fg-workers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:24px}
+.fg-w{position:relative;border:1px solid #2c2c2c;background:linear-gradient(#ffffff08,#0000),#0a0a0ae6;padding:20px 18px;display:flex;flex-direction:column;gap:6px;min-height:220px;overflow:hidden;transition:transform .55s var(--ease),border-color .45s ease}
+.fg-w .rune{font-size:34px;color:#fff;line-height:1;transition:transform .8s var(--ease)}
+.fg-w b{font:700 18px/1.2 Cinzel;color:#fff;margin-top:10px}.fg-w small{color:#9a9a9a;font-size:13.5px;line-height:1.5}
+.fg-w .rate{margin-top:auto;font:12px ui-monospace,Menlo,monospace;color:#cfcfcf;border-top:1px solid #222;padding-top:10px;display:flex;justify-content:space-between}
+.fg-w::before{content:"";position:absolute;inset:0;background:radial-gradient(160px circle at var(--mx,50%) var(--my,0%),#ffffff14,transparent 70%);opacity:0;transition:opacity .4s}
+@media(hover:hover){.fg-w:hover{transform:translateY(-4px);border-color:#ffffff55}.fg-w:hover::before{opacity:1}.fg-w:hover .rune{transform:rotate(-8deg) scale(1.08)}.fg-pt:hover{transform:translateY(-3px);border-top-color:#ffffff80}.fg-steps li:hover{transform:translateY(-3px)}}
+.fg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(56px,7vw,96px)}
+.fg-grid .panel .k{font-size:22px;color:#fff}.fg-grid .panel h3{margin-top:10px}.fg-grid .panel p{margin:0;color:#a8a8a8;font-size:15px}
+.fg-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr;column-gap:30px}
+.fg-wide .k,.fg-wide h3,.fg-wide p{grid-column:1}.fg-wide .fg-receipt{grid-column:2;grid-row:1/4}
+.fg-receipt{margin:0;background:#050505;border:1px solid #222;padding:16px 18px;font:12.5px/1.7 ui-monospace,Menlo,monospace;color:#bdbdbd;white-space:pre-wrap;overflow-wrap:anywhere;min-height:250px}
+.fg-receipt .key{color:#7d7d7d}.fg-receipt .sig{color:#fff}
+.fg-cta{margin-top:clamp(56px,7vw,96px);border:1px solid #ffffff40;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:radial-gradient(80% 140% at 100% 0,#ffffff10,transparent 60%),#080808}
+.fg-cta .note{margin:10px 0 0;color:#8a8a8a;font-size:13px}
+.fg-install{display:flex;align-items:center;gap:10px;border:1px solid #ffffff30;background:#000;padding:10px 10px 10px 18px;font:14px ui-monospace,Menlo,monospace;color:#fff}
+.fg-install code::before{content:"$ ";color:#777}
+@media(max-width:1000px){.fg-workers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.forge .fg-hero,.fg-wide,.fg-cta{grid-template-columns:1fr}.fg-wide .fg-receipt{grid-column:1;grid-row:auto;margin-top:16px}.fg-steps,.fg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fg-three{grid-template-columns:1fr}}
+@media(max-width:600px){.fg-workers{grid-template-columns:repeat(2,minmax(0,1fr))}.fg-steps,.fg-grid{grid-template-columns:1fr}.fg-w{min-height:190px}#fgTerm{min-height:260px;font-size:12px}.fg-install{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){#fgTerm .cur{animation:none}.fg-vouchers span{animation:none}}
+@media(max-width:600px){.fg-w .rate{font-size:11.5px;white-space:nowrap}.fg-w .rate span:first-child{display:none}.fg-w .rate span:last-child::after{content:" / s";color:#888}}
+
+/* Forge additions */
+.fg-stack{margin-top:clamp(40px,5vw,64px);border-block:1px solid #ffffff1f;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.fg-stack-in{display:flex;width:max-content;gap:56px;padding:18px 0;animation:fgStack 38s linear infinite}
+.fg-stack-in span{font:600 15px Archivo;letter-spacing:.16em;text-transform:uppercase;color:#8d8d8d;white-space:nowrap;transition:color .3s}
+.fg-stack:hover .fg-stack-in{animation-play-state:paused}.fg-stack-in span:hover{color:#fff}
+@keyframes fgStack{to{transform:translateX(-50%)}}
+.fg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fg-workers{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fg-w.add{border-style:dashed;background:none;justify-content:center;align-items:flex-start;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.fg-w.add .rune{font-size:28px}
+.fg-cta{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}
+.fg-cta .fg-install{margin-top:20px;width:max-content;max-width:100%}
+.fg-links{margin-top:18px;flex-wrap:wrap}
+.fg-code{border:1px solid #ffffff2e;background:#050505;min-width:0}
+.fg-tabs{display:flex;border-bottom:1px solid #ffffff1f}
+.fg-tabs button{flex:none;background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:12px 18px;color:#8a8a8a;font:500 13px Archivo;cursor:pointer;transition:color .3s,border-color .4s var(--ease)}
+.fg-tabs button[aria-selected=true]{color:#fff;border-color:#fff}.fg-tabs button:hover{color:#fff}
+#fgCode{margin:0;padding:18px 20px;min-height:230px;font:13px/1.75 ui-monospace,Menlo,monospace;color:#cfcfcf;white-space:pre;overflow:auto;transition:opacity .25s ease}
+#fgCode.sw{opacity:0}#fgCode .c{color:#6f6f6f}#fgCode .s{color:#fff}
+footer .fg-tag{font:12px ui-monospace,Menlo,monospace;color:#777;letter-spacing:.06em}
+@media(max-width:1100px){.fg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.fg-cta{grid-template-columns:1fr}}
+@media(max-width:600px){.fg-workers{grid-template-columns:repeat(2,minmax(0,1fr))}.fg-w:last-child{grid-column:auto}.fg-grid{grid-template-columns:1fr}#fgCode{font-size:12px;min-height:0}.fg-stack-in{gap:36px}.fg-stack-in span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.fg-stack-in{animation:none;flex-wrap:wrap;width:auto;gap:14px 28px;justify-content:center}}
+.fg-w.add,.fg-w.add *{text-decoration:none}.fg-w.add .rate{align-self:stretch}.fg-chips{margin-top:10px;gap:8px}
+/* repeat visits: skip the long intro */
+.intro-quick #intro{display:none}
+.intro-quick .oro-nav .o-ring{animation:oroRingIn 1.2s cubic-bezier(.16,1,.3,1) both}
+.intro-quick .oro-nav .o-core{animation:oroCoreIn 1s cubic-bezier(.22,1,.36,1) .15s both}
+/* ===== Ouroboros emblem ===== */
+html,body{overflow-x:clip}
+.oro{--s:44px;position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:50%;isolation:isolate}
+.oro i{position:absolute;inset:0;border-radius:50%;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none}
+.oro .o-core{background-image:url(/img/inline-2.webp)}
+.oro .o-ring{background-image:url(/img/inline-3.webp);will-change:transform}
+.oro .o-glow{inset:-14%;background:radial-gradient(closest-side,rgba(255,255,255,.22),rgba(255,255,255,.06) 60%,transparent 72%);opacity:0;transition:opacity .6s ease}
+.oro-nav{--s:44px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.logo:hover .oro-nav{transform:scale(1.06)}
+@media(max-width:600px){.oro-nav{--s:36px}}
+.logo:hover .oro-nav .o-glow,.logo:focus-visible .oro-nav .o-glow{opacity:.9}
+.oro-intro{--s:clamp(150px,22vmin,200px);display:block;margin:0 auto 26px}
+.oro-tk{--s:128px;display:block;margin-bottom:14px;filter:drop-shadow(0 8px 24px #000)}
+/* intro choreography */
+.oro-intro .o-ring{animation:oroRingIn 1.9s cubic-bezier(.16,1,.3,1) both}
+.oro-intro .o-core{animation:oroCoreIn 1.5s cubic-bezier(.22,1,.36,1) .45s both}
+.oro-intro .o-glow{animation:oroGlow 2.4s ease-in-out 1.2s both}
+@keyframes oroRingIn{0%{opacity:0;transform:rotate(-220deg) scale(.78);filter:blur(10px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+@keyframes oroCoreIn{0%{opacity:0;transform:scale(.86) translateY(6%);filter:blur(12px) brightness(1.8)}100%{opacity:1;transform:none;filter:none}}
+@keyframes oroGlow{0%{opacity:0;transform:scale(.8)}45%{opacity:1;transform:scale(1.05)}100%{opacity:.35;transform:scale(1)}}
+#intro .r{animation:oroRune 1.2s cubic-bezier(.22,1,.36,1) .9s both}
+@keyframes oroRune{from{opacity:0;letter-spacing:1.1em;filter:blur(6px)}to{opacity:1;filter:none}}
+#intro{animation:introOut .8s 4.4s forwards}
+/* nav logo waits for the hand-off */
+.oro-nav.wait{opacity:0}
+/* token reveal + idle */
+.oro-tk .o-ring,.oro-tk .o-core{opacity:0}
+.oro-tk.on .o-ring{animation:oroRingIn 1.8s cubic-bezier(.16,1,.3,1) both,oroIdle 90s linear 1.8s infinite}
+.oro-tk.on .o-core{animation:oroCoreIn 1.4s cubic-bezier(.22,1,.36,1) .35s both}
+.oro-tk.on .o-glow{animation:oroGlow 2.2s ease-in-out .9s both}
+@keyframes oroIdle{to{transform:rotate(360deg)}}
+.oro-fly{position:fixed;z-index:95;margin:0;pointer-events:none;transform-origin:0 0}
+@media(prefers-reduced-motion:reduce){
+ .oro *,.oro-intro .o-ring,.oro-intro .o-core,.oro-intro .o-glow,#intro .r{animation:none!important;opacity:1}
+ .oro-tk .o-ring,.oro-tk .o-core{opacity:1}
+ .oro .o-glow{opacity:0!important}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div id="dotbg" aria-hidden="true"><img alt="" ><script>document.currentScript.previousElementSibling.src=RGKIMG["dots-tree.png"]</script></div>
+<div id="intro" aria-hidden="true"><div><span class="oro oro-intro" id="oroIntro"><i class="o-glow"></i><i class="o-core"></i><i class="o-ring"></i></span><div class="r rune">ᚱᚨᚷᚾᚨᚱᛟᚲ</div><div class="bar"><i id="bar"></i></div></div></div>
+
+<nav id="nav" aria-label="Main">
+  <a class="logo" href="#top"><span class="oro oro-nav" id="oroNav" aria-hidden="true"><i class="o-glow"></i><i class="o-core"></i><i class="o-ring"></i></span>RAGNARÖK</a>
+  <div class="links"><a href="#sagas" class="hm">Sagas</a><a href="#realms" class="hm">Realms</a><a href="#pantheon">Pantheon</a><a href="#hoard">Vault</a><a href="#forge">Forge</a><a href="#token">$RAGNAROK</a><a href="#end" class="hm">The End</a><button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundL">Sound off</span></button></div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="bg" id="heroImg"  alt="The fire giant Surtr raising his flaming sword" fetchpriority="high"><script>document.currentScript.previousElementSibling.src=RGKIMG["surtr.jpg"]</script>
+  <div class="fog" aria-hidden="true"></div><div class="fog b" aria-hidden="true"></div><div class="flash" id="flash" aria-hidden="true"></div><div class="spot" id="spot" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="t">
+    <small>welcome to</small>
+    <h1>RAGNARÖK</h1>
+    <p>The twilight of the gods. Wolves swallow the sun, the serpent rises from the sea, and Surtr's fire takes the nine realms.</p>
+    <div class="row"><span>The dark<br>prophecy</span><span>Nine realms<br>one end</span><span class="rune" style="font-size:18px">ᚱᚨᚷᚾᚨᚱᛟᚲ</span></div>
+    <a class="btn" href="#sagas">select saga</a>
+  </div>
+  <div class="scrollcue">scroll</div>
+</header>
+
+<div class="marquee rune" aria-hidden="true" id="marquee"></div>
+
+<section class="band" id="sagas">
+  <h2 class="sec rv">Three sagas of the end</h2>
+  <p class="sub rv">Every doom has a beginning. Open a saga to read how the fate of the gods was sealed.</p>
+  <div class="sagas" id="sagaList"></div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="rulers rv" id="rulerList"></div>
+</section>
+
+<section class="band" id="realms">
+  <div class="realms">
+    <div class="big rv">
+      <div class="vert">YGGDRASIL</div>
+      <img  alt="Thor with his hammer raised, fighting the giants" loading="lazy"><script>document.currentScript.previousElementSibling.src=RGKIMG["thor.jpg"]</script>
+      <div class="num">9</div>
+      <div class="word">REALMS<br>ONE END</div>
+    </div>
+    <div class="omens rv" aria-live="polite">
+      <div class="head"><button id="prev" aria-label="Previous omen">‹</button><span>omens</span><button id="next" aria-label="Next omen">›</button></div>
+      <div class="swap" id="swap"><h3 id="omenT"></h3><p id="omenP"></p></div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="tree">
+    <figure class="rv"><img  alt="Yggdrasil, the world tree, holding the realms in its branches and roots" loading="lazy"><script>document.currentScript.previousElementSibling.src=RGKIMG["ygg.jpg"]</script><figcaption>Yggdrasil · Oluf Olufsen Bagge, 1847</figcaption></figure>
+    <div class="rv">
+      <h2 class="sec">The world tree</h2>
+      <p class="sub" style="margin-bottom:24px">Nine worlds hang on the ash Yggdrasil. When the end comes, the tree groans and shakes, and every one of them burns.</p>
+      <ol class="realmlist" id="realmList"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <p class="ed">Völuspá edition</p>
+  <div class="hall rv">
+    <img  alt="" loading="lazy"><script>document.currentScript.previousElementSibling.src=RGKIMG["valhalla.jpg"]</script>
+    <div><span class="n">1</span><br>540 doors open in Valhalla when Heimdall's horn is blown</div>
+    <div><strong data-count="432000">432,000</strong>einherjar march out to the last battle</div>
+    <div><span class="n">3</span><br>winters of Fimbulwinter with no summer between</div>
+  </div>
+</section>
+
+<section class="valk">
+  <img id="valkImg"  alt="The Valkyries riding through storm clouds" loading="lazy"><script>document.currentScript.previousElementSibling.src=RGKIMG["valk.jpg"]</script>
+  <div class="copy">
+    <h2 class="rv">The choosers<br>of the slain</h2>
+    <p class="rv">Odin's Valkyries ride over every battlefield and carry the bravest of the fallen to Valhalla. There they feast and train each day, waiting for the one battle they cannot win.</p>
+  </div>
+</section>
+
+<section class="band" id="pantheon">
+  <h2 class="sec rv">The Pantheon</h2>
+  <p class="sub rv">Gods, giants and monsters of the last battle. Choose one to see who they are and how they meet their fate.</p>
+  <div class="filters" role="group" aria-label="Filter">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Æsir">Æsir</button><button aria-pressed="false" data-f="Vanir">Vanir</button><button aria-pressed="false" data-f="Jötnar">Jötnar &amp; beasts</button>
+  </div>
+  <div class="gods" id="godList"></div>
+</section>
+
+
+<div class="rdiv" aria-hidden="true"><span class="rune">ᛗ</span></div>
+<section class="band" id="hoard" data-dots="tree" data-side="right">
+  <div class="hoard-hero">
+    <div class="rv">
+      <p class="kick2">Ragnarök Vault</p>
+      <h2 class="sec">Memory that outlives the end of the world</h2>
+      <p>Odin sends Muninn, his raven of memory, across the nine realms every day. Your vault is your own Muninn: everything your AI apps should know about you, encrypted in your browser, opened only for the halls you allow.</p>
+      <div class="acts"><a class="btn" href="#vault" data-open-vault>Open your vault</a><a class="btn ghost" href="#demos">See how it works</a></div>
+    </div>
+    <div class="counters rv" aria-live="polite">
+      <div><strong id="cV">0</strong><span>vaults</span></div>
+      <div><strong id="cM">0</strong><span>encrypted memories</span></div>
+      <div><strong id="cR">0</strong><span>reads logged</span></div>
+      <div><strong id="cS">0</strong><span>runestones carved</span></div>
+      <small>Counted on this device. Nothing is sent to a server.</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demos" style="padding-top:0" data-dots="odin" data-side="right">
+  <div class="demo-grid">
+    <div class="panel rv">
+      <h3>Six lines, three readers</h3>
+      <p>The same six memories, as each reader receives them. Anything outside a reader's halls stays ciphertext.</p>
+      <div class="seg" id="cipherSeg" role="group" aria-label="Reader"><button data-r="you" aria-pressed="true">You</button><button data-r="claude" aria-pressed="false">Claude Desktop</button><button data-r="server" aria-pressed="false">The server</button></div>
+      <p class="note" id="cipherNote">Unlocked on your device, by you alone.</p>
+      <ul class="lines" id="cipherL"></ul>
+      <div class="tallyrow"><p class="tally" id="cipherN"></p><div class="bars" id="cipherBars" aria-hidden="true"></div></div>
+    </div>
+    <div class="panel rv">
+      <h3>Permissions per hall</h3>
+      <p>Choose what Claude Desktop may read. Switch a hall off and it stops at the next request.</p>
+      <ul class="perm" id="permL"></ul>
+    </div>
+    <div class="panel rv">
+      <h3>Ravens bring suggestions</h3>
+      <p>Apps you allow can suggest a memory. It waits until you keep, merge or reject it.</p>
+      <div class="raven" id="ravenDemo"></div>
+    </div>
+    <div class="panel rv">
+      <h3>The latest Runestone</h3>
+      <p>Every hour, the reads are hashed into one Merkle root. Check a proof, or edit a read and watch it fail.</p>
+      <div class="seal" id="sealBox">Carving the latest runestone…</div>
+      <div class="vrow"><button class="chip" id="sealVerify">Verify a read</button><button class="chip" id="sealTamper">Tamper with a read</button></div>
+      <ul class="proof" id="sealProof"></ul>
+    </div>
+  </div>
+  <div class="panel rv" style="margin-top:18px">
+    <h3>Two views of one memory</h3>
+    <p>The same record, on your screen and in a server's database. Edit it and watch both sides change. Only the left side exists after you unlock.</p>
+    <div class="twoin"><div><label class="kick2" for="twoT">Title</label><input class="vin" id="twoT" value="How I like answers"></div><div><label class="kick2" for="twoIn">Body</label><input class="vin" id="twoIn" value="Short first, details after. Metric units."></div></div>
+    <div class="scroll"><table class="twot"><thead><tr><th></th><th>On your device</th><th>On the server</th></tr></thead><tbody id="twoBody"></tbody></table></div>
+  </div>
+  <div class="panel rv" style="margin-top:18px">
+    <h3>Connect any AI app</h3>
+    <p>Add the vault as an MCP server. Each app uses its own key from the Apps tab, so you can revoke one without touching the rest.</p>
+    <div class="code"><pre id="cfgLanding">{
+  "mcpServers": {
+    "ragnarok": {
+      "command": "npx",
+      "args": ["-y", "ragnarok-vault-mcp"],
+      "env": { "RAGNAROK_APP_KEY": "rgk_your_app_key" }
+    }
+  }
+}</pre><button id="cfgCopy">Copy</button></div>
+    <p class="note">The connector package name is a placeholder until the server is published.</p>
+  </div>
+</section>
+
+<div class="rdiv" aria-hidden="true"><span class="rune">ᚱ</span></div>
+<section class="band" id="how" data-dots="hall" data-side="left">
+  <p class="kick2 rv">How it works</p>
+  <h2 class="sec">Four steps, then it keeps watch on its own</h2>
+  <ol class="steps">
+    <li class="step"><span class="k">01</span><h3>Forge your vault</h3><p>Choose a rune key or take a 24-word recovery phrase. Nobody else holds a copy.</p></li>
+    <li class="step"><span class="k">02</span><h3>Fill the halls</h3><p>Write memories, sort them into halls, or import your ChatGPT and Claude history in one step.</p></li>
+    <li class="step"><span class="k">03</span><h3>Connect your apps</h3><p>Give each app its own key and the halls it may read, then add the connector.</p></li>
+    <li class="step"><span class="k">04</span><h3>Stay at the gate</h3><p>Watch the Saga log, change permissions, revoke a key or erase everything, any time.</p></li>
+  </ol>
+  <h2 class="sec" style="margin-top:clamp(56px,7vw,96px)">Oaths the code keeps</h2>
+  <div class="promises">
+    <div class="promise"><h3>Apps cannot change your memories</h3><p>A connected app can read and suggest. A suggestion waits with the Ravens until you keep it.</p></div>
+    <div class="promise"><h3>Revoke takes one click</h3><p>A revoked key fails on its very next request.</p></div>
+    <div class="promise"><h3>No reset, no back door</h3><p>Lose the key and the phrase and nobody can open the vault, including us.</p></div>
+    <div class="promise"><h3>Encrypted before it is stored</h3><p>AES-256 in your browser, with a key derived from your secret. The server copy is ciphertext.</p></div>
+    <div class="promise"><h3>Every read on the record</h3><p>Each read is fingerprinted and folded into an hourly Runestone you can check.</p></div>
+    <div class="promise"><h3>Leave whenever you like</h3><p>Take your encrypted backup with you, or erase the vault from this device.</p></div>
+  </div>
+</section>
+
+<div class="rdiv" aria-hidden="true"><span class="rune">ᚠ</span></div>
+<section class="band forge" id="forge" data-dots="odin" data-side="right">
+  <div class="fg-hero">
+    <div>
+      <p class="kick2 rv">The Forge</p>
+      <h2 class="sec rv">Compute by the second, forged for agents</h2>
+      <p class="sub rv">In the dwarven forge of Brokkr and Eitri, your agents rent sandboxes by the second: shell, Python, Node or Ubuntu, locked down and wiped when the budget runs out. Every request is signed by the agent's own key, and every session ends in a sealed receipt.</p>
+      <div class="vrow rv"><a class="btn" href="#fgStart">Light the forge</a><a class="btn ghost" href="#fgFlow">How it works</a></div>
+    </div>
+    <div class="fg-term rv" aria-label="Example forge session">
+      <div class="fg-bar"><i></i><i></i><i></i><span>forge · session</span></div>
+      <pre id="fgTerm" aria-live="off"></pre>
+    </div>
+  </div>
+
+  <div class="fg-stack rv" aria-label="Runs with">
+    <div class="fg-stack-in"><span>Ethereum</span><span>Docker</span><span>Python</span><span>Node.js</span><span>Ubuntu</span><span>GitHub</span><span>Bun</span><span>Ollama</span><span>Linux</span><span>Robinhood Chain</span><span>MCP</span></div>
+  </div>
+
+  <div class="fg-three">
+    <div class="fg-pt rv"><span class="rune">ᛊ</span><h3>Pay by the second</h3><p>A session holds its budget from your balance and pays per started second. No gas per tick; what you did not use comes straight back.</p></div>
+    <div class="fg-pt rv"><span class="rune">ᛟ</span><h3>No account, no API key</h3><p>The ed25519 key on your machine is the account and signs every request. Agents connect over the CLI, Python, HTTP or MCP.</p></div>
+    <div class="fg-pt rv"><span class="rune">ᛏ</span><h3>A receipt for every fire</h3><p>Seconds used, amount paid, refund, output hash and the node's signature, all in one sealed record.</p></div>
+  </div>
+
+  <div class="fg-flow" id="fgFlow">
+    <div class="fg-flowhead rv"><p class="kick2">How it works</p><h3 class="fg-h3">Choose, deposit, run, settle</h3></div>
+    <ol class="fg-steps">
+      <li class="rv" data-step="0"><span class="k">01</span><h4>Choose a worker</h4><p>Pick a shell, Python, Node or Ubuntu sandbox from the hall.</p></li>
+      <li class="rv" data-step="1"><span class="k">02</span><h4>Deposit once</h4><p>One USDG deposit into the vault contract funds every session.</p></li>
+      <li class="rv" data-step="2"><span class="k">03</span><h4>Run and meter</h4><p>The agent runs its commands; the node meters every second the sandbox is up.</p></li>
+      <li class="rv" data-step="3"><span class="k">04</span><h4>Settle and seal</h4><p>One settlement pays the seconds used and returns the rest.</p></li>
+    </ol>
+    <div class="fg-meter rv" aria-hidden="true">
+      <div class="fg-mtop"><span id="fgState">Waiting</span><span><b id="fgSec">0</b> s</span><span><b id="fgCost">0.000000</b> USDG</span><span>Deposit <b>2.000000</b></span></div>
+      <div class="fg-track"><i id="fgFill"></i></div>
+      <div class="fg-vouchers" id="fgV"></div>
+    </div>
+  </div>
+
+  <div class="fg-hallhead rv"><p class="kick2">The worker hall</p><h3 class="fg-h3">Rent what the task needs</h3></div>
+  <div class="fg-workers" id="fgWorkers"></div>
+
+  <div class="fg-grid">
+    <div class="panel rv"><span class="k">ᚲ</span><h3>The Kernel</h3><p>Each session gets its own container: no network, read-only root, capped memory, CPU and processes. It is wiped when the session ends.</p></div>
+    <div class="panel rv"><span class="k">ᚹ</span><h3>One deposit, many sessions</h3><p>Deposit USDG once on Robinhood Chain. Every session draws from that balance, with no gas per second.</p></div>
+    <div class="panel rv"><span class="k">ᛞ</span><h3>One package, no dependencies</h3><p>CLI, MCP server and signer in one npm package, plus a Python SDK. Ready for Claude, Cursor and other agents.</p></div>
+    <div class="panel rv"><span class="k">ᛗ</span><h3>Built for agents</h3><p>No sign-up and no API key. The signing key is the credential, over plain HTTP or MCP.</p></div>
+    <div class="panel rv fg-wide"><span class="k">ᛉ</span><h3>Sealed receipts</h3><p>Every session closes with a receipt signed by the node that ran it, so anyone can check what was paid and why.</p>
+      <pre class="fg-receipt" id="fgReceipt"></pre></div>
+  </div>
+
+  <div class="fg-cta rv" id="fgStart">
+    <div>
+      <p class="kick2">Rent your first sandbox</p><h3 class="fg-h3">One command lights the forge</h3>
+      <div class="fg-install"><code id="fgCmd">npx ragnarok-forge run -- echo hello</code><button class="chip sm" id="fgCopy" type="button">Copy</button></div>
+      <div class="vrow fg-links"><a class="btn" id="fgFund" target="_blank" rel="noopener">Fund your account</a><a class="btn ghost" id="fgGit" target="_blank" rel="noopener">GitHub</a></div>
+      <div class="vrow fg-chips"><a class="chip linkchip" id="fgDocs" target="_blank" rel="noopener">Docs</a><a class="chip linkchip" id="fgNpm" target="_blank" rel="noopener">npm</a><a class="chip linkchip" id="fgX" target="_blank" rel="noopener">X</a></div>
+      <p class="note" id="fgNote">The npm package, GitHub and X links open at launch. Docs and funding work now.</p>
+    </div>
+    <div class="fg-code">
+      <div class="fg-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="py">Python</button><button role="tab" aria-selected="false" data-t="cli">CLI</button><button role="tab" aria-selected="false" data-t="mcp">MCP</button></div>
+      <pre id="fgCode"></pre>
+    </div>
+  </div>
+</section>
+
+<div class="rdiv" aria-hidden="true"><span class="rune">ᛊ</span></div>
+<section class="band" id="token" style="padding-top:0">
+  <div class="token rv">
+    <img  alt="" loading="lazy"><script>document.currentScript.previousElementSibling.src=RGKIMG["surtr.jpg"]</script>
+    <div>
+      <span class="oro oro-tk" id="oroTk" role="img" aria-label="$RAGNAROK token emblem"><i class="o-glow"></i><i class="o-core"></i><i class="o-ring"></i></span>
+      <p class="kick2">The token</p>
+      <h2>$RAGNAROK</h2>
+      <p>Bought back and burned, every 30 minutes, like the nine realms in Surtr's fire.</p>
+      <div class="vrow"><a class="btn" id="tkBuy" target="_blank" rel="noopener">Buy on Pons</a><a class="btn ghost" href="#burns">See every burn</a></div>
+    </div>
+    <div class="burn" aria-live="off">
+      <small>Next burn window in</small>
+      <strong id="burnT">--:--</strong>
+      <div class="ca"><span id="tkCA">…</span><button class="chip sm" id="tkCopy">Copy</button></div>
+    </div>
+  </div>
+  <div class="howburn">
+    <div class="panel rv"><span class="k">01</span><h3>Every trade pays a small fee</h3><p>Each buy or sell sends a small fee, taken by the token's contracts inside the trade.</p></div>
+    <div class="panel rv"><span class="k">02</span><h3>The fee fills a burn pot</h3><p>Part of it goes to a burn pot contract that, at most every 30 minutes, spends what it holds buying $RAGNAROK.</p></div>
+    <div class="panel rv"><span class="k">03</span><h3>The tokens are destroyed</h3><p>What the pot buys is burned with the token's own burn, so the supply truly shrinks. Nothing is parked at a dead address.</p></div>
+  </div>
+  <div class="tkstats rv" id="burns">
+    <div><span>Burned</span><strong id="tkBurned">—</strong></div>
+    <div><span>Supply left</span><strong id="tkLeft">—</strong></div>
+    <div><span>Burns</span><strong id="tkBurns">—</strong><small id="tkLast"></small></div>
+    <div><span>ETH in the pot</span><strong id="tkPotEth">—</strong></div>
+  </div>
+  <div class="panel rv" style="margin-top:18px">
+    <h3>Every burn</h3>
+    <p id="tkStatus" aria-live="polite"></p>
+    <div class="scroll"><table class="log burns"><thead><tr><th>When</th><th class="num">$RAGNAROK burned</th><th>Transaction</th></tr></thead><tbody id="tkRows"></tbody></table></div>
+    <div class="vrow" style="margin:14px 0 0"><a class="chip linkchip" id="tkExp" target="_blank" rel="noopener">Token on explorer</a><a class="chip linkchip" id="tkPot" target="_blank" rel="noopener">Burn pot on explorer</a></div>
+  </div>
+</section>
+
+<div class="rdiv" aria-hidden="true"><span class="rune">ᛟ</span></div>
+<section class="band faq" id="faq" style="padding-top:0" data-dots="tree" data-side="left">
+  <h2 class="sec rv">Questions at the well</h2>
+  <details><summary>What happens if I lose my rune key?</summary><p>The vault cannot be opened. The key is never sent anywhere, so there is nobody who could reset it. Use the recovery phrase option and write the 24 words down, or keep an encrypted backup with the key stored somewhere safe.</p></details>
+  <details><summary>Can the server read my memories?</summary><p>No. Memories are encrypted with AES-256 in your browser before they are stored. The "Two views" panel above shows exactly what a server would hold.</p></details>
+  <details><summary>How do apps read the vault?</summary><p>Through an MCP connector with a key per app. Each key only opens the halls you switch on, every read is written to the Saga log, and revoking a key stops it on its next request.</p></details>
+  <details><summary>Can I bring my old ChatGPT or Claude history?</summary><p>Yes. Export your data from either app and pick the file in the Import tab. It is unpacked in your browser and each conversation becomes a dated memory.</p></details>
+  <details><summary>What is a Runestone?</summary><p>A Merkle root of the reads since the previous stone, chained to the stone before it. If anyone edits or removes a read, its proof no longer matches.</p></details>
+  <details><summary>Can I leave the vault?</summary><p>Any time. Copy the encrypted backup from Keys &amp; backup, or forget the vault on this device. There is no account to close.</p></details>
+  <details><summary>What does it cost?</summary><p>Forging a vault is free. $RAGNAROK is a separate token on Robinhood Chain with an automatic buyback and burn.</p></details>
+  <details><summary>Is anything stored on a blockchain?</summary><p>No memory ever goes on chain. Only the $RAGNAROK token and its burns live on Robinhood Chain, where anyone can check them.</p></details>
+</section>
+
+<section class="end" id="end">
+  <img  alt="The gods fall in the last battle beneath the burning sky" loading="lazy"><script>document.currentScript.previousElementSibling.src=RGKIMG["battle.jpg"]</script>
+  <div class="copy rv">
+    <small>the battle is coming…</small>
+    <blockquote>“The sun turns black, earth sinks in the sea, the hot stars down from heaven are whirled.”</blockquote>
+    <cite>Völuspá, stanza 57 · Bellows translation, 1923</cite>
+    <a class="btn" href="#top">return to the beginning</a>
+  </div>
+</section>
+
+<footer>
+  <span class="rune">ᚱᚨᚷᚾᚨᚱᛟᚲ</span>
+  <p class="fg-tag">The Forge · per-second compute for agents · Robinhood Chain</p>
+  <p>Ragnarök, a hall of the Norse gods, and a vault for your memory. Artwork: public-domain paintings and engravings via Wikimedia Commons, upscaled and toned to monochrome.</p>
+  <ul>
+    <li>Surtr: J. C. Dollman, c. 1909</li><li>Odin the Wanderer: Georg von Rosen, 1886</li><li>Thor's fight with the giants: Mårten Eskil Winge, 1872</li><li>Thor: Max Friedrich Koch, 1905</li><li>Frigg: Emil Doepler, c. 1905</li><li>Freyja and the necklace: J. Doyle Penrose, 1890</li><li>Týr and Fenrir: John Bauer, 1911</li><li>Heimdall at Bifröst: Emil Doepler, c. 1905</li><li>Baldr: Elmer Boyd Smith, 1902</li><li>Loki and Sigyn: Mårten Eskil Winge, 1863</li><li>Hel: Johannes Gehrts, 1889</li><li>Víðarr and Fenrir: W. G. Collingwood, 1908</li><li>Ragnarök: Louis Moe; F. W. Heine, 1882</li><li>Yggdrasil: Oluf O. Bagge, 1847</li><li>Valhalla: Max Brückner, 1896</li><li>The ride of the Valkyries: William T. Maud, c. 1890</li>
+  </ul>
+</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="box"><button class="x" id="close" aria-label="Close">×</button><div id="mBody" style="display:contents"></div></div>
+</div>
+
+<script>
+{
+const gods=[
+{k:'odin',n:'Odin',r:'Allfather',g:'Æsir',ru:'ᚨ',img:'odin',pos:'50% 30%',d:'Chief of the Æsir, god of wisdom, war, poetry and the dead. He gave an eye at Mímir\'s well and hung nine nights on Yggdrasil to win the runes. Ravens Huginn and Muninn bring him news of the world.',f:'Rides out with Gungnir at the head of the einherjar and is swallowed by the wolf Fenrir. His son Víðarr avenges him.',t:['Gungnir','Sleipnir','Huginn & Muninn']},
+{k:'thor',n:'Thor',r:'Thunderer',g:'Æsir',ru:'ᚦ',img:'thorp',pos:'45% 20%',d:'Son of Odin and protector of gods and men. With Mjölnir, his iron gloves and his belt of strength he guards Midgard against the giants.',f:'Kills the world serpent Jörmungandr, walks nine steps, then falls dead from its venom.',t:['Mjölnir','Megingjörð','Járngreipr']},
+{k:'frigg',n:'Frigg',r:'Queen of Asgard',g:'Æsir',ru:'ᚠ',img:'frigg',pos:'50% 30%',d:'Wife of Odin and mother of Baldr. She knows every fate but speaks none. She took oaths from all things never to harm Baldr, except the mistletoe.',f:'Suffers her second great sorrow when Odin falls to Fenrir, after the first: the death of Baldr.',t:['Foresight','Fensalir','Spindle']},
+{k:'tyr',n:'Týr',r:'God of law',g:'Æsir',ru:'ᛏ',img:'tyr',pos:'88% 50%',d:'The bravest of the gods. He laid his right hand in Fenrir\'s jaws as a pledge so the wolf could be bound, and lost it.',f:'Fights the hound Garmr of Hel\'s gate; each kills the other.',t:['Oaths','Courage','One hand']},
+{k:'heimdall',n:'Heimdall',r:'Watchman',g:'Æsir',ru:'ᚺ',img:'heimdall',pos:'40% 30%',d:'Guardian of Bifröst, the rainbow bridge. He needs less sleep than a bird and hears grass growing.',f:'Blows the Gjallarhorn to wake the gods, then fights Loki; they kill each other.',t:['Gjallarhorn','Bifröst','Gulltoppr']},
+{k:'baldr',n:'Baldr',r:'The bright one',g:'Æsir',ru:'ᛒ',img:'baldr',pos:'50% 20%',d:'Odin\'s most beloved son, fair and wise. Tricked by Loki, blind Höðr killed him with a dart of mistletoe; his death foretells the end.',f:'Already in Hel when the battle comes, he returns afterward to rule the reborn world.',t:['Light','Breiðablik','Rebirth']},
+{k:'freya',n:'Freyja',r:'Lady of the Vanir',g:'Vanir',ru:'ᚠ',img:'freya',pos:'50% 15%',d:'Goddess of love, gold and seiðr magic. She rides a chariot drawn by cats and wears the necklace Brísingamen; half the slain go to her hall Fólkvangr.',f:'The poems name no death for her; her hall receives the fallen of the last battle.',t:['Brísingamen','Seiðr','Fólkvangr']},
+{k:'loki',n:'Loki',r:'Trickster',g:'Jötnar',ru:'ᛚ',img:'loki',pos:'50% 60%',d:'Giant-born blood brother of Odin, clever and shifting. Father of Fenrir, Jörmungandr and Hel, he was bound beneath a dripping serpent for Baldr\'s death, while his wife Sigyn caught the venom in a bowl.',f:'Breaks free and steers the ship Naglfar against the gods, then dies fighting Heimdall.',t:['Shapeshifting','Naglfar','Sigyn']},
+{k:'hel',n:'Hel',r:'Ruler of the dead',g:'Jötnar',ru:'ᚺ',img:'hel',pos:'50% 25%',d:'Daughter of Loki, half living and half corpse. Odin set her over Helheim, home of those who die of sickness and age.',f:'Her people sail from the realm of the dead with Loki to the battlefield.',t:['Helheim','Garmr','Half-face']},
+{k:'fenrir',n:'Fenrir',r:'The great wolf',g:'Jötnar',ru:'ᚠ',img:'fenrir',pos:'35% 50%',d:'Son of Loki, grown so huge the gods bound him with Gleipnir, a dwarf-made fetter of impossible things.',f:'Breaks free, his jaws reaching earth to sky, and swallows Odin. Víðarr tears his jaws apart.',t:['Gleipnir','Sköll & Hati','Víðarr']},
+{k:'jor',n:'Jörmungandr',r:'World serpent',g:'Jötnar',ru:'ᛃ',img:'jor',pos:'30% 50%',d:'Son of Loki, cast into the sea by Odin. It grew to circle Midgard and bite its own tail.',f:'Rises from the ocean spewing venom; Thor slays it and dies of the poison.',t:['Midgard','Venom','Ouroboros']},
+{k:'surtr',n:'Surtr',r:'Fire giant',g:'Jötnar',ru:'ᛊ',img:'surtr',pos:'50% 15%',d:'Lord of Muspelheim, the realm of fire, holding a sword brighter than the sun.',f:'Kills Freyr, then flings fire over the earth until all nine realms burn.',t:['Muspelheim','Flame sword','The end']}
+];
+const sagas=[
+{n:'The binding of Fenrir',l:'Saga I · Gylfaginning 34',img:'tyr',pos:'50% 50%',d:'The gods twice tried to chain the growing wolf, and twice he broke free. The dwarves then forged Gleipnir from the sound of a cat\'s step, a woman\'s beard, the roots of a mountain, a bear\'s sinews, a fish\'s breath and a bird\'s spittle. Fenrir agreed to be bound only if a god put a hand in his mouth. Týr did, and lost it.'},
+{n:'The death of Baldr',l:'Saga II · Gylfaginning 49',img:'baldr',pos:'50% 25%',d:'Baldr dreamed of his death, so Frigg took oaths from fire, iron, stone, beasts and illness never to harm him. Only the mistletoe was too young to swear. Loki put a mistletoe dart in blind Höðr\'s hand, and the brightest of the gods fell.'},
+{n:'The last battle',l:'Saga III · Völuspá 44–58',img:'jor',pos:'50% 50%',d:'After three winters without summer, the wolves swallow sun and moon, Yggdrasil shakes, and Heimdall sounds the horn. Naglfar sails with Loki, Surtr comes from the south with fire, and the gods ride out to the plain of Vígríðr. Then the earth sinks, and in time rises again, green, with Baldr returned.'}
+];
+const omens=[
+['Fimbulwinter','Three winters follow one another with no summer between, and the world falls into war and broken kinship.'],
+['Sun and moon devoured','The wolves Sköll and Hati catch the sun and the moon at last, and the stars vanish from the sky.'],
+['The chains break','The earth trembles, the trees are torn up, and Fenrir and Loki tear free of their bonds.'],
+['Naglfar sets sail','The ship built from dead men\'s nails rides the flood as Jörmungandr heaves onto the land.'],
+['The horn sounds','Heimdall blows the Gjallarhorn, and Odin rides to Mímir\'s well for counsel one last time.']
+];
+const realms=[['Asgard','Home of the Æsir and the hall of Valhalla'],['Vanaheim','Realm of the Vanir, gods of harvest and magic'],['Álfheim','Land of the light elves, given to Freyr'],['Midgard','The world of men, ringed by the serpent'],['Jötunheim','Mountains and wastes of the giants'],['Svartálfheim','Deep halls of the dwarves, forgers of Gleipnir'],['Niflheim','Primordial ice and mist'],['Muspelheim','Primordial fire, ruled by Surtr'],['Helheim','The cold realm of the dead under Hel']];
+const $=id=>document.getElementById(id);
+const im=(n,pos,alt,lazy=1)=>'<img src="'+RGKIMG[n+'.jpg']+'" alt="'+alt+'"'+(lazy?' loading="lazy"':'')+' style="object-position:'+pos+'">';
+$('marquee').innerHTML=('<div>ᚱᚨᚷᚾᚨᚱᛟᚲ ✦ ᚬᚦᛁᚾ ✦ ᚦᛟᚱ ✦ ᛚᛟᚲᛁ ✦ ᚠᛖᚾᚱᛁᚱ ✦ ᛃᚬᚱᛗᚢᚾᚷᚨᚾᛞᚱ ✦ ᛊᚢᚱᛏᚱ ✦ ᚢᚨᛚᚺᚨᛚᛚ ✦ ᛁᚷᚷᛞᚱᚨᛊᛁᛚ ✦</div>').repeat(4);
+$('sagaList').innerHTML=sagas.map((s,i)=>'<button class="saga rv" data-s="'+i+'" style="transition-delay:'+i*.12+'s"><div class="th">'+im(s.img,s.pos,'')+'<span class="play"></span></div><b>'+s.n+'</b><i>'+s.l+'</i></button>').join('');
+const ruler=(g,c)=>'<button class="ruler '+c+'" data-g="'+g.k+'">'+im(g.img,g.pos,g.n)+'<span><b>'+g.n.toUpperCase()+'</b><span>'+g.r+'</span></span></button>';
+$('rulerList').innerHTML=ruler(Object.assign({},gods[2],{img:'friggc',pos:'50% 30%'}),'')+'<p class="mid">The Allfather and his queen sit in Asgard, knowing the doom that waits for them both.</p>'+ruler(Object.assign({},gods[0],{img:'odinc'}),'r');
+$('realmList').innerHTML=realms.map((r,i)=>'<li><span class="k">0'+(i+1)+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div></li>').join('');
+const draw=f=>{$('godList').innerHTML=gods.filter(g=>f==='all'||g.g===f).map((g,i)=>'<button class="god rv" data-g="'+g.k+'" style="transition-delay:'+(i%4)*.08+'s">'+im(g.img,g.pos,g.n)+'<em class="rune">'+g.ru+'</em><span class="cap"><b>'+g.n+'</b><span>'+g.r+'</span><span class="fate">'+g.f+'</span></span></button>').join('');observeAll()};
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function observeAll(){document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+draw('all');
+
+const modal=$('modal');let last=null;
+const open=h=>{last=document.activeElement;$('mBody').innerHTML=h;modal.classList.add('open');document.body.style.overflow='hidden';$('close').focus()};
+const close=()=>{modal.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
+$('close').addEventListener('click',close);
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-g]'),s=e.target.closest('[data-s]');
+ if(g){const o=gods.find(x=>x.k===g.dataset.g);open(im(o.img,o.pos,o.n,0)+'<div class="txt"><div class="kick">'+o.g+' · '+o.r+'</div><h3 id="mT">'+o.n+'</h3><p>'+o.d+'</p><p class="fatep"><b>At Ragnarök:</b> '+o.f+'</p><div class="tags">'+o.t.map(t=>'<span>'+t+'</span>').join('')+'</div></div>')}
+ if(s){const o=sagas[s.dataset.s];open(im(o.img,o.pos,o.n,0)+'<div class="txt"><div class="kick">'+o.l+'</div><h3 id="mT">'+o.n+'</h3><p>'+o.d+'</p></div>')}
+});
+
+let oi=0;const show=()=>{const sw=$('swap');sw.style.opacity=0;setTimeout(()=>{$('omenT').textContent=omens[oi][0];$('omenP').textContent=omens[oi][1];sw.style.opacity=1},200);$('dots').innerHTML=omens.map((_,i)=>'<i class="'+(i===oi?'on':'')+'"></i>').join('')};
+$('prev').addEventListener('click',()=>{oi=(oi+omens.length-1)%omens.length;show()});
+$('next').addEventListener('click',()=>{oi=(oi+1)%omens.length;show()});
+show();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=$('nav'),hero=$('heroImg'),valk=$('valkImg');
+let ticking=false;
+const onScroll=()=>{const y=scrollY;nav.classList.toggle('solid',y>60);
+ if(!reduce){if(y<innerHeight*1.2)hero.style.transform='translate3d(0,'+(y*.25)+'px,0)';const r=valk.parentElement.getBoundingClientRect();const o=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));valk.style.transform='translate3d(0,'+(o*-6)+'%,0)'}ticking=false};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+const cnt=document.querySelector('[data-count]');
+const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){cio.disconnect();if(reduce)return;const end=+cnt.dataset.count,t0=performance.now();const step=t=>{const p=Math.min((t-t0)/1600,1),v=Math.round(end*(1-Math.pow(1-p,3)));cnt.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}},{threshold:.5});
+cio.observe(cnt);
+
+const cv=$('embers'),cx=cv.getContext('2d');let W=0,H=0,ps=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+const spawn=()=>({x:W*(.35+Math.random()*.65),y:H+10,r:Math.random()*1.8+.4,vy:-(Math.random()*.6+.25),vx:(Math.random()-.5)*.3,a:Math.random()*.6+.25,w:Math.random()*Math.PI*2});
+for(let i=0;i<70;i++){const p=spawn();p.y=Math.random()*H;ps.push(p)}
+const loop=()=>{cx.clearRect(0,0,W,H);for(const p of ps){p.w+=.02;p.x+=p.vx+Math.sin(p.w)*.25;p.y+=p.vy;p.a-=.0009;if(p.y<-10||p.a<=0)Object.assign(p,spawn());cx.beginPath();cx.fillStyle='rgba(255,255,255,'+p.a+')';cx.shadowColor='#fff';cx.shadowBlur=8;cx.arc(p.x,p.y,p.r,0,7);cx.fill()}if(!document.hidden)requestAnimationFrame(loop);else setTimeout(loop,500)};
+if(!reduce)loop();
+
+const intro=$('intro');requestAnimationFrame(()=>$('bar').style.width='100%');
+let finished=false;
+const oroNav=document.getElementById('oroNav'),oroIntro=document.getElementById('oroIntro'),oroTk=document.getElementById('oroTk');
+const oroReduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(oroNav&&!oroReduce)oroNav.classList.add('wait');
+const EASE='cubic-bezier(.65,0,.15,1)';
+function oroHandoff(){
+  if(!oroNav||!oroIntro||oroReduce){oroNav&&oroNav.classList.remove('wait');return}
+  const a=oroIntro.getBoundingClientRect(),b=oroNav.getBoundingClientRect();
+  if(!a.width||!b.width){oroNav.classList.remove('wait');return}
+  const fly=oroIntro.cloneNode(true);fly.removeAttribute('id');fly.classList.remove('oro-intro');fly.classList.add('oro-fly');
+  fly.querySelectorAll('i').forEach(i=>i.style.animation='none');
+  Object.assign(fly.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+  fly.querySelector('.o-glow').style.opacity='.35';
+  document.body.appendChild(fly);oroIntro.style.visibility='hidden';
+  const sc=b.width/a.width,dx=b.left-a.left,dy=b.top-a.top;
+  const dur=1250;
+  fly.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:dur,easing:EASE,fill:'forwards'});
+  fly.querySelector('.o-ring').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:dur,easing:EASE,fill:'forwards'});
+  fly.querySelector('.o-glow').animate([{opacity:.35},{opacity:.9,offset:.5},{opacity:0}],{duration:dur,easing:'ease-in-out',fill:'forwards'});
+  setTimeout(()=>{oroNav.classList.remove('wait');
+    oroNav.animate([{transform:'scale(1.12)',filter:'brightness(1.9) drop-shadow(0 0 10px rgba(255,255,255,.6))'},{transform:'scale(.97)',offset:.45},{transform:'scale(1)',filter:'none'}],{duration:800,easing:'cubic-bezier(.22,1,.36,1)'});
+    fly.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>fly.remove();},dur);
+}
+const quick=document.documentElement.classList.contains('intro-quick');
+if(quick&&oroNav)oroNav.classList.remove('wait');
+const finish=()=>{if(finished)return;finished=true;
+  if(quick){intro.classList.add('done');observeAll();return}
+  try{sessionStorage.setItem('rgkIntro','1')}catch(e){}
+  const go2=()=>{if(go2.d)return;go2.d=1;oroHandoff();intro.classList.add('done');observeAll()};
+  const an=oroIntro&&!oroReduce?[...oroIntro.querySelectorAll('.o-ring,.o-core')].flatMap(i=>i.getAnimations()):[];
+  if(!an.length)return go2();
+  Promise.all(an.map(a=>a.finished.catch(()=>{}))).then(()=>setTimeout(go2,450));
+  setTimeout(go2,4300)};
+if(quick)finish();
+// nav hover: one smooth forward turn of the serpent
+if(oroNav&&!oroReduce){let busy=false;const logoA=oroNav.closest('a');
+  const spin=()=>{if(busy||oroNav.classList.contains('wait'))return;busy=true;
+    oroNav.querySelector('.o-ring').animate([{transform:'rotate(0)'},{transform:'rotate(360deg)'}],{duration:1400,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>busy=false};
+  logoA.addEventListener('mouseenter',spin);logoA.addEventListener('focus',spin)}
+// token emblem: reveal when it scrolls into view
+if(oroTk){if(oroReduce)oroTk.classList.add('on');else{const tio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){oroTk.classList.add('on');tio.disconnect()}}),{threshold:.4});tio.observe(oroTk)}}
+if(hero.complete)setTimeout(finish,900);else{hero.addEventListener('load',()=>setTimeout(finish,500));setTimeout(finish,3200)}
+const h1=document.querySelector('.hero h1');h1.setAttribute('aria-label',h1.textContent);h1.innerHTML=[...h1.textContent].map((c,i)=>'<span class="ch" aria-hidden="true" style="transition-delay:'+(i*.07)+'s">'+c+'</span>').join('');
+const heroEl=document.querySelector('.hero');const go=()=>heroEl.classList.add('go');
+const io2=new MutationObserver(()=>{if(intro.classList.contains('done')){go();io2.disconnect()}});io2.observe(intro,{attributes:true});setTimeout(go,4600);
+document.querySelectorAll('img').forEach(i=>{if(i.id==='heroImg')return;i.classList.add('fade');const ok=()=>i.classList.add('ok');i.complete?ok():i.addEventListener('load',ok)});
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.querySelectorAll&&n.querySelectorAll('img').forEach(i=>{i.classList.add('fade');const ok=()=>i.classList.add('ok');i.complete?ok():i.addEventListener('load',ok)})))).observe(document.body,{childList:true,subtree:true});
+const spot=$('spot');heroEl.addEventListener('pointermove',e=>{const r=heroEl.getBoundingClientRect();spot.style.setProperty('--mx',(e.clientX-r.left)+'px');spot.style.setProperty('--my',(e.clientY-r.top)+'px')});
+const fl=$('flash');let ac=null,master=null,drumT=null;
+const thunder=()=>{if(!ac||!master)return;const n=ac.currentTime,len=2.5,b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);const src=ac.createBufferSource();src.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=380;const g=ac.createGain();g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.9,n+.08);g.gain.exponentialRampToValueAtTime(.001,n+len);src.connect(f).connect(g).connect(master);src.start(n+.25)};
+const strike=()=>{if(!reduce&&scrollY<innerHeight){fl.classList.remove('on');void fl.offsetWidth;fl.classList.add('on');thunder()}setTimeout(strike,7000+Math.random()*9000)};setTimeout(strike,4500);
+const startAudio=()=>{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);master.gain.linearRampToValueAtTime(.55,ac.currentTime+2);
+ const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.2}
+ const wind=ac.createBufferSource();wind.buffer=b;wind.loop=true;const wf=ac.createBiquadFilter();wf.type='bandpass';wf.frequency.value=500;wf.Q.value=.6;const lfo=ac.createOscillator();lfo.frequency.value=.07;const lg=ac.createGain();lg.gain.value=300;lfo.connect(lg).connect(wf.frequency);const wg=ac.createGain();wg.gain.value=.5;wind.connect(wf).connect(wg).connect(master);wind.start();lfo.start();
+ [55,82.4].forEach(fq=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=fq;const of=ac.createBiquadFilter();of.type='lowpass';of.frequency.value=160;const og=ac.createGain();og.gain.value=.05;o.connect(of).connect(og).connect(master);o.start()});
+ const drum=()=>{const n=ac.currentTime;[0,.45].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(90,n+t);o.frequency.exponentialRampToValueAtTime(38,n+t+.5);g.gain.setValueAtTime(i?.35:.6,n+t);g.gain.exponentialRampToValueAtTime(.001,n+t+.9);o.connect(g).connect(master);o.start(n+t);o.stop(n+t+1)})};drum();drumT=setInterval(drum,2400)};
+const sb=$('sound');sb.addEventListener('click',async()=>{try{const on=sb.getAttribute('aria-pressed')!=='true';if(on){if(!ac)startAudio();else{await ac.resume();master.gain.linearRampToValueAtTime(.55,ac.currentTime+1)}}else if(ac){master.gain.linearRampToValueAtTime(0,ac.currentTime+.6);setTimeout(()=>ac.suspend(),700)}sb.setAttribute('aria-pressed',on);sb.classList.toggle('on',on);$('soundL').textContent=on?'Sound on':'Sound off'}catch(e){$('soundL').textContent='No audio'}});
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+/* Ragnarök motion layer: rune-decrypt headings, morphing cipher text, dot-matrix backdrops, drawn dividers, counters. */
+(() => {
+'use strict';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RUNES = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ';
+const GLYPH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const pick = s => s[Math.random() * s.length | 0];
+
+/* text morph: from whatever is shown to target, left to right, with a caret */
+function morph(el, target, {dur = 900, glyphs = GLYPH, caret = true} = {}){
+  if (el._m) cancelAnimationFrame(el._m);
+  if (reduce){ el.textContent = target; return; }
+  const from = el.textContent, len = Math.max(from.length, target.length), t0 = performance.now();
+  const step = t => {
+    const p = Math.min(1, (t - t0) / dur), edge = Math.floor(p * len);
+    let out = '';
+    for (let i = 0; i < len; i++){
+      const ch = target[i] ?? '';
+      if (i < edge) out += ch;
+      else if (i < edge + 3) out += ch === ' ' ? ' ' : pick(glyphs);
+      else out += from[i] ?? '';
+    }
+    el.textContent = out;
+    if (caret) el.classList.toggle('typing', p < 1);
+    if (p < 1) el._m = requestAnimationFrame(step); else { el.textContent = target; el.classList.remove('typing'); el._m = 0; }
+  };
+  el._m = requestAnimationFrame(step);
+}
+window.rgkMorph = morph;
+
+/* rune-decrypt headings when they enter the view */
+const heads = [...document.querySelectorAll('.sec, .valk h2, .token h2')];
+heads.forEach(h => { if (!h.getAttribute('aria-label')) h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); });
+const hio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; hio.unobserve(e.target);
+  const h = e.target;
+  if (h.children.length){ return; } // keep markup headings intact (line breaks)
+  const final = h.textContent;
+  h.textContent = [...final].map(c => c === ' ' ? ' ' : pick(RUNES)).join('');
+  morph(h, final, {dur: 1100, glyphs: RUNES, caret: false});
+}), {threshold: .4});
+heads.forEach(h => hio.observe(h));
+
+/* drawn dividers + panel borders: CSS does the drawing, JS flags them */
+const dio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('drawn'); dio.unobserve(e.target); } }), {threshold: .3});
+document.querySelectorAll('.rdiv, .panel, .step, .promise').forEach(el => dio.observe(el));
+
+/* counters: count up when visible */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, end = +String(el.textContent).replace(/[^0-9]/g, '') || 0;
+  if (reduce || !end) return;
+  const t0 = performance.now();
+  const step = t => { const p = Math.min(1, (t - t0) / 1400), v = Math.round(end * (1 - Math.pow(1 - p, 3))); el.textContent = v.toLocaleString('en-US'); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), {threshold: .6});
+document.querySelectorAll('.counters strong').forEach(el => cio.observe(el));
+
+/* dot-matrix backdrop that follows the hoard sections */
+const layer = document.getElementById('dotbg');
+if (layer){
+  const img = layer.querySelector('img');
+  const secs = [...document.querySelectorAll('[data-dots]')];
+  const vis = new Map();
+  const choose = () => {
+    let best = null, bv = 0;
+    vis.forEach((v, el) => { if (v > bv){ bv = v; best = el; } });
+    if (best && bv > .05){
+      const key = 'dots-' + best.dataset.dots + '.png', src = RGKIMG[key];
+      if (img.dataset.k !== key){ layer.classList.remove('on'); setTimeout(() => { img.src = src; img.dataset.k = key; layer.classList.add('on'); }, reduce ? 0 : 350); }
+      else layer.classList.add('on');
+      layer.dataset.side = best.dataset.side || 'right';
+    } else layer.classList.remove('on');
+  };
+  const sio = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.intersectionRatio)); choose(); }, {threshold: [0, .05, .15, .3, .5, .75, 1]});
+  secs.forEach(s => sio.observe(s));
+  if (!reduce){
+    let tk = false;
+    addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { img.style.transform = 'translate3d(0,' + (-(scrollY % 4000) * 0.04) + 'px,0)'; tk = false; }); }, {passive: true});
+  }
+}
+})();
+
+</script>
+<script>
+/* Ragnarök Vault: encrypted memory vault that runs in this browser.
+   Everything is encrypted with AES-GCM using a key derived (PBKDF2) from the rune key / recovery phrase. */
+(() => {
+'use strict';
+/* ===== $RAGNAROK token config: fill these in at launch ===== */
+const TOKEN = {
+  symbol: 'RAGNAROK',
+  address: '',          // token contract on Robinhood Chain, e.g. 0x…
+  burnPot: '',          // burn pot contract that buys back and burns
+  startSupply: 1e9,     // supply at launch, before any burn
+  explorer: 'https://robinhoodchain.blockscout.com',
+  buyUrl: 'https://ponsfamily.com/launchpad/'   // the token address is appended
+};
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => { const u = new Uint8Array(buf); let out = ''; for (let i = 0; i < u.length; i += 0x8000) out += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(out); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const sha = async s => hex(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+const uid = () => hex(crypto.getRandomValues(new Uint8Array(6)));
+const fmtDate = t => new Date(t).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'});
+const fmtTime = t => new Date(t).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); return true; } catch { return false; } },
+  del(k){ try { localStorage.removeItem(k); } catch {} }
+};
+const KEY = 'rgk.vault.v1', META = 'rgk.meta.v1';
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2200); };
+const copy = async (text, label = 'Copied') => { try { await navigator.clipboard.writeText(text); toast(label); } catch { toast('Copy blocked here: select the text and copy it'); } };
+
+/* ---------- crypto ---------- */
+async function deriveKey(secret, salt){
+  const base = await crypto.subtle.importKey('raw', enc.encode(secret.normalize('NFKD').trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:250000, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+}
+async function seal(key, obj){ const iv = crypto.getRandomValues(new Uint8Array(12)); const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, enc.encode(JSON.stringify(obj))); return {iv:b64(iv), ct:b64(ct)}; }
+async function open(key, box){ const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(box.iv)}, key, unb64(box.ct)); return JSON.parse(dec.decode(pt)); }
+
+const WORDS = 'ash bifrost raven wolf frost ember oath rune shield spear helm horn mead hall forge anvil iron gold silver stone river fjord storm thunder hammer serpent eagle stag boar bear oak pine moss snow ice fire smoke sky star moon sun dawn dusk night tide wave shore cliff peak vale glade root branch leaf seed harvest ale bread hearth longship sail oar keel drum chant saga skald verse song wisdom memory thought eye well spring winter summer autumn north south east west giant dwarf elf norn valkyrie warrior chief king queen jarl thane bond kin friend guest gift ring torc cloak boot belt axe sword bow arrow mail wolfskin feather claw fang tusk antler hoof mane tail wing nest cave mound barrow grave ghost dream omen fate doom light shadow ember2 flame cinder coal salt amber pearl bone tooth skull crow hawk owl lynx otter seal whale salmon herring cod grain barley rye flax wool loom spindle thread needle cup bowl cauldron kettle spoon knife lamp torch candle beacon bell gate door wall tower bridge road path trail track mark sign token shrine altar grove temple idol charm ward knot braid hood mask crown throne sceptre banner flag ward2 hill dale moor heath marsh bog lake pool brook rain hail mist fog cloud gale breeze calm quiet echo voice word name tale lore law truth'.split(' ').filter((w, i, a) => a.indexOf(w) === i && !/\d/.test(w));
+const newPhrase = () => Array.from(crypto.getRandomValues(new Uint32Array(24)), n => WORDS[n % WORDS.length]).join(' ');
+
+/* ---------- state ---------- */
+let key = null, salt = null, S = null, tab = 'memories', q = '', view = 'list', pendingRead = null;
+const DEFAULT_FOLDERS = [['work','Work','ᚹ'],['writing','Writing','ᚱ'],['health','Health','ᚺ'],['money','Money','ᚠ'],['personal','Personal','ᛗ']];
+function freshState(){
+  const now = Date.now();
+  return {
+    created: now,
+    folders: DEFAULT_FOLDERS.map(([id, name, rune]) => ({id, name, rune})),
+    memories: [
+      {id:uid(), folder:'work', text:'Prefers answers that start with the conclusion, then the detail.', ts:now - 864e5*20, src:'you'},
+      {id:uid(), folder:'writing', text:'Writes in short sentences. Dislikes filler words and exclamation marks.', ts:now - 864e5*9, src:'you'},
+      {id:uid(), folder:'personal', text:'Time zone is Asia/Jakarta (UTC+7).', ts:now - 864e5*2, src:'you'}
+    ],
+    inbox: [
+      {id:uid(), from:'Claude Desktop', folder:'work', text:'Is building a Norse-themed website called Ragnarök.', ts:now - 36e5},
+      {id:uid(), from:'Cursor', folder:'work', text:'Uses plain HTML, CSS and JavaScript for landing pages.', ts:now - 72e5}
+    ],
+    apps: [
+      {id:'claude', name:'Claude Desktop', key:'rgk_' + uid() + uid(), folders:['work','writing'], revoked:false},
+      {id:'chatgpt', name:'ChatGPT', key:'rgk_' + uid() + uid(), folders:['writing'], revoked:false},
+      {id:'cursor', name:'Cursor', key:'rgk_' + uid() + uid(), folders:['work'], revoked:false},
+      {id:'claude-code', name:'Claude Code', key:'rgk_' + uid() + uid(), folders:['work'], revoked:false}
+    ],
+    log: [], seals: [], shares: [],
+    legacy: {name:'', contact:'', days:180, note:''},
+    self: ''
+  };
+}
+const folderOf = id => S.folders.find(f => f.id === id) || {id, name:id, rune:'ᛟ'};
+function writeMeta(){
+  const m = {vaults:1, memories:S.memories.length, reads:S.log.length, seals:S.seals.length, updated:Date.now()};
+  store.set(META, JSON.stringify(m)); document.dispatchEvent(new CustomEvent('rgk:meta', {detail:m}));
+}
+async function save(){
+  const box = await seal(key, S);
+  const ok = store.set(KEY, JSON.stringify({v:1, salt:b64(salt), ...box}));
+  writeMeta();
+  if (!ok) toast('This browser blocked storage: the vault lives only until you close the page');
+  push();
+}
+
+/* ---------- sync (server holds ciphertext only) ---------- */
+// The secret gives three independent things: the AES key (PBKDF2 with the vault's own salt, as before), and, with a fixed
+// salt, a vault id + an auth token for the server. The server stores the encrypted block and sha256(auth); it never sees the secret.
+const API = location.protocol === 'file:' ? null : location.origin;
+let SYNC = null, pushT = null, pulling = false, lastPull = 0;
+async function syncIds(secret){
+  const base = await crypto.subtle.importKey('raw', enc.encode(secret.normalize('NFKD').trim().toLowerCase()), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', salt:enc.encode('ragnarok-vault-sync-v1'), iterations:250000, hash:'SHA-256'}, base, 512));
+  return {id: hex(await crypto.subtle.digest('SHA-256', bits.slice(0, 32))), auth: hex(bits.slice(32))};
+}
+async function api(method, p, body, auth){
+  if (!API) throw new Error('offline');
+  const r = await fetch(API + p, {method, headers:Object.assign({'content-type':'application/json'}, auth ? {'x-vault-auth':auth} : {}), body:body ? JSON.stringify(body) : undefined});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(j.error || ('HTTP ' + r.status)), {status:r.status});
+  return j;
+}
+// per-app keys: kid addresses the app's box on the server, the AES key encrypts it; both come from the app key alone
+const appCrypto = {};
+async function appKeys(appKey){
+  if (appCrypto[appKey]) return appCrypto[appKey];
+  const k = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', enc.encode('rgk-app-enc:' + appKey)), 'AES-GCM', false, ['encrypt','decrypt']);
+  return appCrypto[appKey] = {kid: await sha('rgk-app-id:' + appKey), key: k};
+}
+async function appBoxes(){
+  const out = [];
+  for (const a of S.apps.filter(a => !a.revoked)){
+    const {kid, key: k} = await appKeys(a.key);
+    const mem = S.memories.filter(m => a.folders.includes(m.folder));
+    const box = await seal(k, {v:1, app:a.name, halls:S.folders.filter(x => a.folders.includes(x.id)).map(x => ({id:x.id, name:x.name})),
+      memories:mem.map(m => ({id:m.id, hall:m.folder, text:m.text, ts:m.ts})), self:S.self || '', updated:Date.now()});
+    out.push({kid, box, ids:mem.map(m => m.id)});
+  }
+  return out;
+}
+function push(){
+  if (!SYNC || !S || !API) return;
+  clearTimeout(pushT);
+  pushT = setTimeout(async () => {
+    try {
+      const raw = JSON.parse(store.get(KEY) || 'null') || {salt:b64(salt), ...(await seal(key, S))};
+      await api('PUT', '/api/vault/' + SYNC.id, {salt:raw.salt, box:{iv:raw.iv, ct:raw.ct}, apps:await appBoxes()}, SYNC.auth);
+      syncNote('Synced ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}));
+    } catch (e) { syncNote(e.status === 403 ? 'Sync refused: this key belongs to another vault on the server' : 'Not synced (offline). Saved on this device.'); }
+  }, 700);
+}
+function syncNote(t){ syncNote.t = t; const el = document.getElementById('syncSt'); if (el) el.textContent = t; }
+/** pull reads, Runestones and ravens written on the server into the local vault */
+async function pull(){
+  if (!SYNC || !S || !API || pulling) return;
+  pulling = true;
+  try {
+    const d = await api('GET', '/api/vault/' + SYNC.id, null, SYNC.auth);
+    const byKid = {};
+    for (const a of S.apps) byKid[(await appKeys(a.key)).kid] = a;
+    let changed = false;
+    for (const r of d.reads || []){
+      if (S.log.some(e => e.id === r.id)) continue;
+      const a = byKid[r.kid], folders = [...new Set(r.ids.map(id => S.memories.find(m => m.id === id)?.folder).filter(Boolean))];
+      S.log.push({id:r.id, ts:r.ts, app:a ? a.name : 'revoked app', kid:r.kid, folders, ids:r.ids, hash:r.hash, server:true}); changed = true;
+    }
+    S.log.sort((x, y) => y.ts - x.ts);
+    for (const z of d.seals || []) if (!S.seals.some(x => x.id === z.id)){ S.seals.push({...z, server:true}); changed = true; }
+    S.seals.sort((x, y) => y.ts - x.ts);
+    const done = [];
+    for (const rv of d.ravens || []){
+      done.push(rv.id);
+      const a = byKid[rv.kid]; if (!a) continue;
+      try { const m = await open((await appKeys(a.key)).key, rv.box); if (S.inbox.some(x => x.id === rv.id)) continue;
+        const hall = a.folders.includes(m.hall) ? m.hall : (a.folders[0] || 'personal');
+        S.inbox.unshift({id:rv.id, from:a.name, folder:hall, text:String(m.text || '').slice(0, 4000), ts:rv.ts}); changed = true; } catch {}
+    }
+    if (done.length) await api('POST', '/api/vault/' + SYNC.id + '/ravens/ack', {ids:done}, SYNC.auth).catch(() => {});
+    S.legacyServer = d.legacy;
+    lastPull = Date.now();
+    if (changed){ await save(); if ($('#vault').classList.contains('open')) render(); toast('New reads or ravens from your apps'); }
+  } catch (e) { if (e.status === 404) push(); }
+  finally { pulling = false; }
+}
+setInterval(() => { if (S && document.visibilityState === 'visible') pull(); }, 30000);
+/** open a vault that lives on the server (new device): id + auth from the secret, then the salt, then the box */
+async function openRemote(secret){
+  const ids = await syncIds(secret);
+  const d = await api('GET', '/api/vault/' + ids.id, null, ids.auth);
+  const sl = unb64(d.salt), k = await deriveKey(secret, sl), st = await open(k, d.box);
+  salt = sl; key = k; S = st; SYNC = ids;
+  store.set(KEY, JSON.stringify({v:1, salt:d.salt, ...d.box})); writeMeta();
+  pull();
+}
+async function legacyPackage(){
+  const raw = crypto.getRandomValues(new Uint8Array(32)), k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
+  const lid = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const box = await seal(k, {v:1, heir:S.legacy.name, note:S.legacy.note, self:S.self || '', halls:S.folders.map(x => ({id:x.id, name:x.name})), memories:S.memories.map(m => ({hall:m.folder, text:m.text, ts:m.ts})), sealed:Date.now()});
+  await api('PUT', '/api/vault/' + SYNC.id + '/legacy', {lid, days:S.legacy.days, box}, SYNC.auth);
+  return location.origin + '/legacy#' + lid + '.' + b64(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/* ---------- read log + seals (Merkle) ---------- */
+async function merkle(leaves){
+  if (!leaves.length) return {root:await sha(''), layers:[[]]};
+  let layer = leaves.slice(), layers = [layer];
+  while (layer.length > 1){
+    const next = [];
+    for (let i = 0; i < layer.length; i += 2) next.push(await sha(layer[i] + (layer[i + 1] ?? layer[i])));
+    layer = next; layers.push(layer);
+  }
+  return {root:layer[0], layers};
+}
+function proofFor(layers, idx){
+  const steps = [];
+  for (let l = 0; l < layers.length - 1; l++){
+    const L = layers[l], sib = idx ^ 1;
+    steps.push({side: idx % 2 ? 'left' : 'right', hash: L[sib] ?? L[idx]});
+    idx = idx >> 1;
+  }
+  return steps;
+}
+async function verifyProof(leaf, steps, root){
+  let h = leaf;
+  for (const s of steps) h = await sha(s.side === 'left' ? s.hash + h : h + s.hash);
+  return h === root;
+}
+async function logRead(app, folders, ids){
+  const e = {id:uid(), ts:Date.now(), app, folders, ids};
+  e.hash = await sha(JSON.stringify([e.id, e.ts, e.app, e.folders, e.ids]));
+  S.log.unshift(e);
+  return e;
+}
+async function sealHour(){
+  const hour = Math.floor(Date.now() / 36e5) * 36e5;
+  const sealed = new Set(S.seals.flatMap(s => s.entries));
+  const entries = S.log.filter(e => !sealed.has(e.id)).reverse();
+  if (!entries.length){ toast('No new reads to seal'); return; }
+  const {root} = await merkle(entries.map(e => e.hash));
+  const prev = S.seals[0]?.root || '0'.repeat(64);
+  S.seals.unshift({id:uid(), hour, ts:Date.now(), root, prev, chain:await sha(prev + root), entries:entries.map(e => e.id)});
+  await save(); toast('Runestone carved'); render();
+}
+
+/* ---------- simulate an app read (what an MCP connector would get) ---------- */
+async function simulateRead(appId){
+  const app = S.apps.find(a => a.id === appId);
+  if (!app || app.revoked){ pendingRead = {app:app?.name || appId, denied:true}; render(); return; }
+  const allowed = S.memories.filter(m => app.folders.includes(m.folder));
+  const blocked = S.memories.length - allowed.length;
+  const e = await logRead(app.name, app.folders, allowed.map(m => m.id));
+  pendingRead = {app:app.name, allowed, blocked, hash:e.hash};
+  await save(); render();
+}
+
+/* ---------- import ChatGPT / Claude export ---------- */
+function parseExport(json){
+  const out = [];
+  const arr = Array.isArray(json) ? json : (json.conversations || []);
+  for (const c of arr){
+    if (c.mapping){ // ChatGPT
+      const msgs = Object.values(c.mapping).map(n => n.message).filter(m => m && m.author?.role === 'user' && m.content?.parts);
+      msgs.sort((a, b) => (a.create_time || 0) - (b.create_time || 0));
+      const first = msgs[0]?.content.parts.filter(p => typeof p === 'string').join(' ') || '';
+      out.push({title:c.title || 'Untitled chat', text:first, ts:(c.create_time || Date.now() / 1000) * 1000, src:'ChatGPT'});
+    } else if (c.chat_messages){ // Claude
+      const first = c.chat_messages.find(m => m.sender === 'human');
+      const t = first?.text || (first?.content || []).map(x => x.text || '').join(' ') || '';
+      out.push({title:c.name || 'Untitled chat', text:t, ts:Date.parse(c.created_at) || Date.now(), src:'Claude'});
+    }
+  }
+  return out;
+}
+async function importFile(file){
+  let text;
+  if (/\.zip$/i.test(file.name)){
+    if (!window.JSZip){ toast('Zip support did not load: unzip and pick conversations.json'); return; }
+    const zip = await JSZip.loadAsync(file);
+    const entry = Object.values(zip.files).find(f => /conversations\.json$/i.test(f.name));
+    if (!entry){ toast('No conversations.json inside that zip'); return; }
+    text = await entry.async('string');
+  } else text = await file.text();
+  let json; try { json = JSON.parse(text); } catch { toast('That file is not valid JSON'); return; }
+  const items = parseExport(json);
+  if (!items.length){ toast('No conversations found in that file'); return; }
+  if (!S.folders.some(f => f.id === 'imported')) S.folders.push({id:'imported', name:'Imported history', rune:'ᛁ'});
+  for (const it of items){
+    const body = (it.title + (it.text ? '\n' + it.text.slice(0, 400) : '')).trim();
+    S.memories.push({id:uid(), folder:'imported', text:body, ts:it.ts, src:it.src});
+  }
+  await save(); toast(items.length + ' conversations became memories'); tab = 'memories'; render();
+}
+
+/* ---------- folder sharing ---------- */
+async function makeShare(folderId){
+  const f = folderOf(folderId);
+  const k = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, true, ['encrypt','decrypt']);
+  const raw = await crypto.subtle.exportKey('raw', k);
+  const box = await seal(k, {folder:f.name, memories:S.memories.filter(m => m.folder === folderId).map(({text, ts}) => ({text, ts}))});
+  const code = ['RGK1', b64(raw), box.iv, box.ct].join('.');
+  S.shares.unshift({id:uid(), folder:folderId, ts:Date.now(), fp:(await sha(code)).slice(0, 12), active:true});
+  await save(); return code;
+}
+async function receiveShare(code){
+  const [tag, k, iv, ct] = code.trim().split('.');
+  if (tag !== 'RGK1' || !ct) throw new Error('bad');
+  const key2 = await crypto.subtle.importKey('raw', unb64(k), 'AES-GCM', false, ['decrypt']);
+  const data = await open(key2, {iv, ct});
+  const id = 'shared-' + uid();
+  S.folders.push({id, name:'Shared: ' + data.folder, rune:'ᚷ'});
+  data.memories.forEach(m => S.memories.push({id:uid(), folder:id, text:m.text, ts:m.ts, src:'share'}));
+  await save(); return data.memories.length;
+}
+
+/* ---------- smart memory helpers ---------- */
+const words = t => new Set(t.toLowerCase().match(/[a-zà-ÿ0-9]{3,}/g) || []);
+function dupes(){
+  const ids = new Set(), ws = S.memories.map(m => words(m.text));
+  for (let i = 0; i < ws.length; i++) for (let j = i + 1; j < ws.length; j++){
+    const a = ws[i], b = ws[j]; if (!a.size || !b.size) continue;
+    let inter = 0; a.forEach(w => b.has(w) && inter++);
+    if (inter / (a.size + b.size - inter) >= 0.7){ ids.add(S.memories[i].id); ids.add(S.memories[j].id); }
+  }
+  return ids;
+}
+function search(list){
+  if (!q.trim()) return list;
+  const qw = [...words(q)];
+  return list.map(m => { const t = m.text.toLowerCase(); let s = 0; qw.forEach(w => { if (t.includes(w)) s += 2; else if (t.includes(w.slice(0, 4))) s += 1; }); return {m, s}; })
+    .filter(x => x.s > 0).sort((a, b) => b.s - a.s).map(x => x.m);
+}
+
+/* ---------- UI ---------- */
+const TABS = [['memories','Memories'],['ravens','Ravens'],['halls','Halls'],['apps','Apps'],['import','Import'],['log','Saga log'],['seals','Runestones'],['share','Sharing'],['self','Self card'],['legacy','Legacy'],['settings','Keys & backup']];
+function shell(){
+  const root = document.createElement('div');
+  root.id = 'vault'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Ragnarök Vault');
+  root.innerHTML = '<button class="vx" id="vClose" aria-label="Close vault">×</button><aside id="vNav"></aside><main id="vMain"></main>';
+  document.body.appendChild(root);
+  const t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t);
+  $('#vClose').addEventListener('click', closeVault);
+  root.addEventListener('click', onClick); root.addEventListener('change', onChange); root.addEventListener('input', onInput);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('open') && !$('#modal.open')) closeVault(); });
+}
+function openVault(){ $('#vault').classList.add('open'); document.body.style.overflow = 'hidden'; if (location.hash !== '#vault') history.replaceState(null, '', '#vault'); render(); setTimeout(() => ($('#vMain input,#vMain button') || $('#vClose')).focus(), 50); }
+function closeVault(){ $('#vault').classList.remove('open'); document.body.style.overflow = ''; if (location.hash === '#vault') history.replaceState(null, '', '#hoard'); }
+
+function render(){
+  const nav = $('#vNav'), main = $('#vMain');
+  if (!S){ nav.innerHTML = '<div class="brand">Vault</div>'; main.innerHTML = gate(); return; }
+  nav.innerHTML = '<div class="brand"><span>Vault</span><span class="rune">ᛗ</span></div>' + TABS.map(([id, label]) => {
+    const n = id === 'ravens' ? S.inbox.length : id === 'memories' ? S.memories.length : 0;
+    return '<button class="tab" data-tab="' + id + '" aria-current="' + (tab === id) + '"><span>' + label + '</span>' + (n ? '<span class="badge">' + n + '</span>' : '') + '</button>';
+  }).join('') + '<div class="grow"></div><button class="tab" data-act="lock"><span>Lock vault</span><span class="rune">ᛁ</span></button>';
+  main.innerHTML = ({memories, ravens, halls, apps, import:importView, log, seals, share, self:selfView, legacy, settings})[tab]();
+}
+const folderOpts = (sel, withAll) => (withAll ? '<option value="">All halls</option>' : '') + S.folders.map(f => '<option value="' + esc(f.id) + '"' + (f.id === sel ? ' selected' : '') + '>' + esc(f.name) + '</option>').join('');
+
+function gate(){
+  const has = !!store.get(KEY);
+  if (has) return '<div class="gate"><p class="kick2">Locked</p><h2>Open your vault</h2><p class="lead">Enter your rune key or your 24-word recovery phrase. It never leaves this browser.</p>' +
+    '<form id="unlockF"><label class="kick2" for="uk">Rune key or recovery phrase</label><input class="vin" id="uk" type="password" autocomplete="current-password" style="width:100%" required><div class="vrow" style="margin-top:12px"><button class="vbtn">Unlock</button><button type="button" class="vbtn alt" data-act="wipe">Forget this vault</button></div></form><p class="note" id="gErr" role="alert"></p></div>';
+  const phrase = gate.phrase || (gate.phrase = newPhrase());
+  return '<div class="gate"><p class="kick2">New vault</p><h2>Forge your vault</h2><p class="lead">Your memories are encrypted here, in this browser, before they are stored. Pick how you will open it.</p>' +
+    '<div class="seg" role="group" aria-label="Sign-in method"><button type="button" data-gm="key" aria-pressed="' + (gate.m !== 'phrase') + '">Rune key</button><button type="button" data-gm="phrase" aria-pressed="' + (gate.m === 'phrase') + '">Recovery phrase</button></div>' +
+    (gate.m === 'phrase'
+      ? '<p class="note">Write these 24 words down in order. They are the only way back in.</p><div class="phrase">' + phrase.split(' ').map(w => '<span>' + esc(w) + '</span>').join('') + '</div><div class="vrow"><button type="button" class="vbtn alt sm" data-act="copyPhrase">Copy words</button><button type="button" class="vbtn alt sm" data-act="newPhrase">New words</button></div><form id="createF" data-mode="phrase"><label style="display:flex;gap:8px;align-items:center;margin:8px 0 14px"><input type="checkbox" required> I have written the words down</label><button class="vbtn">Forge vault</button></form>'
+      : '<form id="createF" data-mode="key"><label class="kick2" for="ck">Rune key (at least 10 characters)</label><input class="vin" id="ck" type="password" minlength="10" autocomplete="new-password" style="width:100%" required><label class="kick2" for="ck2" style="display:block;margin-top:12px">Repeat it</label><input class="vin" id="ck2" type="password" minlength="10" autocomplete="new-password" style="width:100%" required><button class="vbtn" style="margin-top:14px">Forge vault</button></form>') +
+    '<form id="remoteF" class="card" style="margin-top:18px"><label class="kick2" for="rk">Already have a vault on another device?</label><input class="vin" id="rk" type="password" autocomplete="current-password" placeholder="Rune key or recovery phrase" style="width:100%" required><button class="vbtn alt" style="margin-top:10px">Open it here</button></form>' +
+    '<p class="note" id="gErr" role="alert"></p><p class="note">A wallet or passkey sign-in needs a hosted service; this vault uses a key only you hold. If you lose it, nobody can open the vault.</p></div>';
+}
+
+function memories(){
+  const d = dupes();
+  const fsel = memories.f || '';
+  let list = S.memories.filter(m => !fsel || m.folder === fsel).sort((a, b) => b.ts - a.ts);
+  list = search(list);
+  const card = m => '<article class="mem"><div class="meta"><span class="fold">' + esc(folderOf(m.folder).rune + ' ' + folderOf(m.folder).name) + '</span><span>' + fmtDate(m.ts) + '</span><span>' + esc(m.src) + '</span>' + (d.has(m.id) ? '<span class="dup">possible duplicate</span>' : '') + '</div><p>' + esc(m.text) + '</p><div class="ops"><button class="vbtn alt sm" data-act="edit" data-id="' + m.id + '">Edit</button><button class="vbtn alt sm" data-act="del" data-id="' + m.id + '">Delete</button></div></article>';
+  let body;
+  if (!list.length) body = '<div class="empty">' + (q ? 'Nothing matches that search.' : 'No memories in this hall yet.') + '</div>';
+  else if (view === 'timeline'){
+    const groups = {}; list.forEach(m => { const k = new Date(m.ts).toLocaleDateString('en-GB', {month:'long', year:'numeric'}); (groups[k] = groups[k] || []).push(m); });
+    body = Object.entries(groups).map(([k, v]) => '<div class="month">' + esc(k) + ' · ' + v.length + '</div>' + v.map(card).join('')).join('');
+  } else body = list.map(card).join('');
+  return '<h2>Memories</h2><p class="lead">What your AI apps may know about you, encrypted in this browser. Each app only reads the halls you allow.</p>' +
+    '<form id="addF" class="card" style="margin-bottom:18px"><label class="kick2" for="mt">New memory</label><textarea class="vta" id="mt" required placeholder="Something an AI should remember about you"></textarea><div class="vrow" style="margin:10px 0 0"><select class="vsel" id="mf" aria-label="Hall">' + folderOpts('personal') + '</select><button class="vbtn">Save memory</button></div></form>' +
+    '<div class="vrow"><input class="vin" id="mq" type="search" placeholder="Search memories" value="' + esc(q) + '" aria-label="Search memories" style="flex:1;min-width:180px"><select class="vsel" id="mfil" aria-label="Filter by hall">' + folderOpts(fsel, true) + '</select><div class="seg" role="group" aria-label="View" style="margin:0"><button data-view="list" aria-pressed="' + (view === 'list') + '">List</button><button data-view="timeline" aria-pressed="' + (view === 'timeline') + '">Timeline</button></div></div>' +
+    '<div id="memList">' + body + '</div>';
+}
+function ravens(){
+  return '<h2>Ravens</h2><p class="lead">Like Huginn and Muninn, apps you allow can bring back what they learned. Nothing enters the vault until you keep it.</p>' +
+    (S.inbox.length ? S.inbox.map(r => '<div class="raven" style="margin-bottom:10px"><div class="from">From ' + esc(r.from) + ' · ' + fmtTime(r.ts) + ' · for ' + esc(folderOf(r.folder).name) + '</div><q>' + esc(r.text) + '</q><div class="acts"><button data-act="keep" data-id="' + r.id + '">Keep</button><button data-act="merge" data-id="' + r.id + '">Merge</button><button data-act="reject" data-id="' + r.id + '">Reject</button></div></div>').join('')
+      : '<div class="empty">No ravens waiting. Send one yourself to see the flow.</div>') +
+    '<form id="ravenF" class="card" style="margin-top:18px"><label class="kick2" for="rt">Send a test raven from an app</label><div class="vrow" style="margin:6px 0 8px"><select class="vsel" id="ra" aria-label="App">' + S.apps.map(a => '<option>' + esc(a.name) + '</option>').join('') + '</select><select class="vsel" id="rf" aria-label="Hall">' + folderOpts('work') + '</select></div><input class="vin" id="rt" required placeholder="A memory the app suggests" style="width:100%"><button class="vbtn alt" style="margin-top:10px">Send raven</button></form>';
+}
+function halls(){
+  return '<h2>Halls</h2><p class="lead">Folders that group your memories. Permissions are set per hall.</p><div class="vgrid">' + S.folders.map(f => {
+    const n = S.memories.filter(m => m.folder === f.id).length, readers = S.apps.filter(a => !a.revoked && a.folders.includes(f.id)).map(a => a.name);
+    return '<div class="card"><h3><span class="rune">' + esc(f.rune) + '</span> ' + esc(f.name) + '</h3><p class="note">' + n + ' memories · ' + (readers.length ? 'read by ' + esc(readers.join(', ')) : 'no app can read it') + '</p>' + (DEFAULT_FOLDERS.some(d => d[0] === f.id) ? '' : '<button class="vbtn alt sm" data-act="delFolder" data-id="' + esc(f.id) + '">Remove hall</button>') + '</div>';
+  }).join('') + '</div><form id="folderF" class="vrow" style="margin-top:18px"><input class="vin" id="fn" required placeholder="New hall name" aria-label="New hall name"><button class="vbtn">Add hall</button></form>';
+}
+function apps(){
+  const r = pendingRead;
+  return '<h2>Apps</h2><p class="lead">Each app gets its own key and only the halls you switch on. Revoking a key stops it on its next read.</p><div class="vgrid">' + S.apps.map(a =>
+    '<div class="card"><h3>' + esc(a.name) + '</h3><div class="k">' + (a.revoked ? 'key revoked' : esc(a.key.slice(0, 10)) + '••••••••') + '</div><ul class="perm">' + S.folders.map(f =>
+      '<li><span><b>' + esc(f.name) + '</b></span><button class="sw" role="switch" aria-label="' + esc(a.name + ' can read ' + f.name) + '" aria-checked="' + a.folders.includes(f.id) + '" data-act="perm" data-app="' + a.id + '" data-f="' + esc(f.id) + '"' + (a.revoked ? ' disabled' : '') + '></button></li>').join('') +
+    '</ul><div class="vrow" style="margin:12px 0 0"><button class="vbtn sm" data-act="read" data-app="' + a.id + '">Simulate read</button>' + (a.revoked ? '<button class="vbtn alt sm" data-act="reissue" data-app="' + a.id + '">New key</button>' : '<button class="vbtn alt sm" data-act="copyKey" data-app="' + a.id + '">Copy key</button><button class="vbtn alt sm" data-act="revoke" data-app="' + a.id + '">Revoke</button>') + '</div></div>').join('') + '</div>' +
+    (r ? '<div class="card" style="margin-top:18px" aria-live="polite"><h3>What ' + esc(r.app) + ' received</h3>' + (r.denied ? '<p>Request refused: this key is revoked.</p>' :
+      '<p class="note">' + r.allowed.length + ' memories readable · ' + r.blocked + ' stayed encrypted · logged as <span class="mono">' + esc(r.hash.slice(0, 16)) + '…</span></p>' + (r.allowed.length ? '<ul>' + r.allowed.slice(0, 8).map(m => '<li>' + esc(m.text.slice(0, 140)) + '</li>').join('') + '</ul>' : '')) + '</div>' : '') +
+    '<form id="addAppF" class="card" style="margin-top:18px"><label class="kick2" for="an">Add an app</label><div class="vrow" style="margin:6px 0 0"><input class="vin" id="an" maxlength="40" required placeholder="App name, e.g. Windsurf"><button class="vbtn alt">Add</button></div></form>' +
+    '<div class="card" style="margin-top:18px"><h3>Connect over MCP</h3><p class="note">Add this to your app\'s MCP config with that app\'s key. Tools: search, list halls, read memory, recent, suggest to Ravens, ask your AI self. Every fetch is logged by the server in your Saga log; revoking the key stops it on its next request. <span id="syncSt">' + esc(syncNote.t || (SYNC ? 'Sync on' : '')) + '</span></p><div class="code"><pre id="mcpCfg">' + esc(mcpConfig(S.apps[0])) + '</pre><button data-act="copyCfg">Copy</button></div></div>';
+}
+const mcpConfig = a => JSON.stringify({mcpServers:{ragnarok:{command:'npx', args:['-y','ragnarok-vault-mcp'], env:Object.assign({RAGNAROK_APP_KEY:a ? a.key : 'rgk_…'}, API && !/ragnarokforge\.xyz$/.test(location.host) ? {RAGNAROK_URL:location.origin} : {})}}}, null, 2);
+function importView(){
+  return '<h2>Import</h2><p class="lead">Bring your history from ChatGPT or Claude. The file is opened in this browser and never uploaded; each conversation becomes a dated memory in "Imported history".</p>' +
+    '<div class="card"><label class="kick2" for="impF">Export file (.zip or conversations.json)</label><input id="impF" type="file" accept=".zip,.json,application/json,application/zip" class="vin" style="width:100%"><p class="note">ChatGPT: Settings → Data controls → Export data. Claude: Settings → Privacy → Export data. Both arrive by email as a zip.</p></div>';
+}
+function log(){
+  return '<h2>Saga log</h2><p class="lead">Every read by every app, with a fingerprint. Carve the log into a Runestone to make it tamper-evident.</p>' +
+    (S.log.length ? '<div class="scroll"><table class="log"><thead><tr><th>When</th><th>App</th><th>Halls</th><th>Memories</th><th>Fingerprint</th></tr></thead><tbody>' + S.log.slice(0, 200).map(e => '<tr><td>' + fmtTime(e.ts) + '</td><td>' + esc(e.app) + '</td><td>' + esc(e.folders.map(f => folderOf(f).name).join(', ') || '–') + '</td><td>' + e.ids.length + '</td><td class="h">' + esc(e.hash.slice(0, 24)) + '…</td></tr>').join('') + '</tbody></table></div>'
+      : '<div class="empty">No reads yet. Connect an app with its key, or press Simulate read in Apps.</div>');
+}
+function seals(){
+  return '<h2>Runestones</h2><p class="lead">A Runestone is a Merkle root of the reads since the last one, chained to the stone before it. Change one read and the root no longer matches.</p>' +
+    '<div class="vrow"><button class="vbtn" data-act="seal">Carve a Runestone now</button></div>' +
+    (S.seals.length ? S.seals.map((s, i) => '<div class="card" style="margin-bottom:10px"><h3>Stone ' + (S.seals.length - i) + '</h3><p class="note">' + fmtTime(s.ts) + ' · ' + s.entries.length + ' reads</p><div class="mono">root ' + esc(s.root) + '<br>chain ' + esc(s.chain) + '</div><button class="vbtn alt sm" style="margin-top:10px" data-act="verify" data-id="' + s.id + '">Check a proof</button><ul class="proof" id="pf-' + s.id + '"></ul></div>').join('')
+      : '<div class="empty">No stones yet. Simulate a read in Apps, then carve one.</div>');
+}
+function share(){
+  return '<h2>Sharing</h2><p class="lead">Share one hall as an encrypted code. Whoever holds the code can open that copy in their own vault.</p>' +
+    '<div class="card"><h3>Share a hall</h3><div class="vrow" style="margin:10px 0 0"><select class="vsel" id="shF" aria-label="Hall to share">' + folderOpts('writing') + '</select><button class="vbtn" data-act="mkShare">Create code</button></div><textarea class="vta mono" id="shOut" readonly placeholder="Code appears here" style="margin-top:10px"></textarea><button class="vbtn alt sm" data-act="copyShare">Copy code</button></div>' +
+    '<div class="card" style="margin-top:12px"><h3>Receive a hall</h3><form id="recvF"><textarea class="vta mono" id="shIn" required placeholder="Paste a RGK1 code"></textarea><button class="vbtn" style="margin-top:10px">Open shared hall</button></form></div>' +
+    (S.shares.length ? '<div class="card" style="margin-top:12px"><h3>Codes you made</h3><ul class="perm">' + S.shares.map(s => '<li><span><b>' + esc(folderOf(s.folder).name) + '</b><small>' + fmtTime(s.ts) + ' · ' + esc(s.fp) + (s.active ? '' : ' · stopped') + '</small></span>' + (s.active ? '<button class="vbtn alt sm" data-act="stopShare" data-id="' + s.id + '">Stop</button>' : '') + '</li>').join('') + '</ul><p class="note">Stopping marks the code as retired here. A copy someone already opened stays with them.</p></div>' : '');
+}
+function selfView(){
+  const by = S.folders.map(f => [f, S.memories.filter(m => m.folder === f.id).sort((a, b) => b.ts - a.ts)]).filter(x => x[1].length);
+  const auto = by.map(([f, ms]) => '<li><b>' + esc(f.name) + ':</b> ' + esc(ms[0].text.slice(0, 120)) + (ms.length > 1 ? ' <span class="note">(+' + (ms.length - 1) + ')</span>' : '') + '</li>').join('');
+  return '<h2>Self card</h2><p class="lead">A short card that describes you, built from your newest memory in each hall. Edit the summary line to say it in your words.</p>' +
+    '<div class="selfcard"><p class="kick2">Self card</p><textarea class="vta" id="selfT" placeholder="One line about how you like to work">' + esc(S.self) + '</textarea><ul>' + (auto || '<li>No memories yet.</li>') + '</ul></div><button class="vbtn" style="margin-top:12px" data-act="saveSelf">Save summary</button>';
+}
+function legacy(){
+  const L = S.legacy;
+  return '<h2>Legacy</h2><p class="lead">Name who should receive your vault, and after how long a silence.</p><form id="legF" class="card"><label class="kick2" for="ln">Heir</label><input class="vin" id="ln" value="' + esc(L.name) + '" style="width:100%"><label class="kick2" for="lc" style="display:block;margin-top:12px">How to reach them</label><input class="vin" id="lc" value="' + esc(L.contact) + '" style="width:100%"><label class="kick2" for="ld" style="display:block;margin-top:12px">After this many days without opening the vault</label><input class="vin" id="ld" type="number" min="30" max="3650" value="' + esc(L.days) + '"><label class="kick2" for="lt" style="display:block;margin-top:12px">A last word for them</label><textarea class="vta" id="lt">' + esc(L.note) + '</textarea><button class="vbtn" style="margin-top:12px">Save legacy</button><p class="note">Saving seals a copy for your heir on the server, encrypted with a key that exists only in the link below. The server releases it after that many days without this vault being opened; opening the vault resets the timer.</p></form>' +
+    (L.link ? '<div class="card" style="margin-top:12px"><h3>Heir link</h3><p class="note">Give this link to ' + esc(L.name || 'your heir') + ' now. Until the silence passes it only says the vault is sealed.</p><div class="code"><pre id="legLink" style="white-space:pre-wrap;word-break:break-all">' + esc(L.link) + '</pre><button data-act="copyLeg">Copy</button></div></div>' : '');
+}
+function settings(){
+  return '<h2>Keys & backup</h2><p class="lead">The vault is one encrypted block in this browser. Back it up as text, restore it on another device, or change your key.</p>' +
+    '<div class="card"><h3>Encrypted backup</h3><p class="note">Useless without your rune key or phrase.</p><div class="vrow" style="margin:10px 0 0"><button class="vbtn" data-act="backup">Copy backup</button></div></div>' +
+    '<div class="card" style="margin-top:12px"><h3>Restore on this device</h3><form id="restF"><textarea class="vta mono" id="rb" required placeholder="Paste a backup"></textarea><button class="vbtn alt" style="margin-top:10px">Replace this vault with backup</button></form></div>' +
+    '<div class="card" style="margin-top:12px"><h3>Change rune key</h3><form id="rekeyF"><input class="vin" id="nk" type="password" minlength="10" required placeholder="New key or phrase" autocomplete="new-password" style="width:100%"><button class="vbtn alt" style="margin-top:10px">Re-encrypt vault</button></form></div>' +
+    '<div class="card" style="margin-top:12px"><h3>Server copy</h3><p class="note">' + (SYNC ? 'Synced to this site as ciphertext, so the same key opens it on any device. Erasing removes the vault, app keys, reads, ravens and the legacy package from the server.' : 'Not synced from this device.') + '</p>' + (SYNC ? '<button class="vbtn alt sm" data-act="eraseServer">Erase from the server</button>' : '') + '</div>' +
+    '<div class="card" style="margin-top:12px"><h3>What the server sees</h3><pre class="mono" style="white-space:pre-wrap;margin:0">' + esc((store.get(KEY) || '').slice(0, 420)) + '…</pre></div>';
+}
+
+/* ---------- events ---------- */
+async function onClick(e){
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tab){ tab = b.dataset.tab; pendingRead = tab === 'apps' ? pendingRead : null; render(); $('#vMain').scrollTop = 0; return; }
+  if (b.dataset.gm){ gate.m = b.dataset.gm; render(); return; }
+  if (b.dataset.view){ view = b.dataset.view; render(); return; }
+  const id = b.dataset.id, act = b.dataset.act;
+  const find = arr => arr.find(x => x.id === id);
+  switch (act){
+    case 'newPhrase': gate.phrase = newPhrase(); render(); break;
+    case 'copyPhrase': copy(gate.phrase, 'Words copied'); break;
+    case 'wipe': if (b.dataset.sure){ store.del(KEY); store.del(META); writeMetaEmpty(); render(); toast('Vault forgotten on this device'); } else { b.dataset.sure = 1; b.textContent = 'Press again to erase it'; } break;
+    case 'lock': S = null; key = null; render(); toast('Vault locked'); break;
+    case 'del': S.memories = S.memories.filter(m => m.id !== id); await save(); render(); break;
+    case 'edit': { const m = find(S.memories); const art = b.closest('.mem'); art.innerHTML = '<textarea class="vta" aria-label="Edit memory">' + esc(m.text) + '</textarea><div class="ops"><select class="vsel" aria-label="Hall">' + folderOpts(m.folder) + '</select><button class="vbtn sm" data-act="saveEdit" data-id="' + id + '">Save</button><button class="vbtn alt sm" data-tab="memories">Cancel</button></div>'; art.querySelector('textarea').focus(); break; }
+    case 'saveEdit': { const m = find(S.memories), art = b.closest('.mem'); m.text = art.querySelector('textarea').value.trim() || m.text; m.folder = art.querySelector('select').value; await save(); render(); toast('Memory updated'); break; }
+    case 'keep': { const r = find(S.inbox); S.memories.push({id:uid(), folder:r.folder, text:r.text, ts:Date.now(), src:r.from}); S.inbox = S.inbox.filter(x => x !== r); await save(); render(); toast('Kept'); break; }
+    case 'reject': S.inbox = S.inbox.filter(x => x.id !== id); await save(); render(); toast('Rejected'); break;
+    case 'merge': { const r = find(S.inbox); const rw = words(r.text); let best = null, bs = -1;
+      S.memories.filter(m => m.folder === r.folder).forEach(m => { const mw = words(m.text); let s = 0; rw.forEach(w => mw.has(w) && s++); if (s > bs){ bs = s; best = m; } });
+      if (best){ best.text += '\n' + r.text; best.ts = Date.now(); toast('Merged into an existing memory'); } else { S.memories.push({id:uid(), folder:r.folder, text:r.text, ts:Date.now(), src:r.from}); toast('Nothing to merge with, kept as new'); }
+      S.inbox = S.inbox.filter(x => x !== r); await save(); render(); break; }
+    case 'delFolder': S.folders = S.folders.filter(f => f.id !== id); S.memories.forEach(m => { if (m.folder === id) m.folder = 'personal'; }); S.apps.forEach(a => a.folders = a.folders.filter(f => f !== id)); await save(); render(); break;
+    case 'perm': { const a = S.apps.find(x => x.id === b.dataset.app), f = b.dataset.f; a.folders = a.folders.includes(f) ? a.folders.filter(x => x !== f) : [...a.folders, f]; b.setAttribute('aria-checked', a.folders.includes(f)); await save(); break; }
+    case 'read': await simulateRead(b.dataset.app); break;
+    case 'revoke': { const a = S.apps.find(x => x.id === b.dataset.app); a.revoked = true; await save(); render(); toast(a.name + ' key revoked'); break; }
+    case 'reissue': { const a = S.apps.find(x => x.id === b.dataset.app); a.revoked = false; a.key = 'rgk_' + uid() + uid(); await save(); render(); toast('New key issued'); break; }
+    case 'copyKey': copy(S.apps.find(x => x.id === b.dataset.app).key, 'App key copied'); break;
+    case 'copyCfg': copy($('#mcpCfg').textContent, 'Config copied'); break;
+    case 'seal': await sealHour(); break;
+    case 'verify': {
+      const s = find(S.seals), entries = s.entries.map(eid => S.log.find(e => e.id === eid)).filter(Boolean);
+      const ul = $('#pf-' + s.id);
+      if (!entries.length){ ul.innerHTML = '<li>Reads for this stone are no longer in the log.</li>'; break; }
+      const i = Math.floor(Math.random() * entries.length), leaves = entries.map(e => e.hash);
+      const E = entries[i], recomputed = await sha(JSON.stringify(E.kid ? [E.id, E.ts, E.kid, E.ids] : [E.id, E.ts, E.app, E.folders, E.ids]));
+      const {layers} = await merkle(leaves), steps = proofFor(layers, i), ok = recomputed === leaves[i] && await verifyProof(recomputed, steps, s.root);
+      ul.innerHTML = '<li>read: ' + esc(entries[i].app) + ' at ' + fmtTime(entries[i].ts) + '</li><li>leaf ' + esc(recomputed.slice(0, 32)) + '…</li>' + steps.map(st => '<li>+ ' + st.side + ' ' + esc(st.hash.slice(0, 32)) + '…</li>').join('') + '<li class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ matches the root' : '✗ does not match') + '</li>';
+      break; }
+    case 'mkShare': { const code = await makeShare($('#shF').value); $('#shOut').value = code; render(); $('#shOut').value = code; toast('Share code created'); break; }
+    case 'copyShare': { const v = $('#shOut').value; if (v) copy(v, 'Code copied'); break; }
+    case 'stopShare': find(S.shares).active = false; await save(); render(); break;
+    case 'saveSelf': S.self = $('#selfT').value.trim(); await save(); toast('Self card saved'); break;
+    case 'backup': copy(store.get(KEY) || '', 'Encrypted backup copied'); break;
+    case 'copyLeg': copy(S.legacy.link || '', 'Heir link copied'); break;
+    case 'eraseServer': if (!SYNC) break; if (b.dataset.sure){ try { await api('DELETE', '/api/vault/' + SYNC.id, null, SYNC.auth); SYNC = null; toast('Erased from the server. This device keeps its copy until you forget it.'); render(); } catch { toast('Could not reach the server'); } } else { b.dataset.sure = 1; b.textContent = 'Press again to erase from the server'; } break;
+  }
+}
+function onChange(e){
+  if (e.target.id === 'impF' && e.target.files[0]) importFile(e.target.files[0]).catch(() => toast('Could not read that file'));
+  if (e.target.id === 'mfil'){ memories.f = e.target.value; render(); }
+}
+function onInput(e){
+  if (e.target.id === 'mq'){ q = e.target.value; const pos = e.target.selectionStart; render(); const i = $('#mq'); i.focus(); i.setSelectionRange(pos, pos); }
+}
+document.addEventListener('submit', async e => {
+  const f = e.target; if (!f.closest('#vault')) return; e.preventDefault();
+  const err = m => { const p = $('#gErr'); if (p) p.textContent = m; };
+  try {
+    if (f.id === 'createF'){
+      let secret;
+      if (f.dataset.mode === 'phrase') secret = gate.phrase;
+      else { const a = $('#ck').value, b = $('#ck2').value; if (a !== b) return err('The two keys do not match.'); secret = a; }
+      salt = crypto.getRandomValues(new Uint8Array(16)); key = await deriveKey(secret, salt); S = freshState(); gate.phrase = null;
+      SYNC = await syncIds(secret);
+      await save(); tab = 'memories'; render(); toast('Vault forged');
+    }
+    if (f.id === 'unlockF'){
+      const raw = JSON.parse(store.get(KEY)); salt = unb64(raw.salt);
+      const k = await deriveKey($('#uk').value, salt);
+      try { S = await open(k, raw); key = k; SYNC = await syncIds($('#uk').value); render(); toast('Vault open'); pull().then(push); } catch { err('That key does not open this vault.'); }
+    }
+    if (f.id === 'addF'){ S.memories.push({id:uid(), folder:$('#mf').value, text:$('#mt').value.trim(), ts:Date.now(), src:'you'}); await save(); render(); toast('Memory saved'); }
+    if (f.id === 'ravenF'){ S.inbox.unshift({id:uid(), from:$('#ra').value, folder:$('#rf').value, text:$('#rt').value.trim(), ts:Date.now()}); await save(); render(); toast('A raven arrived'); }
+    if (f.id === 'folderF'){ const n = $('#fn').value.trim(); S.folders.push({id:'h-' + uid(), name:n, rune:'ᛟ'}); await save(); render(); }
+    if (f.id === 'recvF'){ try { const n = await receiveShare($('#shIn').value); render(); toast(n + ' memories received'); } catch { toast('That code could not be opened'); } }
+    if (f.id === 'legF'){ S.legacy = {name:$('#ln').value.trim(), contact:$('#lc').value.trim(), days:Math.min(3650, Math.max(30, +$('#ld').value || 180)), note:$('#lt').value, link:S.legacy.link || ''};
+      if (SYNC && API){ try { S.legacy.link = await legacyPackage(); toast('Legacy sealed on the server'); } catch { toast('Saved here, but the server could not be reached'); } } else toast('Legacy saved');
+      await save(); render(); }
+    if (f.id === 'restF'){ const v = JSON.parse($('#rb').value); if (!v.salt || !v.ct) throw 0; store.set(KEY, JSON.stringify(v)); S = null; key = null; render(); toast('Backup restored: unlock it with its key'); }
+    if (f.id === 'rekeyF'){ const old = SYNC; salt = crypto.getRandomValues(new Uint8Array(16)); key = await deriveKey($('#nk').value, salt); SYNC = await syncIds($('#nk').value); await save();
+      if (old && API) api('DELETE', '/api/vault/' + old.id, null, old.auth).catch(() => {});
+      toast('Vault re-encrypted with the new key'); f.reset(); }
+    if (f.id === 'remoteF'){ try { await openRemote($('#rk').value); tab = 'memories'; render(); toast('Vault opened from the server'); } catch (x) { err(x.status === 404 ? 'No vault on this server opens with that key.' : x.status === 403 ? 'That key does not open this vault.' : 'Could not reach the server.'); } }
+    if (f.id === 'addAppF'){ const n = $('#an').value.trim().slice(0, 40); if (n){ S.apps.push({id:'app-' + uid(), name:n, key:'rgk_' + uid() + uid() + uid(), folders:[], revoked:false}); await save(); render(); toast(n + ' added: switch on the halls it may read'); } }
+  } catch (x) { err('Something went wrong. Try again.'); toast('That did not work'); }
+});
+function writeMetaEmpty(){ document.dispatchEvent(new CustomEvent('rgk:meta', {detail:{vaults:0, memories:0, reads:0, seals:0}})); }
+
+/* ---------- landing demos ---------- */
+function landing(){
+  // counters
+  const paint = m => { const set = (id, v) => { const el = $(id); if (el) el.textContent = Number(v || 0).toLocaleString('en-US'); }; set('#cV', m.vaults); set('#cM', m.memories); set('#cR', m.reads); set('#cS', m.seals); };
+  let meta = {vaults:0, memories:0, reads:0, seals:0}; try { meta = JSON.parse(store.get(META)) || meta; } catch {}
+  paint(meta); document.addEventListener('rgk:meta', e => paint(e.detail));
+
+  // six-line cipher demo
+  const lines = [['Work','Ships the landing page before Friday'],['Writing','Short sentences, no exclamation marks'],['Health','Allergic to penicillin'],['Money','Saving for a house in two years'],['Work','Uses plain HTML and CSS'],['Personal','Time zone is UTC+7']];
+  const readers = {you:['Work','Writing','Health','Money','Personal'], claude:['Work','Writing'], server:[]};
+  const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  const cts = lines.map(([, t]) => { const r = crypto.getRandomValues(new Uint8Array(t.length)); let s = ''; r.forEach((x, i) => s += (i && i % 5 === 4) ? ' ' : B64[x % 64]); return s; });
+  $('#cipherL').innerHTML = lines.map(([f, t], i) => '<li><span class="f">' + String(i + 1).padStart(2, '0') + ' ' + f + '</span><span class="pt">' + esc(t) + '</span></li>').join('');
+  const notes = {you:'Unlocked on your device, by you alone.', claude:'Given two halls: Work and Writing.', server:'Holds ciphertext only. It can count, not read.'};
+  const drawLines = who => {
+    const ok = readers[who]; let n = 0;
+    $$('#cipherL li').forEach((li, i) => {
+      const [f, t] = lines[i], r = ok.includes(f), sp = li.children[1]; if (r) n++;
+      const target = r ? t : cts[i];
+      if (sp.textContent === target) return;
+      setTimeout(() => { sp.className = r ? 'pt' : 'ct'; (window.rgkMorph || ((e, x) => e.textContent = x))(sp, target, {dur:700}); }, i * 90);
+    });
+    $('#cipherN').innerHTML = '<b>' + n + '</b> of 6 lines readable';
+    $('#cipherNote').textContent = notes[who];
+    $('#cipherBars').innerHTML = lines.map((l, i) => '<i class="' + (ok.includes(l[0]) ? 'on' : '') + '"></i>').join('');
+  };
+  $$('#cipherSeg button').forEach(b => b.addEventListener('click', () => { $$('#cipherSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawLines(b.dataset.r); }));
+  drawLines('you');
+
+  // permissions demo
+  const perms = {Work:true, Writing:true, Health:false, Money:false};
+  const drawPerm = () => { $('#permL').innerHTML = Object.entries(perms).map(([k, v]) => '<li><span><b>' + k + '</b><small>' + (v ? 'Claude Desktop can read this hall' : 'Stays encrypted for Claude Desktop') + '</small></span><button class="sw" role="switch" aria-label="Claude Desktop can read ' + k + '" aria-checked="' + v + '" data-k="' + k + '"></button></li>').join(''); };
+  $('#permL').addEventListener('click', e => { const s = e.target.closest('.sw'); if (s){ perms[s.dataset.k] = !perms[s.dataset.k]; drawPerm(); $('#permL .sw[data-k="' + s.dataset.k + '"]').focus(); } });
+  drawPerm();
+
+  // ravens demo
+  const rv = $('#ravenDemo');
+  const resetR = () => { rv.innerHTML = '<div class="from">From Claude Desktop · for Work</div><q>Prefers the conclusion first, then the detail.</q><div class="acts"><button data-a="Kept in Work.">Keep</button><button data-a="Merged with an existing Work memory.">Merge</button><button data-a="Rejected. Nothing was stored.">Reject</button></div>'; };
+  rv.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.a){ rv.innerHTML = '<p class="done">' + b.dataset.a + '</p><button class="chip" data-reset="1">Show another raven</button>'; } else if (b.dataset.reset) resetR(); });
+  resetR();
+
+  // seal demo
+  const sealBox = $('#sealBox');
+  (async () => {
+    const t0 = Math.floor(Date.now() / 36e5) * 36e5;
+    const reads = ['Claude Desktop read Work', 'Cursor read Work', 'ChatGPT read Writing', 'Claude Code read Work'].map((r, i) => r + ' @' + new Date(t0 + i * 6e5).toISOString());
+    const leaves = await Promise.all(reads.map(sha)); const {root, layers} = await merkle(leaves);
+    const hm = d => d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+    sealBox.innerHTML = '<div class="sealhead"><span>Latest runestone</span><span class="tag">This device</span></div><p class="sealrange">' + new Date(t0).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}) + ', ' + hm(new Date(t0)) + ' to ' + hm(new Date(t0 + 36e5)) + '</p><p class="sealroot">0x' + root + '</p><dl class="sealdl"><div><dt>Reads in it</dt><dd>' + reads.length + '</dd></div><div><dt>Stone number</dt><dd>' + Math.floor(t0 / 36e5).toLocaleString('en-US') + '</dd></div><div><dt>This hour closes in</dt><dd id="sealLeft">--:--</dd></div></dl>';
+    const left = () => { const s = Math.max(0, Math.round((t0 + 36e5 - Date.now()) / 1000)); const el = $('#sealLeft'); if (el) el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+    left(); setInterval(left, 1000);
+    $('#sealVerify').addEventListener('click', async () => {
+      const i = Math.floor(Math.random() * leaves.length), steps = proofFor(layers, i), ok = await verifyProof(await sha(reads[i]), steps, root);
+      $('#sealProof').innerHTML = '<li>' + esc(reads[i]) + '</li>' + steps.map(s => '<li>+ ' + s.side + ' ' + s.hash.slice(0, 28) + '…</li>').join('') + '<li class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ proof matches the root' : '✗ mismatch') + '</li>';
+    });
+    $('#sealTamper').addEventListener('click', async () => {
+      const i = 0, steps = proofFor(layers, i), forged = reads[0].replace('Work', 'Money'), ok = await verifyProof(await sha(forged), steps, root);
+      $('#sealProof').innerHTML = '<li>' + esc(forged) + ' (edited)</li><li class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? '✓ matches' : '✗ no longer matches the root') + '</li>';
+    });
+  })();
+
+  // two-view demo
+  (async () => {
+    const k = await crypto.subtle.generateKey({name:'AES-GCM', length:256}, false, ['encrypt']);
+    const fields = () => [['Title', $('#twoT').value], ['Body', $('#twoIn').value], ['Tags', 'preferences, writing'], ['Hall', 'Writing'], ['Shared with', 'Claude Desktop']];
+    const draw = async () => {
+      const rows = await Promise.all(fields().map(async ([k2, val]) => { const iv = crypto.getRandomValues(new Uint8Array(12)), ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, k, enc.encode(val || ' ')); return [k2, val, 'v1.' + b64(ct).slice(0, 44)]; }));
+      $('#twoBody').innerHTML = rows.map(([k2, val, c]) => '<tr><th scope="row">' + k2 + '</th><td>' + esc(val) + '</td><td class="srv">' + c + '</td></tr>').join('') + '<tr><th scope="row">Size, dates, ids</th><td>Visible</td><td>Visible. A server needs them to store, sort and count.</td></tr>';
+    };
+    $('#twoT').addEventListener('input', draw);
+    $('#twoIn').addEventListener('input', draw); draw();
+  })();
+
+  // MCP snippet
+  $('#cfgCopy').addEventListener('click', () => copy($('#cfgLanding').textContent, 'Config copied'));
+
+  tokenSystem();
+
+  $$('[data-open-vault]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); openVault(); }));
+  if (location.hash === '#vault') openVault();
+  addEventListener('hashchange', () => { if (location.hash === '#vault') openVault(); });
+}
+
+/* ---------- $RAGNAROK: buyback & burn, read from the chain ---------- */
+function tokenSystem(){
+  const T = TOKEN, live = /^0x[0-9a-fA-F]{40}$/.test(T.address);
+  const short = a => a.slice(0, 6) + '…' + a.slice(-4);
+  const fmtN = n => Number(n).toLocaleString('en-US', {maximumFractionDigits:0});
+  const units = (v, d = 18) => { const s = String(v).padStart(d + 1, '0'); return Number(s.slice(0, -d) + '.' + s.slice(-d, -d + 6)); };
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  const status = m => set('#tkStatus', m);
+  $('#tkCA').textContent = live ? T.address : 'Contract address posted at launch';
+  $('#tkCopy').disabled = !live;
+  $('#tkCopy').addEventListener('click', () => live && copy(T.address, 'Contract address copied'));
+  const link = (id, url) => { const a = $(id); if (!a) return; if (url){ a.href = url; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } };
+  link('#tkBuy', live ? T.buyUrl + T.address : '');
+  link('#tkExp', live ? T.explorer + '/address/' + T.address : '');
+  link('#tkPot', /^0x[0-9a-fA-F]{40}$/.test(T.burnPot) ? T.explorer + '/address/' + T.burnPot : '');
+  // next window: the pot may act at most every 30 minutes
+  const tick = () => { const now = new Date(), next = new Date(now); next.setSeconds(0, 0); next.setMinutes(now.getMinutes() < 30 ? 30 : 60); const s = Math.max(0, Math.round((next - now) / 1000)); set('#burnT', String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')); };
+  tick(); setInterval(tick, 1000);
+  if (!live){
+    ['#tkBurned','#tkLeft','#tkBurns','#tkPotEth'].forEach(id => set(id, '—')); set('#tkLast', 'not live yet');
+    $('#tkRows').innerHTML = '<tr><td colspan="3" class="empty-row">Every burn will be listed here, read straight from the chain, once $' + T.symbol + ' is live.</td></tr>';
+    status('Waiting for launch. Burn stats switch on as soon as the contract address is set.');
+    return;
+  }
+  const api = T.explorer + '/api/v2';
+  const get = p => fetch(api + p, {headers:{accept:'application/json'}}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const load = async () => {
+    try {
+      const tk = await get('/tokens/' + T.address), dec = +tk.decimals || 18, supply = units(tk.total_supply, dec);
+      set('#tkBurned', fmtN(Math.max(0, T.startSupply - supply))); set('#tkLeft', fmtN(supply));
+      if (/^0x[0-9a-fA-F]{40}$/.test(T.burnPot)){
+        const [pot, tr] = await Promise.all([get('/addresses/' + T.burnPot), get('/addresses/' + T.burnPot + '/token-transfers?type=ERC-20')]);
+        set('#tkPotEth', units(pot.coin_balance || '0').toFixed(4) + ' ETH');
+        const burns = (tr.items || []).filter(i => i.type === 'token_burning' && i.token?.address_hash?.toLowerCase() === T.address.toLowerCase());
+        set('#tkBurns', burns.length + (tr.next_page_params ? '+' : ''));
+        set('#tkLast', burns[0] ? new Date(burns[0].timestamp).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : 'none yet');
+        $('#tkRows').innerHTML = burns.length ? burns.slice(0, 25).map(b => '<tr><td>' + esc(new Date(b.timestamp).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})) + '</td><td class="num">' + esc(fmtN(units(b.total.value, dec))) + '</td><td><a href="' + esc(T.explorer + '/tx/' + b.transaction_hash) + '" rel="noopener" target="_blank">' + esc(short(b.transaction_hash)) + '</a></td></tr>').join('') : '<tr><td colspan="3" class="empty-row">No burns yet.</td></tr>';
+      }
+      status('Read from Robinhood Chain at ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) + '. Refreshes every minute.');
+    } catch {
+      status('Live burn data could not load in this preview, which blocks outside requests. On your own domain it reads straight from the chain.');
+    }
+  };
+  load(); setInterval(load, 60000);
+}
+
+shell();
+landing();
+})();
+
+</script>
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=document.getElementById('nav');if(!nav)return;
+const box=nav.querySelector('.links');const links=[...box.querySelectorAll('a[href^="#"]')];
+const pb=document.createElement('div');pb.id='rgkProg';pb.setAttribute('aria-hidden','true');document.body.appendChild(pb);
+const ink=document.createElement('i');ink.id='navInk';ink.setAttribute('aria-hidden','true');box.appendChild(ink);
+let cur=null;
+const place=a=>{if(!a||!a.offsetWidth){ink.style.opacity=0;return}const pl=parseFloat(getComputedStyle(a).paddingLeft)||0;ink.style.opacity=1;ink.style.width=(a.offsetWidth-2*pl)+'px';ink.style.transform='translateX('+(a.offsetLeft+pl)+'px)'};
+links.forEach(a=>{a.addEventListener('mouseenter',()=>place(a));a.addEventListener('focus',()=>place(a));a.addEventListener('blur',()=>place(cur))});
+box.addEventListener('mouseleave',()=>place(cur));
+const secs=links.map(a=>{try{return document.querySelector(a.getAttribute('href'))}catch(e){return null}}).filter(Boolean);
+let ticking=false;
+const upd=()=>{ticking=false;const h=document.documentElement.scrollHeight-innerHeight;pb.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';
+ const y=scrollY+innerHeight*.35;let c=null;for(const s of secs){if(s.getBoundingClientRect().top+scrollY<=y)c=s}
+ const a=c?links.find(l=>l.getAttribute('href')==='#'+c.id)||null:null;
+ if(a!==cur){cur&&cur.classList.remove('cur');cur=a;cur&&cur.classList.add('cur');if(!box.matches(':hover'))place(cur)}};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',()=>place(cur));upd();
+// pantheon filter: cards glide to their new places
+const list=document.getElementById('godList');
+const name=()=>list&&list.querySelectorAll('.god').forEach(g=>{g.style.viewTransitionName='g-'+g.dataset.g});
+name();
+let passing=false;
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',e=>{
+ if(passing||R||!document.startViewTransition||!list)return;
+ e.stopImmediatePropagation();
+ name();
+ document.startViewTransition(()=>{passing=true;try{b.click()}finally{passing=false}
+   list.querySelectorAll('.rv').forEach(x=>{x.style.transitionDelay='0s';x.classList.add('in')});name()});
+},true));
+})();
+</script>
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);if(!$('forge'))return;
+const RATE=0.0004;
+const W=[['ᚦ','Python Sandbox','Python 3.12 on a clean /work. Worker: python.','0.00040'],
+ ['ᚾ','Node Sandbox','Node 22 for builds, scripts and tests. Worker: node.','0.00040'],
+ ['ᛋ','Shell','Alpine 3.20 with sh, for quick commands and pipelines. Worker: shell.','0.00040'],
+ ['ᚢ','Ubuntu Box','Ubuntu 24.04 with bash and the usual tools. Worker: ubuntu.','0.00040']];
+$('fgWorkers').innerHTML=W.map((w,i)=>'<div class="fg-w rv" style="transition-delay:'+(i*.07)+'s"><span class="rune" aria-hidden="true">'+w[0]+'</span><b>'+w[1]+'</b><small>'+w[2]+'</small><span class="rate"><span>per second</span><span>'+w[3]+' USDG</span></span></div>').join('');
+document.querySelectorAll('.fg-w').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+if(typeof observeAll==='function')try{observeAll()}catch(e){}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('#forge .rv').forEach(x=>io.observe(x))}
+// copy
+$('fgCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('fgCmd').textContent);$('fgCopy').textContent='Copied'}catch(e){$('fgCopy').textContent='Select & copy'}setTimeout(()=>$('fgCopy').textContent='Copy',1600)});
+// receipt
+const hex=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const receipt=(sec)=>{const paid=(sec*RATE).toFixed(6),ref=(2-sec*RATE).toFixed(6);
+ return [['session','"0x'+hex(4)+'…'+hex(2)+'"'],['worker','"python"'],['seconds',sec],['paid','"'+paid+' USDG"'],['refund','"'+ref+' USDG"'],['status','"completed"'],['settlement','"ledger"'],['output','"sha256:'+hex(8)+'…"'],['node','{ "id": "0x'+hex(4)+'…" }'],['sig','"'+btoa(hex(9)).slice(0,16)+'…"']]
+ .map(([k,v],i,a)=>'  <span class="key">"'+k+'"</span>: '+(k==='sig'?'<span class="sig">'+v+'</span>':v)+(i<a.length-1?',':'')).join('\n')};
+$('fgReceipt').innerHTML='{\n'+receipt(412)+'\n}';
+// terminal typing
+const T=$('fgTerm');
+const script=[['p','$ ragnarok run --cloud --worker python --budget 2.00 -- python train.py'],['ok','✓ session opened   0x'+hex(2)+'…'+hex(2)],['d','  rate 0.0004 USDG/s · budget 2.00 USDG · worker python'],['d','  epoch 1/3  loss 0.412'],['d','  epoch 3/3  loss 0.118'],['d','⧗ metered   412s  ████████████  0.1648 USDG'],['ok','✓ receipt signed   ~/.ragnarok/receipts/0x'+hex(2)+'….json'],['ok','✓ settled 0.1648 USDG · refund 1.8352 USDG (ledger)'],['p','$ ragnarok verify 0x'+hex(2)+'…'],['ok','✓ signature valid']];
+let tRun=false;
+const type=async()=>{if(tRun)return;tRun=true;
+ while(true){T.innerHTML='';
+  for(const [c,line] of script){const span=document.createElement('span');span.className=c;T.appendChild(span);
+   const cur=document.createElement('i');cur.className='cur';T.appendChild(cur);
+   if(R){span.textContent=line}else if(c==='p'){for(let i=0;i<line.length;i++){span.textContent=line.slice(0,i+1);await new Promise(r=>setTimeout(r,28+Math.random()*30))}}else{span.textContent=line;await new Promise(r=>setTimeout(r,320))}
+   cur.remove();T.appendChild(document.createTextNode('\n'));await new Promise(r=>setTimeout(r,c==='p'?380:120))}
+  const cur=document.createElement('i');cur.className='cur';T.appendChild(cur);
+  if(R)return;await new Promise(r=>setTimeout(r,5200))}};
+// meter
+const steps=[...document.querySelectorAll('.fg-steps li')];
+const setStep=n=>steps.forEach((s,i)=>s.classList.toggle('on',i===n));
+let mRun=false;
+const meter=async()=>{if(mRun)return;mRun=true;const V=$('fgV');
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ while(true){V.innerHTML='';$('fgSec').textContent='0';$('fgCost').textContent='0.000000';$('fgFill').style.width='0';
+  setStep(0);$('fgState').textContent='Choosing';await sleep(1400);
+  setStep(1);$('fgState').textContent='Deposited';await sleep(1400);
+  setStep(2);$('fgState').textContent='Running';
+  for(let v=1;v<=12;v++){const sec=v*5;$('fgSec').textContent=sec;$('fgCost').textContent=(sec*RATE).toFixed(6);$('fgFill').style.width=(v/12*100)+'%';
+   const b=document.createElement('span');b.textContent=sec+'s · '+(sec*RATE).toFixed(4);V.appendChild(b);await sleep(R?0:520)}
+  setStep(3);$('fgState').textContent='Settled';
+  const s=document.createElement('span');s.className='settle';s.textContent='settle · refund '+(2-60*RATE).toFixed(4);V.appendChild(s);
+  $('fgReceipt').innerHTML='{\n'+receipt(60)+'\n}';
+  if(R)return;await sleep(4200)}};
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;if(e.target===T)type();else meter();io2.unobserve(e.target)}),{threshold:.35});
+io2.observe(T);io2.observe(document.querySelector('.fg-meter'));
+})();
+</script>
+<script>
+(()=>{const $=id=>document.getElementById(id);if(!$('forge'))return;
+/* ===== Forge links: fill these in at launch ===== */
+const FORGE={docs:'/docs',github:'',npm:'',x:'',fund:'/fund'};
+[['fgDocs','docs'],['fgGit','github'],['fgNpm','npm'],['fgX','x'],['fgFund','fund']].forEach(([id,k])=>{const a=$(id);if(!a)return;if(FORGE[k]){a.href=FORGE[k];a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='Link opens at launch'}});
+if(Object.values(FORGE).every(Boolean))$('fgNote').remove();
+// seamless tech strip
+const st=document.querySelector('.fg-stack-in');if(st)st.innerHTML+=st.innerHTML.replace(/<span>/g,'<span aria-hidden="true">');
+// list-your-own card
+const wk=$('fgWorkers');if(wk){const b=document.createElement('a');b.className='fg-w add rv in';b.href='#fgStart';b.innerHTML='<span class="rune" aria-hidden="true">ᛜ</span><b>Run your own node</b><small>One install script turns your own server into a Forge node, with your own rate and your own vault.</small><span class="rate"><span>your node</span><span>your rate</span></span>';wk.appendChild(b)}
+// code tabs
+const C={py:'<span class="c"># pip install ragnarok-forge</span>\nfrom ragnarok_forge import Forge\n\nforge = Forge()  <span class="c"># key: ~/.ragnarok/node.key</span>\nwith forge.open(<span class="s">"python"</span>, budget=<span class="s">"2.00"</span>) as s:\n    print(s.run(<span class="s">"python train.py"</span>).stdout)\n\nr = s.receipt  <span class="c"># signed by the node, verified</span>\nprint(r[<span class="s">"seconds"</span>], r[<span class="s">"paid"</span>], r[<span class="s">"refund"</span>])',
+cli:'<span class="c"># your account id + a link to fund it</span>\n$ npx ragnarok-forge fund\n$ export RAGNAROK_CLOUD=https://api.ragnarokforge.xyz\n$ ragnarok run --worker python --budget 2.00 -- python train.py\n<span class="c">✓ settled 0.1648 USDG · refund 1.8352 USDG</span>\n$ ragnarok verify 0x7f3a…\n<span class="c">✓ signature valid</span>',
+mcp:'{\n  "mcpServers": {\n    "forge": {\n      "command": "npx",\n      "args": [<span class="s">"-y"</span>, <span class="s">"ragnarok-forge"</span>, <span class="s">"mcp"</span>],\n      "env": { "RAGNAROK_CLOUD": <span class="s">"https://api.ragnarokforge.xyz"</span> }\n    }\n  }\n}'};
+const code=$('fgCode'),tabs=[...document.querySelectorAll('.fg-tabs button')];
+code.innerHTML=C.py;
+tabs.forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-selected')==='true')return;tabs.forEach(x=>x.setAttribute('aria-selected',x===b));code.classList.add('sw');setTimeout(()=>{code.innerHTML=C[b.dataset.t];code.classList.remove('sw')},220)}));
+})();
+</script>
+</body>
+</html>

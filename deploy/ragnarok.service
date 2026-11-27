@@ -1,0 +1,46 @@
+[Unit]
+Description=Ragnarok Forge node
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+User=ragnarok
+Group=ragnarok
+SupplementaryGroups=docker
+WorkingDirectory=/opt/ragnarok
+Environment=RAGNAROK_HOST=127.0.0.1
+Environment=RAGNAROK_PORT=8787
+Environment=RAGNAROK_DATA=/var/lib/ragnarok
+Environment=RAGNAROK_RUNNER=docker
+Environment=RAGNAROK_NETWORK=none
+Environment=RAGNAROK_RATE=0.0004
+Environment=RAGNAROK_CURRENCY=USDG
+# Sandbox limits (the docs state these)
+Environment=RAGNAROK_DOCKER_RUNTIME=runsc
+Environment=RAGNAROK_MEMORY=256m
+Environment=RAGNAROK_CPUS=0.5
+Environment=RAGNAROK_PIDS=256
+Environment=RAGNAROK_MAX_BUDGET=2
+Environment=RAGNAROK_MAX_PER_ACCOUNT=1
+Environment=RAGNAROK_MAX_SESSIONS=20
+Environment=RAGNAROK_IDLE=120
+# On-chain deposits: fill these after deploying contracts/ (see README), then systemctl restart ragnarok
+#Environment=RAGNAROK_CHAIN_RPC=https://rpc.mainnet.chain.robinhood.com
+#Environment=RAGNAROK_CHAIN_ID=4663
+#Environment=RAGNAROK_VAULT=0x...
+#Environment=RAGNAROK_VAULT_FROM=<deploy block>
+#Environment=RAGNAROK_TOKEN=0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168
+#Environment=RAGNAROK_FUND_URL=https://ragnarokforge.xyz/fund
+ExecStart=/usr/bin/node /opt/ragnarok/server/main.js
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGTERM
+TimeoutStopSec=60
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ragnarok
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs · Ragnarök Forge</title>
+<link rel="icon" href="/img/inline-1.webp" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/inline-1.webp">
+<link rel="apple-touch-icon" href="/img/inline-1.webp">
+<meta name="description" content="How to run commands on the Forge, fund an account, and verify signed receipts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+:root{--bg:#000;--card:#0c0c0d;--card2:#131314;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#f4f4f5;--body:#b9b9be;--mute:#8b8b8f;--dim:#5d5d62;--acc:#8fd8d2}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--body);font:400 14.5px/1.6 "Inter Tight",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* top bar, same as the landing page */
+.nav{position:sticky;top:0;z-index:20;background:rgba(3,4,5,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;max-width:1120px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:.45em;font:600 17px "Inter Tight",sans-serif;letter-spacing:-.02em;color:#fff}
+.brand img{width:26px;height:26px;display:block}
+.brand small{font:500 13px "Inter Tight",sans-serif;color:var(--dim);margin-left:.4em;letter-spacing:0}
+.nav .r{display:flex;align-items:center;gap:18px;font:500 13px "Inter Tight",sans-serif;color:#e6e7e9}
+.nav .r a:hover{color:#fff}
+.ico{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#d6d6da;transition:background .15s,color .15s}
+.ico svg{width:16px;height:16px;fill:currentColor}
+a.ico:hover{background:rgba(255,255,255,.08);color:#fff}
+.ico.soon{color:var(--dim);cursor:default}
+.nav .cta{padding:.45em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.55)}
+.nav .cta:hover{background:rgba(255,255,255,.1)}
+
+/* layout */
+.page{display:grid;grid-template-columns:188px minmax(0,1fr);gap:56px;max-width:1120px;margin:0 auto;padding:40px 24px 96px}
+.side{position:sticky;top:96px;align-self:start;font-size:13.5px}
+.side p{margin:0 0 8px;color:var(--dim);font-size:12.5px}
+.side a{display:block;padding:5px 10px;margin-left:-10px;border-radius:6px;color:var(--mute)}
+.side a:hover{color:#fff;background:rgba(255,255,255,.04)}
+.side a.on{color:#fff;background:rgba(255,255,255,.06)}
+main{max-width:720px;min-width:0}
+h1{margin:0;font:500 34px/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.lede{margin:12px 0 0;font-size:16px;color:var(--mute);max-width:600px}
+section{padding-top:40px;margin-top:40px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0;margin-top:8px}
+h2{margin:0 0 10px;font:500 21px/1.25 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--ink)}
+h3{margin:24px 0 6px;font:500 15px "Inter Tight",sans-serif;color:var(--ink)}
+p{margin:0 0 12px}
+ul{margin:0 0 12px;padding-left:18px}
+li{margin:3px 0}
+li::marker{color:var(--dim)}
+:not(pre)>code{font-size:.88em;padding:.12em .38em;border-radius:5px;background:var(--card2);border:1px solid var(--line);color:#e2e2e6;white-space:nowrap}
+pre{position:relative;margin:10px 0 14px;padding:13px 15px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.8px;line-height:1.6;color:#d8d8dc;overflow-x:auto}
+pre .c{color:var(--dim)}
+pre .o{color:var(--acc)}
+.copy{position:absolute;top:8px;right:8px;font:500 11.5px "Inter Tight",sans-serif;color:var(--mute);background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:3px 8px;cursor:pointer;opacity:0;transition:opacity .15s}
+pre:hover .copy,.copy:focus-visible{opacity:1}
+.copy:hover{color:#fff}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13.5px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:12.5px}
+td:first-child{white-space:nowrap;padding-right:18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:14px 0 4px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--card);padding:12px 14px}
+.facts b{display:block;font:500 15px "Inter Tight",sans-serif;color:var(--ink)}
+.facts span{font-size:12.5px;color:var(--mute)}
+.note{padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:13.5px;color:var(--mute)}
+.note b{color:#e6e6ea;font-weight:500}
+main a.l{color:#fff;border-bottom:1px solid var(--line2)}
+main a.l:hover{border-color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 24px 40px;color:var(--dim);font-size:13px}
+footer .wrap{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px}
+footer a:hover{color:#fff}
+
+@media (max-width:860px){
+  .page{grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px}
+  main{min-width:0}
+  :not(pre)>code{white-space:normal;overflow-wrap:anywhere}
+  .side{position:sticky;top:56px;z-index:5;display:flex;gap:4px;overflow-x:auto;margin:0 -24px 8px;padding:10px 24px;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);scrollbar-width:none}
+  .side p{display:none}
+  .side a{flex:none;margin:0}
+  .facts{grid-template-columns:1fr 1fr}
+  .nav .r .star{display:none}
+}
+@media (max-width:520px){
+  .nav .wrap{padding:0 16px}.page{padding-left:16px;padding-right:16px}.side{margin:0 -16px 8px;padding:10px 16px}
+  .nav .r{gap:8px}.brand small{display:none}.nav .cta{padding:.4em .8em}
+  h1{font-size:28px}
+  td:first-child{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style id="rgk-theme">
+:root{--bg:#050505;--acc:#e6e1d6;--sig:#e6e1d6;--warm:#cbb994;--sans:"Archivo",system-ui,sans-serif}
+html,body{background:#050505}
+body{font-family:"Archivo",system-ui,sans-serif}
+h1,h2,h3,.brand,.logo{font-family:"Cinzel",Georgia,serif;letter-spacing:.03em}
+h1{font-weight:900}h2,h3{font-weight:700}
+.brand img,.logo img{border-radius:50%}
+a{color:inherit}
+::selection{background:#e6e1d6;color:#050505}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/inline-1.webp" width="26" height="26" alt="">RAGNARÖK<small>Docs</small></a>
+  <div class="r">
+    <a class="ico" href="https://www.npmjs.com/package/ragnarok-forge" target="_blank" rel="noopener" aria-label="ragnarok-forge on npm" title="ragnarok-forge on npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></a>
+    <span class="ico soon" role="img" aria-label="X account coming soon" title="X account coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
+    <a class="star" href="https://github.com/ragnarokforge/ragnarok-forge" target="_blank" rel="noopener">GitHub</a>
+    <a class="cta" href="/fund">Fund account</a>
+  </div>
+</div></header>
+
+<div class="page">
+  <nav class="side" aria-label="On this page">
+    <p>On this page</p>
+    <a href="#quickstart">Quickstart</a>
+    <a href="#cloud">Run in the cloud</a>
+    <a href="#fund">Fund your account</a>
+    <a href="#limits">Sandbox limits</a>
+    <a href="#commands">Commands</a>
+    <a href="#receipts">Receipts</a>
+    <a href="#sdk">JavaScript SDK</a>
+    <a href="#python">Python SDK</a>
+    <a href="#mcp">MCP</a>
+    <a href="#api">HTTP API</a>
+    <a href="#vault">Vault</a>
+    <a href="#vault-mcp">Vault MCP</a>
+    <a href="#node">Run a node</a>
+  </nav>
+
+  <main>
+    <h1>Ragnarök Forge docs</h1>
+    <p class="lede">Wrap any command, pay only for the seconds it ran, and get back a receipt signed by the node that ran it.</p>
+
+    <section id="quickstart">
+      <h2>Quickstart</h2>
+      <p>Needs Node 18.17 or newer. The package has no dependencies.</p>
+<pre><code><span class="c"># run once without installing</span>
+npx ragnarok-forge run -- echo hello
+
+<span class="c"># or install the command</span>
+npm install -g ragnarok-forge</code></pre>
+      <p>Without <code>--cloud</code> the command runs on your own machine. Seconds are metered and the receipt is signed for real, but no money moves (<code>settlement: simulated</code>). Use it to see how billing works before you fund anything.</p>
+<pre><code>$ ragnarok run --budget 2.00 -- python scraper.py
+<span class="o">✓</span> session opened   0x7f3a…c21e
+⧗ metered   412s  ████████████  0.1648 USDG
+<span class="o">✓</span> receipt signed   ~/.ragnarok/receipts/0x7f3a….json
+<span class="o">✓</span> settled 0.1648 USDG · refund 1.8352 USDG (simulated)</code></pre>
+    </section>
+
+    <section id="cloud">
+      <h2>Run in the cloud</h2>
+      <p>Your account is the ed25519 key the CLI creates at <code>~/.ragnarok/node.key</code>. There is no sign-up and no API key: every request is signed with that key.</p>
+<pre><code><span class="c"># --cloud sends the command to the Ragnarok node</span>
+ragnarok account --cloud  <span class="c"># your account id and balance</span>
+ragnarok run --cloud --worker python --budget 0.05 -- python -c "print(6*7)"
+
+<span class="c"># or set it once for every command</span>
+export RAGNAROK_CLOUD=https://api.ragnarokforge.xyz</code></pre>
+      <ul>
+        <li>Opening a session holds the budget from your balance. Stopping it pays for the seconds the sandbox was up and returns the rest.</li>
+        <li>When the budget runs out the sandbox is destroyed.</li>
+        <li>Workers: <code>shell</code> (Alpine 3.20), <code>python</code> (3.12), <code>node</code> (22), <code>ubuntu</code> (24.04).</li>
+        <li>To run several commands, wrap them in one shell: <code>ragnarok run --worker shell -- sh -c 'cmd1; cmd2'</code>.</li>
+      </ul>
+    </section>
+
+    <section id="fund">
+      <h2>Fund your account</h2>
+      <p>Balances are paid in USDG on Robinhood Chain through the RagnarokVault contract. The node credits your account after 3 confirmations.</p>
+      <h3>In the browser</h3>
+      <p>Run <code>ragnarok fund</code> for your account id and a ready link, or <code>ragnarok account</code> for the id alone, then open <a class="l" href="/fund">ragnarokforge.xyz/fund</a>. Connect a wallet, approve USDG and deposit. The CLI also prints a link with your account already filled in.</p>
+      <h3>From a wallet or script</h3>
+      <p>Approve the vault for the amount, then call <code>deposit(bytes20 account, uint256 amount)</code>. USDG has 6 decimals, so 1 USDG is <code>1000000</code>.</p>
+      <table>
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Chain</td><td>Robinhood Chain (4663)</td></tr>
+        <tr><td>Vault</td><td><code id="vaultAddr">posted here once the vault is live</code></td></tr>
+        <tr><td>Token</td><td>USDG <code>0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168</code></td></tr>
+      </table>
+      <p class="note"><b>Deposits pay for compute on this node.</b> They cannot be withdrawn back to the depositor. Unused session budget always returns to your balance.</p>
+    </section>
+
+    <section id="limits">
+      <h2>Sandbox limits</h2>
+      <p>Each session gets its own container under gVisor, a user-space kernel that keeps your code away from the host.</p>
+      <div class="facts">
+        <div><b>0.0004 USDG</b><span>per second, per started second</span></div>
+        <div><b>2 USDG</b><span>largest budget per session</span></div>
+        <div><b>1 session</b><span>open at a time per account</span></div>
+        <div><b>256 MB · 0.5 CPU</b><span>memory and compute</span></div>
+        <div><b>No network</b><span>read-only root, writable <code>/work</code></span></div>
+        <div><b>2 minutes</b><span>idle sandboxes are closed</span></div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2>Commands</h2>
+      <table>
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td><code>ragnarok run -- &lt;cmd&gt;</code></td><td>Runs the command, meters it by the second, stops it when the budget runs out, signs a receipt. Takes <code>--budget</code>, <code>--worker</code>, <code>--cloud</code>.</td></tr>
+        <tr><td><code>ragnarok account</code></td><td>Your account id. With a node: balance, deposits and recent sessions.</td></tr>
+        <tr><td><code>ragnarok quote &lt;seconds&gt;</code></td><td>What that many seconds cost.</td></tr>
+        <tr><td><code>ragnarok receipts</code></td><td>Every receipt on this machine, newest first. Add <code>--json</code> for scripts.</td></tr>
+        <tr><td><code>ragnarok verify &lt;file&gt;</code></td><td>Checks a receipt's signature. Any edit to any field breaks it.</td></tr>
+        <tr><td><code>ragnarok whoami</code></td><td>Your key's id and public key.</td></tr>
+        <tr><td><code>ragnarok fund</code></td><td>Your account id and the link to fund it.</td></tr>
+        <tr><td><code>ragnarok mcp</code></td><td>Runs the Forge as an MCP server over stdio. See <a class="l" href="#mcp">MCP</a>.</td></tr>
+      </table>
+      <p><code>run</code> exits with the command's own exit code, or 124 when the budget ran out.</p>
+    </section>
+
+    <section id="receipts">
+      <h2>Receipts</h2>
+      <p>Every session ends in a JSON receipt saved under <code>~/.ragnarok/receipts/</code>.</p>
+<pre><code>{
+  "session": "0x7f3a…c21e",
+  "worker": "python",
+  "seconds": 412,
+  "paid": "0.164800 USDG",
+  "refund": "1.835200 USDG",
+  "status": "completed",
+  "settlement": "ledger",
+  "output": "sha256:91c7…",
+  "node": { "id": "0xbf86…c85d", "pub": "MCow…" },
+  "sig": "5d0a…"
+}</code></pre>
+      <ul>
+        <li><code>output</code> is the sha256 of everything the command wrote to stdout and stderr, in order.</li>
+        <li><code>sig</code> is an ed25519 signature over the canonical JSON of every other field.</li>
+        <li><code>node.id</code> is derived from the node's public key, so a receipt cannot swap in another key.</li>
+      </ul>
+    </section>
+
+    <section id="sdk">
+      <h2>JavaScript SDK</h2>
+<pre><code>import ragnarok from "ragnarok-forge";
+
+const session = await ragnarok.open({ worker: "python", seconds: 600, cloud: "https://api.ragnarokforge.xyz" });
+const out = await session.exec("python main.py");   <span class="c">// { code, stdout, stderr }</span>
+const receipt = await session.stop();
+
+ragnarok.verifyReceipt(receipt);                    <span class="c">// { ok: true }</span></code></pre>
+      <p><code>open</code> takes <code>budget</code> or <code>seconds</code>, plus an <code>onTick</code> callback. Leave out <code>cloud</code> to run locally.</p>
+    </section>
+
+    <section id="python">
+      <h2>Python SDK</h2>
+      <p>Same account as the CLI (<code>~/.ragnarok/node.key</code>), same receipts folder. Needs Python 3.9+.</p>
+<pre><code>pip install ragnarok-forge
+
+from ragnarok_forge import Forge
+
+forge = Forge()                       <span class="c"># RAGNAROK_CLOUD, or the public node</span>
+print(forge.fund_url())               <span class="c"># fund this account</span>
+
+with forge.open("python", budget="0.25") as s:
+    r = s.run("python -c 'print(6*7)'")
+    print(r.code, r.stdout)           <span class="c"># 0 42</span>
+
+print(s.receipt["seconds"], s.receipt["paid"], s.receipt["refund"])</code></pre>
+      <p><code>forge.run(cmd, worker, budget)</code> does open, run and stop in one call and returns <code>(result, receipt)</code>. <code>verify_receipt(r)</code> checks any receipt; <code>quote(seconds)</code> prices a run.</p>
+    </section>
+
+    <section id="mcp">
+      <h2>MCP</h2>
+      <p>Give Claude, Cursor or any MCP client a sandbox it pays for by the second. Add this to the client's MCP config:</p>
+<pre><code>{
+  "mcpServers": {
+    "forge": {
+      "command": "npx",
+      "args": ["-y", "ragnarok-forge", "mcp"],
+      "env": { "RAGNAROK_CLOUD": "https://api.ragnarokforge.xyz" }
+    }
+  }
+}</code></pre>
+      <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>forge_run</code></td><td>Runs <code>{cmd, worker, budget}</code> in a fresh sandbox and returns exit code, output and the receipt.</td></tr>
+        <tr><td><code>forge_account</code></td><td>Account id, balance, held funds, recent sessions.</td></tr>
+        <tr><td><code>forge_quote</code></td><td>What a number of seconds costs.</td></tr>
+        <tr><td><code>forge_receipts</code></td><td>Receipts saved on this machine.</td></tr>
+        <tr><td><code>forge_verify</code></td><td>Checks a saved receipt's signature.</td></tr>
+      </table>
+      <p class="note">Without <code>RAGNAROK_CLOUD</code> the server refuses to run anything, unless you set <code>RAGNAROK_MCP_LOCAL=1</code>: then commands run on your own machine with no sandbox.</p>
+    </section>
+
+    <section id="api">
+      <h2>HTTP API</h2>
+      <p>Base URL <code>https://api.ragnarokforge.xyz</code>. The CLI and SDK sign requests for you.</p>
+      <table>
+        <tr><th>Endpoint</th><th>Returns</th></tr>
+        <tr><td><code>GET /v1/node</code></td><td>Node id, rate, workers, deposit details. Public.</td></tr>
+        <tr><td><code>GET /v1/account</code></td><td>Balance, held funds, deposits, recent sessions.</td></tr>
+        <tr><td><code>POST /v1/sessions</code></td><td>Opens a sandbox and holds the budget. Body <code>{worker, budget}</code>.</td></tr>
+        <tr><td><code>POST /v1/sessions/:id/exec</code></td><td>Runs <code>{cmd}</code>, output streamed as NDJSON.</td></tr>
+        <tr><td><code>POST /v1/sessions/:id/stop</code></td><td>Closes, settles, returns the signed receipt.</td></tr>
+        <tr><td><code>GET /v1/receipts/:id</code></td><td>A closed session's receipt. Public.</td></tr>
+      </table>
+      <p>Signed requests carry <code>x-ragnarok-key</code>, <code>x-ragnarok-ts</code>, <code>x-ragnarok-nonce</code> and <code>x-ragnarok-sig</code>, an ed25519 signature over <code>METHOD\nPATH\nTS\nNONCE\nsha256(body)</code>. Requests older than 60 seconds or with a reused nonce are refused.</p>
+    </section>
+    <section id="vault">
+      <h2>Vault</h2>
+      <p>The Ragnarök Vault keeps what your AI apps should know about you. It is encrypted in your browser (AES-256-GCM, key from PBKDF2 of your rune key or 24-word phrase) before anything is stored.</p>
+      <ul>
+        <li><b>Sync.</b> The encrypted block is kept on this site so the same key opens it on any device (<i>Already have a vault on another device?</i> on the vault's first screen). The server stores ciphertext and a hash of an auth token derived from your key; it never sees the key.</li>
+        <li><b>Apps.</b> Each app gets its own key and only the halls you switch on. Your browser encrypts a copy of just those halls for that key. Revoking deletes that copy, so the key fails on its next request.</li>
+        <li><b>Saga log.</b> The server writes a log entry every time an app fetches its copy, before it answers. Your browser pulls those reads in.</li>
+        <li><b>Runestones.</b> Every hour the server folds the new reads into a Merkle root chained to the previous one. Verify any read against its stone in the Runestones tab.</li>
+        <li><b>Ravens.</b> Apps can suggest a memory. It arrives encrypted and waits until you keep, merge or reject it.</li>
+        <li><b>Legacy.</b> Saving a legacy seals a copy for your heir with a key that exists only in the heir link. The server releases it after the number of days you chose without the vault being opened.</li>
+        <li><b>Sharing, import, backup</b> run entirely in your browser.</li>
+      </ul>
+    </section>
+
+    <section id="vault-mcp">
+      <h2>Vault MCP</h2>
+      <p>Connect an app to your vault with the key from the vault's Apps tab:</p>
+<pre><code>{
+  "mcpServers": {
+    "ragnarok": {
+      "command": "npx",
+      "args": ["-y", "ragnarok-vault-mcp"],
+      "env": { "RAGNAROK_APP_KEY": "rgk_…" }
+    }
+  }
+}</code></pre>
+      <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><code>search</code></td><td>Searches the memories this app may read.</td></tr>
+        <tr><td><code>list_halls</code></td><td>The halls this app may read, with counts.</td></tr>
+        <tr><td><code>read_memory</code></td><td>One memory in full, by id.</td></tr>
+        <tr><td><code>recent</code></td><td>The newest memories, optionally in one hall.</td></tr>
+        <tr><td><code>suggest</code></td><td>Sends a memory to your Ravens. Nothing is saved until you keep it.</td></tr>
+        <tr><td><code>ask_self</code></td><td>Your self card: your summary plus the newest memory per hall.</td></tr>
+      </table>
+      <p><code>npx ragnarok-vault-mcp --check</code> with the key set prints what that key can read.</p>
+    </section>
+
+    <section id="node">
+      <h2>Run a node</h2>
+      <p>A node runs strangers' code, so give it a server of its own. On a fresh Ubuntu 22.04/24.04 server with DNS pointing at it:</p>
+<pre><code>git clone https://github.com/ragnarokforge/ragnarok-forge.git && cd ragnarok-forge
+sudo DOMAIN=api.example.com bash deploy/install.sh</code></pre>
+      <p>The script installs Docker, gVisor, Node 22 and Caddy, pulls the four worker images and starts the service. Limits live in <code>deploy/ragnarok.service</code>. To take deposits, deploy <code>contracts/RagnarokVault.sol</code> and set <code>RAGNAROK_VAULT</code> and <code>RAGNAROK_VAULT_FROM</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer><div class="wrap">
+  <span>Ragnarök Forge · per-second compute and a memory vault for agents</span>
+  <nav><a href="/">Home</a><a href="/fund">Fund</a><a href="https://www.npmjs.com/package/ragnarok-forge" target="_blank" rel="noopener">npm</a><a href="https://github.com/ragnarokforge/ragnarok-forge" target="_blank" rel="noopener">GitHub</a><a href="https://x.com/ragnarokforge" target="_blank" rel="noopener">X</a></nav>
+</div></footer>
+
+<script>
+document.querySelectorAll("pre").forEach((pre) => {
+  const b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "Copy";
+  b.onclick = async () => {
+    const text = pre.querySelector("code").innerText.split("\n").filter((l) => !/^\s*#/.test(l)).join("\n").trim();
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy"), 1400);
+  };
+  pre.appendChild(b);
+});
+const links = [...document.querySelectorAll(".side a")], secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-20% 0px -70% 0px" });
+secs.forEach((s) => s && io.observe(s));
+</script>
+<script>fetch('/api/cloud').then(r=>r.json()).then(c=>{if(c.vault)document.getElementById('vaultAddr').textContent=c.vault}).catch(()=>{})</script>
+</body>
+</html>
