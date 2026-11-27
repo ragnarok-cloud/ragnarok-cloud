@@ -24,6 +24,7 @@ export function openLedger(file) {
   const q = {
     get: db.prepare("SELECT * FROM accounts WHERE id = ?"),
     ins: db.prepare("INSERT OR IGNORE INTO accounts (id, pub, created) VALUES (?, ?, ?)"),
+    setPub: db.prepare("UPDATE accounts SET pub = ? WHERE id = ? AND pub = ''"),
     credit: db.prepare("UPDATE accounts SET balance = balance + ? WHERE id = ?"),
     creditLog: db.prepare("INSERT INTO credits (account, amount, note, at) VALUES (?, ?, ?, ?)"),
     hold: db.prepare("UPDATE accounts SET balance = balance - ?, held = held + ? WHERE id = ? AND balance >= ?"),
@@ -45,10 +46,11 @@ export function openLedger(file) {
 
   return {
     account: (id) => big(q.get.get(id)),
-    ensure: (id, pub) => { q.ins.run(id, pub, Date.now()); return big(q.get.get(id)); },
+    ensure: (id, pub) => { q.ins.run(id, pub, Date.now()); if (pub) q.setPub.run(pub, id); return big(q.get.get(id)); },
     credit(id, amount, note = "") {
       return tx_(() => {
-        if (!q.get.get(id)) throw new Error("unknown account (it is created on its first request)");
+        if (!/^0x[0-9a-f]{40}$/.test(id)) throw new Error("account must be 0x followed by 40 lowercase hex characters");
+        q.ins.run(id, "", Date.now());
         q.credit.run(amount, id); q.creditLog.run(id, amount, note, Date.now());
         return big(q.get.get(id));
       });

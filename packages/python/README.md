@@ -3,7 +3,7 @@
 Per-second compute for agents. Open a Ragnarök sandbox, run commands, pay only for the seconds it was up, get a receipt signed by the node.
 
 ```sh
-pip install ragnarok-cloud
+pip install "git+https://github.com/ragnarok-cloud/ragnarok-cloud#subdirectory=packages/python"
 export RAGNAROK_CLOUD=https://api.ragnarokcloud.com
 ```
 

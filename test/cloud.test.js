@@ -147,3 +147,14 @@ test("docker sandbox is locked down", { skip: !process.env.RAGNAROK_TEST_DOCKER 
     assert.equal(verifyReceipt(r).ok, true);
   } finally { await d.app.shutdown(); d.app.server.close(); }
 });
+
+test("operator credit works before the account's first request, and the key is stored later", () => {
+  const l = openLedger(":memory:");
+  const id = "0x" + "ab".repeat(20);
+  assert.equal(l.credit(id, 5000n, "early").balance, 5000n);
+  assert.throws(() => l.credit("0xABC", 1n), /40 lowercase hex/);
+  assert.equal(l.ensure(id, "PUBKEY").pub, "PUBKEY");
+  assert.equal(l.ensure(id, "OTHER").pub, "PUBKEY");
+  assert.equal(l.account(id).balance, 5000n);
+  l.close();
+});

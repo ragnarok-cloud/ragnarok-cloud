@@ -34,7 +34,7 @@ if (cmd === "allow" || cmd === "deny") {
 }
 
 if (cmd === "credit") {
-  const [account, amount, ...note] = args;
+  const [rawAccount, amount, ...note] = args; const account = (rawAccount ?? "").toLowerCase();
   if (!/^0x[0-9a-f]{40}$/.test(account ?? "") || !amount) { console.error("usage: credit <account 0x…40 hex> <USDG> [note]"); process.exit(2); }
   const a = ledger.credit(account, toMicro(amount), note.join(" "));
   const cur = env.RAGNAROK_CURRENCY || "USDG";
