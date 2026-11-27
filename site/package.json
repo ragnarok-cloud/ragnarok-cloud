@@ -3,7 +3,13 @@
   "private": true,
   "type": "module",
   "description": "ragnarokforge.xyz: the landing page, the public token view and the owner studio",
-  "scripts": { "start": "node server.mjs" },
-  "engines": { "node": ">=20" },
-  "dependencies": { "ethers": "6.13.4" }
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ethers": "6.17.0"
+  }
 }

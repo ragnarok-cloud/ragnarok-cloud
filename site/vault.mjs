@@ -36,13 +36,20 @@ const bad = (status, error) => Object.assign(new Error(error), { status });
 const isHex = (s, n) => typeof s === "string" && new RegExp(`^[0-9a-f]{${n}}$`).test(s);
 const isBox = (b) => b && typeof b.iv === "string" && typeof b.ct === "string" && b.iv.length < 64 && b.ct.length < 3_000_000;
 const MAX_APPS = 32, MAX_RAVENS = 200, MAX_LEGACY_DAYS = 3650;
+// a full disk takes every vault down with it: past these limits the server refuses new vaults (existing ones keep working)
+const MAX_VAULTS = Number(process.env.VAULT_MAX || 50_000), MAX_MB = Number(process.env.VAULT_MAX_MB || 4096);
+const dbBytes = () => ["vault.db", "vault.db-wal"].reduce((n, f) => { try { return n + fs.statSync(path.join(DIR, f)).size; } catch { return n; } }, 0);
+export const exists = (id) => isHex(id, 64) && !!db.prepare("SELECT 1 FROM vaults WHERE id = ?").get(id);
+export function roomForNew() {
+  if (db.prepare("SELECT COUNT(*) n FROM vaults").get().n >= MAX_VAULTS || dbBytes() > MAX_MB * 1048576) throw bad(507, "This vault server is full. Existing vaults still sync; try again later.");
+}
 
 /** owner auth: the first PUT claims the id; after that the token must match (timing-safe) */
 function owner(id, token, create = false) {
   if (!isHex(id, 64)) throw bad(400, "Bad vault id.");
   if (!isHex(token || "", 64)) throw bad(401, "Missing vault auth.");
   const v = db.prepare("SELECT * FROM vaults WHERE id = ?").get(id);
-  if (!v) { if (create) return null; throw bad(404, "No vault with that key on this server."); }
+  if (!v) { if (create) { roomForNew(); return null; } throw bad(404, "No vault with that key on this server."); }
   const a = Buffer.from(v.auth, "hex"), b = Buffer.from(H(Buffer.from(token, "hex")), "hex");
   if (!crypto.timingSafeEqual(a, b)) throw bad(403, "Wrong key for this vault.");
   return v;
@@ -116,6 +123,8 @@ function app(req) {
 export function appBox(req) {
   const a = app(req), ts = Date.now(), id = uid(), ids = JSON.parse(a.ids);
   const hash = H(JSON.stringify([id, ts, a.kid, ids]));
+  const recent = db.prepare("SELECT COUNT(*) n FROM reads WHERE kid = ? AND ts > ?").get(a.kid, ts - 36e5).n;
+  if (recent >= 600) throw bad(429, "This app key has read 600 times in the last hour. Wait a while.");
   db.prepare("INSERT INTO reads (id, vault, kid, ts, ids, hash) VALUES (?, ?, ?, ?, ?, ?)").run(id, a.vault, a.kid, ts, JSON.stringify(ids), hash);
   return { box: JSON.parse(a.box), read: { id, ts, hash } };
 }
@@ -166,9 +175,11 @@ export async function sealAll() {
     const prev = db.prepare("SELECT root FROM seals WHERE vault = ? ORDER BY ts DESC LIMIT 1").get(v)?.root || "0".repeat(64);
     const id = uid();
     db.exec("BEGIN");
+    try {
     db.prepare("INSERT INTO seals (id, vault, hour, ts, root, prev, chain, entries) VALUES (?, ?, ?, ?, ?, ?, ?, ?)").run(id, v, hour, Date.now(), root, prev, H(prev + root), JSON.stringify(entries.map((e) => e.id)));
     for (const e of entries) db.prepare("UPDATE reads SET seal = ? WHERE id = ?").run(id, e.id);
     db.exec("COMMIT");
+    } catch (e) { db.exec("ROLLBACK"); throw e; }
   }
   return vaults.length;
 }

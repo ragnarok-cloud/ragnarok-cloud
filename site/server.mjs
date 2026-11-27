@@ -59,6 +59,7 @@ function file(req, res, p) {
     if (err || !st.isFile()) return notFound(res);
     const ext = path.extname(f), headers = { "content-type": TYPES[ext] || "application/octet-stream",
       "cache-control": ext === ".html" ? "no-cache" : "public, max-age=604800", "x-content-type-options": "nosniff" };
+    if (ext === ".html") Object.assign(headers, { "x-frame-options": "DENY", "content-security-policy": "frame-ancestors 'none'" });
     if (f === STUDIO) Object.assign(headers, { "x-robots-tag": "noindex", "x-frame-options": "DENY", "referrer-policy": "no-referrer" });
     // ranges, so the hero video can seek and Safari will play it
     const range = req.headers.range && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
@@ -79,6 +80,11 @@ function limited(req, n = 120) { // requests per IP per minute
   const k = ipOf(req), now = Date.now(), a = (hits.get(k) || []).filter((t) => now - t < 60_000);
   a.push(now); hits.set(k, a); if (hits.size > 20000) hits.clear(); return a.length > n;
 }
+const news = new Map();
+function limitedNew(req) {
+  const k = ipOf(req), now = Date.now(), a = (news.get(k) || []).filter((t) => now - t < 36e5);
+  a.push(now); news.set(k, a); if (news.size > 20000) news.clear(); return a.length > 5;
+}
 async function vaultApi(req, res, p) {
   res.setHeader("access-control-allow-origin", "*");
   res.setHeader("access-control-allow-headers", "content-type, authorization, x-vault-auth");
@@ -92,7 +98,11 @@ async function vaultApi(req, res, p) {
   if ((m = /^\/api\/vault\/([0-9a-f]{64})\/ravens\/ack$/.exec(p)) && req.method === "POST") return send(res, 200, V.ackRavens(m[1], auth, (await body(req)).ids));
   if ((m = /^\/api\/vault\/([0-9a-f]{64})\/legacy$/.exec(p)) && req.method === "PUT") return send(res, 200, V.putLegacy(m[1], auth, await body(req, 4_000_000)));
   if ((m = /^\/api\/vault\/([0-9a-f]{64})$/.exec(p))) {
-    if (req.method === "PUT") return send(res, 200, V.put(m[1], auth, await body(req, 8_000_000)));
+    if (req.method === "PUT") {
+      // new vaults: at most 5 per address per hour, so one client cannot fill the disk
+      if (!V.exists(m[1]) && limitedNew(req)) return send(res, 429, { error: "Too many new vaults from this address. Try again in an hour." });
+      return send(res, 200, V.put(m[1], auth, await body(req, 8_000_000)));
+    }
     if (req.method === "GET") return send(res, 200, V.get(m[1], auth, new URL(req.url, "http://x").searchParams.get("since")));
     if (req.method === "DELETE") return send(res, 200, V.erase(m[1], auth));
   }

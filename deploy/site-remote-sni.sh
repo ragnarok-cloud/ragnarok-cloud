@@ -52,6 +52,7 @@ client_max_body_size 9m;
 absolute_redirect off;
 add_header X-Content-Type-Options nosniff always;
 add_header Referrer-Policy strict-origin-when-cross-origin always;
+add_header X-Frame-Options DENY always;
 add_header Strict-Transport-Security "max-age=31536000" always;
 location /img/ { root $APP/web; expires 30d; add_header Cache-Control "public, max-age=2592000, immutable"; try_files \$uri =404; }
 location / { proxy_pass http://127.0.0.1:$PORT; proxy_set_header Host \$host; proxy_set_header X-Real-IP \$client_ip; proxy_set_header X-Forwarded-For \$client_ip; proxy_set_header X-Forwarded-Proto https; proxy_read_timeout 60s; }
