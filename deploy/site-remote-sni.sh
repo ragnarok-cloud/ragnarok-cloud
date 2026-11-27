@@ -19,7 +19,7 @@ grep -q '^RAGNAROK_FUND_URL=' "$ENVF" || echo "RAGNAROK_FUND_URL=https://$DOMAIN
 grep -q '^RAGNAROK_NODE_URL=' "$ENVF" || echo "RAGNAROK_NODE_URL=https://api.$DOMAIN" >> "$ENVF"
 chmod 600 "$ENVF"
 (cd "$APP/site" && npm ci --omit=dev --no-audit --no-fund)
-chown -R ragnaroksite:ragnaroksite "$APP"
+chown -R ragnaroksite:ragnaroksite "$APP"; chmod 700 "$APP/site/data"
 NODE=$(command -v node)
 "$NODE" -e 'process.exit(require("node:sqlite") ? 0 : 1)' 2>/dev/null || { echo "!! node:sqlite missing: needs Node 22.13+"; exit 1; }
 cat > /etc/systemd/system/$SVC.service <<UNIT
@@ -41,6 +41,7 @@ ProtectSystem=strict
 ProtectHome=true
 ReadWritePaths=$APP/site/data
 PrivateTmp=true
+UMask=0077
 [Install]
 WantedBy=multi-user.target
 UNIT
