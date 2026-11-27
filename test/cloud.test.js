@@ -158,3 +158,29 @@ test("operator credit works before the account's first request, and the key is s
   assert.equal(l.account(id).balance, 5000n);
   l.close();
 });
+
+test("free trial: one per new account and per IP limit, its receipt is public proof", async () => {
+  const t = await start(processRunner(), { trial: "0.004", trialPerIp: 1 });
+  try {
+    const root = await (await fetch(t.url + "/")).json();
+    assert.equal(root.trial.amount, "0.004000"); assert.equal(root.trial.seconds, 10);
+    const c = cloud(t.url, { dir: fresh() });
+    const s = await c.open({ worker: "shell", budget: "0.24" });
+    assert.equal((await c.balance()).held, "0.004000");          // capped at the trial
+    await s.exec(["sh", "-c", "echo trial"]);
+    const r = await s.stop();
+    assert.equal(verifyReceipt(r).ok, true);
+    await assert.rejects(c.open({ budget: "0.004" }), (e) => e.status === 402);   // only once per account
+    const other = cloud(t.url, { dir: fresh() });
+    await assert.rejects(other.open({ budget: "0.004" }), (e) => e.status === 402); // same IP, limit 1
+    const proof = await (await fetch(t.url + "/v1/proof")).json();
+    assert.equal(proof.trialRuns, 1); assert.equal(proof.receipts[0].sig, r.sig); assert.equal(verifyReceipt(proof.receipts[0]).ok, true);
+  } finally { await t.app.shutdown(); t.app.server.close(); }
+});
+
+test("a paid session is never published as proof", async () => {
+  const c = await funded("1");
+  const s = await c.open({ worker: "shell", budget: "0.1" }); await s.stop();
+  const proof = await (await fetch(url + "/v1/proof")).json();
+  assert.equal(proof.receipts.length, 0); assert.equal(proof.trial, null);
+});

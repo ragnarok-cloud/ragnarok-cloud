@@ -20,6 +20,7 @@ export function openLedger(file) {
     CREATE TABLE IF NOT EXISTS deposits (
       id TEXT PRIMARY KEY, account TEXT NOT NULL, sender TEXT NOT NULL, amount INTEGER NOT NULL, tx TEXT NOT NULL, block INTEGER NOT NULL, at INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS trials (account TEXT PRIMARY KEY, ip TEXT NOT NULL, amount INTEGER NOT NULL, at INTEGER NOT NULL, session TEXT);
   `);
   const q = {
     get: db.prepare("SELECT * FROM accounts WHERE id = ?"),
@@ -39,6 +40,13 @@ export function openLedger(file) {
     dList: db.prepare("SELECT amount, tx, block, at FROM deposits WHERE account = ? ORDER BY block DESC LIMIT ?"),
     mGet: db.prepare("SELECT v FROM meta WHERE k = ?"),
     mSet: db.prepare("INSERT INTO meta (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v"),
+    tGet: db.prepare("SELECT 1 FROM trials WHERE account = ?"),
+    tIp: db.prepare("SELECT COUNT(*) AS n FROM trials WHERE ip = ? AND at > ?"),
+    tAll: db.prepare("SELECT COUNT(*) AS n FROM trials WHERE at > ?"),
+    tIns: db.prepare("INSERT INTO trials (account, ip, amount, at) VALUES (?, ?, ?, ?)"),
+    tSes: db.prepare("UPDATE trials SET session = ? WHERE account = ? AND session IS NULL"),
+    tPub: db.prepare("SELECT s.receipt FROM trials t JOIN sessions s ON s.id = t.session WHERE s.receipt IS NOT NULL ORDER BY s.closed DESC LIMIT ?"),
+    tStats: db.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(s.seconds), 0) AS sec FROM trials t JOIN sessions s ON s.id = t.session WHERE s.receipt IS NOT NULL"),
     sList: db.prepare("SELECT id, worker, opened, closed, seconds, paid, status FROM sessions WHERE account = ? ORDER BY opened DESC LIMIT ?"),
   };
   const tx_ = (fn) => { db.exec("BEGIN IMMEDIATE"); try { const r = fn(); db.exec("COMMIT"); return r; } catch (e) { db.exec("ROLLBACK"); throw e; } };
@@ -85,6 +93,21 @@ export function openLedger(file) {
         return true;
       });
     },
+    // A one-time free credit so anyone can try the public node. Its session receipt is published as public proof.
+    grantTrial(id, ip, amount, { perIpDay = 3, perDay = 300 } = {}) {
+      return tx_(() => {
+        if (q.tGet.get(id)) return false;
+        const since = Date.now() - 864e5;
+        if (q.tIp.get(ip, since).n >= perIpDay || q.tAll.get(since).n >= perDay) return false;
+        q.ins.run(id, "", Date.now());
+        q.tIns.run(id, ip, amount, Date.now());
+        q.credit.run(amount, id); q.creditLog.run(id, amount, "free trial", Date.now());
+        return true;
+      });
+    },
+    trialSession: (id, session) => q.tSes.run(session, id),
+    trialReceipts: (limit = 20) => q.tPub.all(limit).map((r) => JSON.parse(r.receipt)),
+    trialStats: () => q.tStats.get(),
     deposits: (account, limit = 10) => q.dList.all(account, limit),
     meta: (k) => q.mGet.get(k)?.v ?? null,
     setMeta: (k, v) => q.mSet.run(k, String(v)),

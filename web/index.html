@@ -583,7 +583,7 @@ html,body{overflow-x:clip}
 
 <nav id="nav" aria-label="Main">
   <a class="logo" href="#top"><span class="oro oro-nav" id="oroNav" aria-hidden="true"><i class="o-glow"></i><i class="o-core"></i><i class="o-ring"></i></span>RAGNARÖK</a>
-  <div class="links"><a href="#sagas" class="hm">Sagas</a><a href="#realms" class="hm">Realms</a><a href="#pantheon">Pantheon</a><a href="#hoard">Vault</a><a href="#forge">Cloud</a><a href="#token">$RAGNAROK</a><a href="#end" class="hm">The End</a><a href="/docs">Docs</a><a data-fg="npm" class="hm" target="_blank" rel="noopener">npm</a><a data-fg="x" class="hm" target="_blank" rel="noopener">X</a><a data-fg="github" class="navgit" target="_blank" rel="noopener" aria-label="Ragnarök on GitHub"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundL">Sound off</span></button></div>
+  <div class="links"><a href="#sagas" class="hm">Sagas</a><a href="#realms" class="hm">Realms</a><a href="#pantheon">Pantheon</a><a href="#hoard">Vault</a><a href="#forge">Cloud</a><a href="#token">$RAGNAROK</a><a href="#end" class="hm">The End</a><a href="/proof">Proof</a><a href="/docs">Docs</a><a data-fg="npm" class="hm" target="_blank" rel="noopener">npm</a><a data-fg="x" class="hm" target="_blank" rel="noopener">X</a><a data-fg="github" class="navgit" target="_blank" rel="noopener" aria-label="Ragnarök on GitHub"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundL">Sound off</span></button></div>
 </nav>
 
 <header class="hero" id="top">
@@ -678,10 +678,10 @@ html,body{overflow-x:clip}
     </div>
     <div class="counters rv" aria-live="polite">
       <div><strong id="cV">0</strong><span>vaults</span></div>
-      <div><strong id="cM">0</strong><span>encrypted memories</span></div>
+      <div><strong id="cM">0</strong><span>memories on this device</span></div>
       <div><strong id="cR">0</strong><span>reads logged</span></div>
       <div><strong id="cS">0</strong><span>runestones carved</span></div>
-      <small>Counted on this device. Nothing is sent to a server.</small>
+      <small>Vaults, reads and runestones are live counts from the vault server, which only ever holds ciphertext. Memories are counted on this device.</small>
     </div>
   </div>
 </section>
@@ -732,7 +732,7 @@ html,body{overflow-x:clip}
     }
   }
 }</pre><button id="cfgCopy">Copy</button></div>
-    <p class="note">The connector package name is a placeholder until the server is published.</p>
+    <p class="note">The connector is live on npm: <a class="l" href="https://www.npmjs.com/package/ragnarok-vault-mcp" target="_blank" rel="noopener">ragnarok-vault-mcp</a>. Run <code>npx ragnarok-vault-mcp --check</code> with a key to see exactly what that app can read.</p>
   </div>
 </section>
 
@@ -812,10 +812,10 @@ html,body{overflow-x:clip}
   <div class="fg-cta rv" id="fgStart">
     <div>
       <p class="kick2">Rent your first sandbox</p><h3 class="fg-h3">One command lights the forge</h3>
-      <div class="fg-install"><code id="fgCmd">npx ragnarok-cloud run -- echo hello</code><button class="chip sm" id="fgCopy" type="button">Copy</button></div>
+      <div class="fg-install"><code id="fgCmd">npx ragnarok-cloud run --cloud -- echo hello</code><button class="chip sm" id="fgCopy" type="button">Copy</button></div>
       <div class="vrow fg-links"><a class="btn" id="fgGit" target="_blank" rel="noopener">View on GitHub</a><a class="btn ghost" id="fgFund" target="_blank" rel="noopener">Fund your account</a></div>
-      <div class="vrow fg-chips"><a class="chip linkchip" id="fgDocs" target="_blank" rel="noopener">Docs</a><a class="chip linkchip" id="fgNpm" target="_blank" rel="noopener">npm</a><a class="chip linkchip" id="fgX" target="_blank" rel="noopener">X</a></div>
-      <p class="note" id="fgNote"></p>
+      <div class="vrow fg-chips"><a class="chip linkchip" href="/proof">Live proof</a><a class="chip linkchip" id="fgDocs" target="_blank" rel="noopener">Docs</a><a class="chip linkchip" id="fgNpm" target="_blank" rel="noopener">npm</a><a class="chip linkchip" id="fgX" target="_blank" rel="noopener">X</a></div>
+      <p class="note" id="fgNote">New accounts get one free trial on the public node, no wallet needed. Every trial receipt is checked live on <a class="l" href="/proof">the proof page</a>.</p>
     </div>
     <div class="fg-code">
       <div class="fg-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="py">Python</button><button role="tab" aria-selected="false" data-t="cli">CLI</button><button role="tab" aria-selected="false" data-t="mcp">MCP</button></div>
@@ -885,7 +885,7 @@ html,body{overflow-x:clip}
 
 <footer>
   <span class="rune">ᚱᚨᚷᚾᚨᚱᛟᚲ</span>
-  <div class="fnav" role="navigation" aria-label="Footer"><a href="#hoard">Vault</a><a href="#forge">Cloud</a><a href="#token">$RAGNAROK</a><a href="/docs">Docs</a><a href="/fund">Fund</a><a data-fg="npm" target="_blank" rel="noopener">npm</a><a data-fg="github" target="_blank" rel="noopener">GitHub</a><a data-fg="x" target="_blank" rel="noopener">X</a></div>
+  <div class="fnav" role="navigation" aria-label="Footer"><a href="#hoard">Vault</a><a href="#forge">Cloud</a><a href="#token">$RAGNAROK</a><a href="/proof">Proof</a><a href="/docs">Docs</a><a href="/fund">Fund</a><a data-fg="npm" target="_blank" rel="noopener">npm</a><a data-fg="github" target="_blank" rel="noopener">GitHub</a><a data-fg="x" target="_blank" rel="noopener">X</a></div>
   <p class="fg-tag">The Cloud · per-second compute for agents · Robinhood Chain</p>
   <p>Ragnarök, a hall of the Norse gods, and a vault for your memory. Artwork: public-domain paintings and engravings via Wikimedia Commons, upscaled and toned to monochrome.</p>
   <ul>
@@ -1649,7 +1649,11 @@ function landing(){
   // counters
   const paint = m => { const set = (id, v) => { const el = $(id); if (el) el.textContent = Number(v || 0).toLocaleString('en-US'); }; set('#cV', m.vaults); set('#cM', m.memories); set('#cR', m.reads); set('#cS', m.seals); };
   let meta = {vaults:0, memories:0, reads:0, seals:0}; try { meta = JSON.parse(store.get(META)) || meta; } catch {}
-  paint(meta); document.addEventListener('rgk:meta', e => paint(e.detail));
+  let server = null;
+  const show = () => paint(server ? {...meta, vaults: server.vaults, reads: server.reads, seals: server.seals} : meta);
+  show(); document.addEventListener('rgk:meta', e => { meta = e.detail; show(); });
+  const live = () => fetch('/api/vault/stats').then(r => r.ok ? r.json() : null).then(d => { if (d) { server = d; show(); } }).catch(() => {});
+  live(); setInterval(live, 60000);
 
   // six-line cipher demo
   const lines = [['Work','Ships the landing page before Friday'],['Writing','Short sentences, no exclamation marks'],['Health','Allergic to penicillin'],['Money','Saving for a house in two years'],['Work','Uses plain HTML and CSS'],['Personal','Time zone is UTC+7']];

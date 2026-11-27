@@ -69,6 +69,7 @@ const app = createApp({
   ledger, runner, key, rate: env.RAGNAROK_RATE || "0.0004",
   maxSessions: Number(env.RAGNAROK_MAX_SESSIONS || 20), maxPerAccount: Number(env.RAGNAROK_MAX_PER_ACCOUNT || 3),
   idleSeconds: Number(env.RAGNAROK_IDLE || 300), maxBudget: env.RAGNAROK_MAX_BUDGET || "10", currency, deposit,
+  trial: env.RAGNAROK_TRIAL || "0", trialPerIp: Number(env.RAGNAROK_TRIAL_PER_IP || 3), trialPerDay: Number(env.RAGNAROK_TRIAL_PER_DAY || 300),
   allowed: env.RAGNAROK_PRIVATE === "1" ? (a) => readAllow().has(a) : null,
   log: (s) => console.log(new Date().toISOString(), s),
 });

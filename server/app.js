@@ -15,7 +15,9 @@ import { makeVerifier } from "../src/auth.js";
 const MAX_BODY = 64 * 1024;
 
 export function createApp({ ledger, runner, key, rate = "0.0004", maxSessions = 20, maxPerAccount = 3, idleSeconds = 300,
-  maxBudget = "10", minBudget = "0.0004", currency = "USDG", deposit = null, allowed = null, log = () => {} }) {
+  maxBudget = "10", minBudget = "0.0004", currency = "USDG", deposit = null, allowed = null, log = () => {},
+  trial = "0", trialPerIp = 3, trialPerDay = 300 }) {
+  const trialM = toMicro(trial || "0");
   // allowed: null = public node; otherwise a function(account) -> bool, and only those accounts may open sessions
   const rateM = toMicro(rate), maxBudgetM = toMicro(maxBudget), minBudgetM = toMicro(minBudget);
   const check = makeVerifier();
@@ -64,7 +66,17 @@ export function createApp({ ledger, runner, key, rate = "0.0004", maxSessions = 
     return { swept, refunded: n };
   }
 
+  const overview = () => ({ name: "Ragnarok Cloud node", node: { id: key.id, pub: key.pub }, rate: fromMicro(rateM, 6), currency, unit: "second",
+    workers: Object.keys(runner.images), sandbox: runner.runtime === "runsc" ? "gvisor" : (runner.runtime || runner.kind), network: "none", access: allowed ? "private" : "public",
+    trial: trialM > 0n ? { amount: fromMicro(trialM, 6), seconds: Number(trialM / rateM), note: "one free trial per new account; trial receipts are published at /v1/proof" } : null,
+    try: "npx ragnarok-cloud run --cloud -- echo hello", docs: "https://ragnarokcloud.com/docs", proof: "https://ragnarokcloud.com/proof", source: "https://github.com/ragnarok-cloud/ragnarok-cloud" });
   const routes = [
+    ["GET", /^\/$/, false, async () => overview()],
+    ["GET", /^\/v1\/proof$/, false, async () => {
+      const st = ledger.trialStats();
+      return { ...overview(), trialRuns: st.n, trialSeconds: st.sec, receipts: ledger.trialReceipts(20),
+        verify: "each receipt is canonical JSON (sorted keys) signed with ed25519 by node.pub; node.id = 0x + first 40 hex of sha256(pub). Check a saved one with: npx ragnarok-cloud verify <file>" };
+    }],
     ["GET", /^\/v1\/node$/, false, async () => ({ node: { id: key.id, pub: key.pub }, rate: fromMicro(rateM, 6), currency, deposit,
       unit: "second", workers: Object.keys(runner.images), runner: runner.kind, sandbox: runner.runtime === "runsc" ? "gvisor" : (runner.runtime || runner.kind), minBudget: fromMicro(minBudgetM, 6), maxBudget: fromMicro(maxBudgetM, 6),
       idleSeconds, settlement: "ledger", access: allowed ? "private" : "public" })],
@@ -76,7 +88,7 @@ export function createApp({ ledger, runner, key, rate = "0.0004", maxSessions = 
         .map((s) => ({ ...s, paid: s.paid == null ? null : fromMicro(BigInt(s.paid), 6) })) };
     }],
 
-    ["POST", /^\/v1\/sessions$/, true, async ({ who, body }) => {
+    ["POST", /^\/v1\/sessions$/, true, async ({ who, body, req }) => {
       if (allowed && !allowed(who.account)) throw http(403, `this node is private: ask its operator to allow account ${who.account}`);
       const worker = String(body.worker ?? "shell");
       let budget;
@@ -86,11 +98,17 @@ export function createApp({ ledger, runner, key, rate = "0.0004", maxSessions = 
       if (budget > maxBudgetM) throw http(400, `budget is above the maximum of ${fromMicro(maxBudgetM, 6)} ${currency} per session`);
       if (!runner.images[worker]) throw http(400, `unknown worker "${worker}" (have: ${Object.keys(runner.images).join(", ")})`);
       if (live.size >= maxSessions) throw http(503, "this node is full, try again shortly");
-      const acct = ledger.ensure(who.account, who.pub);
+      let acct = ledger.ensure(who.account, who.pub), trialRun = false;
+      // a new account with nothing to spend gets the one-time free trial (its budget is the trial amount)
+      if (trialM > 0n && acct.balance < budget && acct.held === 0n && !allowed) {
+        const ip = String(req.headers["x-real-ip"] || req.socket.remoteAddress || "");
+        if (ledger.grantTrial(acct.id, ip, trialM, { perIpDay: trialPerIp, perDay: trialPerDay })) { budget = trialM; trialRun = true; acct = ledger.account(acct.id); log("trial " + acct.id.slice(0, 10)); }
+      }
       if (ledger.countOpen(acct.id) >= maxPerAccount) throw http(429, `at most ${maxPerAccount} open sessions per account`);
       const id = "0x" + randomBytes(32).toString("hex");
       const maxSeconds = Number(budget / rateM);
       const row = ledger.openSession({ id, account: acct.id, worker, rate: rateM, budget, opened: Date.now() });
+      if (trialRun) ledger.trialSession(acct.id, id);
       const s = { row, box: null, execs: [], hash: createHash("sha256"), running: null, maxSeconds };
       live.set(id, s);
       try { s.box = await runner.create(id, worker); }
@@ -99,7 +117,7 @@ export function createApp({ ledger, runner, key, rate = "0.0004", maxSessions = 
       s.expiry = setTimeout(() => close(id, "budget_exhausted"), Math.max(0, row.opened + maxSeconds * 1000 - Date.now())); s.expiry.unref?.();
       touch(s);
       log(`open ${id.slice(0, 10)} ${worker} budget ${fromMicro(budget, 6)} acct ${acct.id.slice(0, 10)}`);
-      return { session: id, currency, worker, image: s.box.image, rate: fromMicro(rateM, 6), budget: fromMicro(budget, 6), maxSeconds,
+      return { session: id, currency, worker, image: s.box.image, ...(trialRun ? { trial: true } : {}), rate: fromMicro(rateM, 6), budget: fromMicro(budget, 6), maxSeconds,
         opened: new Date(row.opened).toISOString(), node: key.id };
     }],
 
@@ -169,6 +187,7 @@ export function createApp({ ledger, runner, key, rate = "0.0004", maxSessions = 
       if (signed) { who = check(req, raw); if (who.error) throw http(401, who.error); }
       let body = {};
       if (raw.length) { try { body = JSON.parse(raw); } catch { throw http(400, "body must be JSON"); } }
+      if (!signed && req.method === "GET") res.setHeader("access-control-allow-origin", "*");
       const out = await fn({ who, body, m, req, res });
       if (out !== STREAMED) json(res, 200, out);
     } catch (e) {

@@ -108,6 +108,7 @@ async function runCloud(f, cmd, url) {
   err(`${ok("✓")} session opened   ${dim(short(s.id))}  ${dim(c.url)}`);
   const cur = s.currency || "USDG";
   err(`  rate ${s.rate.replace(/0+$/, "")} ${cur}/s · budget ${s.budget.replace(/0{1,4}$/, "")} ${cur} · worker ${worker} (${s.image}) · ${dim("node " + short(s.node))}`);
+  if (s.trial) err(dim(`  free trial on this node: one per account. Trial receipts (including the command) are published at https://ragnarokcloud.com/proof`));
   let res = { code: 1 };
   const onSig = () => { s.stop().catch(() => {}); };
   process.once("SIGINT", onSig);

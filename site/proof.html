@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ragnarök Cloud · Live proof</title>
+<meta name="description" content="Live status of the public Ragnarök node and its latest signed receipts, verified in your browser.">
+<link rel="icon" href="/img/inline-1.webp" sizes="48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#060606; --card:#0d0d0d; --line:#232323; --text:#ececec; --mute:#8f8f8f; --fire:#ff7a33; --fire2:#ffb27f; --ok:#7ee2a8; --err:#ff6b5b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(60% 40% at 50% 0%, rgba(255,110,30,.10), transparent 70%), var(--ink); color: var(--text); font: 16px/1.55 Archivo, system-ui, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 22px 16px 70px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+  header a.brand { display: flex; gap: 12px; align-items: center; color: var(--text); text-decoration: none; }
+  header img { width: 40px; height: 40px; border-radius: 50%; }
+  header b { font: 900 22px Cinzel, serif; letter-spacing: .06em; }
+  header .sp { flex: 1; }
+  header nav a { color: var(--mute); text-decoration: none; margin-left: 16px; font-size: 14px; }
+  header nav a:hover { color: var(--text); }
+  h1 { font: 900 clamp(34px, 6vw, 56px)/1.05 Cinzel, serif; margin: 6px 0 10px; }
+  .kick { font: 600 12px Archivo; letter-spacing: .3em; text-transform: uppercase; color: var(--fire2); }
+  .lead { color: #c9c9c9; font-size: 18px; max-width: 760px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-top: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .stat .l { font: 600 11px Archivo; letter-spacing: .16em; color: var(--mute); text-transform: uppercase; }
+  .stat .v { font: 500 18px "JetBrains Mono", monospace; margin-top: 4px; overflow-wrap: anywhere; }
+  pre, code { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  pre { background: #080808; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 14px; margin: 10px 0 0; }
+  table { width: 100%; border-collapse: collapse; font: 13px "JetBrains Mono", monospace; }
+  td, th { text-align: left; padding: 10px 6px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--mute); font: 600 11px Archivo; letter-spacing: .12em; text-transform: uppercase; }
+  .ok { color: var(--ok); } .err { color: var(--err); } .mute { color: var(--mute); }
+  a { color: var(--fire2); }
+  button { font: 600 13px Archivo; background: transparent; color: var(--text); border: 1px solid #3a3a3a; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  button:hover { border-color: var(--fire); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--mute); margin-right: 8px; }
+  .dot.on { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 620px) { td:nth-child(4), th:nth-child(4) { display: none; } header nav { width: 100%; } header nav a:first-child { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><img src="/img/inline-1.webp" alt=""><b>RAGNARÖK</b></a><span class="sp"></span>
+    <nav><a href="/">Home</a><a href="/docs/">Docs</a><a href="https://github.com/ragnarok-cloud/ragnarok-cloud" target="_blank" rel="noopener">GitHub</a><a href="https://www.npmjs.com/package/ragnarok-cloud" target="_blank" rel="noopener">npm</a></nav>
+  </header>
+
+  <div class="kick">Live proof</div>
+  <h1>Don't trust us. Check the node.</h1>
+  <p class="lead">This page asks the public node at <code>api.ragnarokcloud.com</code> for its status and its latest free-trial receipts, then checks every signature in <b>your</b> browser. Nothing on this page comes from our web server.</p>
+
+  <section class="card">
+    <div class="stats">
+      <div class="stat"><div class="l">Node</div><div class="v" id="st"><span class="dot"></span>checking…</div></div>
+      <div class="stat"><div class="l">Sandbox</div><div class="v" id="sb">—</div></div>
+      <div class="stat"><div class="l">Rate</div><div class="v" id="rate">—</div></div>
+      <div class="stat"><div class="l">Trial runs so far</div><div class="v" id="runs">—</div></div>
+    </div>
+    <p class="mute" style="font-size:13px;margin:12px 0 0">Node id <code id="nid">—</code> · workers <span id="wk">—</span> · network <span id="net">—</span></p>
+  </section>
+
+  <section class="card">
+    <div class="kick">Run one yourself</div>
+    <p style="margin:8px 0 0">A new account gets one free trial on the public node (<span id="tsec">a few</span> seconds). No sign-up, no wallet: the key on your machine is the account.</p>
+<pre>npx ragnarok-cloud run --cloud -- echo hello
+npx ragnarok-cloud verify ~/.ragnarok/receipts/&lt;session&gt;.json</pre>
+    <p class="mute" style="font-size:13px;margin:10px 0 0">Trial receipts, including the command that ran, are published below as public proof. Paid sessions are never published.</p>
+  </section>
+
+  <section class="card">
+    <div class="kick">Latest receipts</div>
+    <p class="mute" style="font-size:13px;margin:6px 0 0">Each receipt is canonical JSON (sorted keys) signed with ed25519 by the node key. The node id must equal 0x + the first 40 hex of sha256(public key).</p>
+    <div class="scroll"><table><thead><tr><th>Closed</th><th>Signature</th><th>Seconds · paid</th><th>Worker · command</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="5" class="mute">Loading from the node…</td></tr></tbody></table></div>
+    <pre id="raw" hidden></pre>
+  </section>
+</div>
+
+<script type="module">
+import * as ed from "https://cdn.jsdelivr.net/npm/@noble/ed25519@2.1.0/+esm";
+const API = "https://api.ragnarokcloud.com";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const short = (h) => h ? h.slice(0, 8) + "…" + h.slice(-6) : "—";
+const canonical = (v) => Array.isArray(v) ? "[" + v.map(canonical).join(",") + "]"
+  : v && typeof v === "object" ? "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + canonical(v[k])).join(",") + "}" : JSON.stringify(v);
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (u) => [...u].map((b) => b.toString(16).padStart(2, "0")).join("");
+async function check(r) {
+  try {
+    const der = b64(r.node.pub), pub = der.slice(-32);   // SPKI DER: the raw ed25519 key is the last 32 bytes
+    const id = "0x" + hex(new Uint8Array(await crypto.subtle.digest("SHA-256", der))).slice(0, 40);
+    if (id !== r.node.id) return { ok: false, why: "node id does not match its key" };
+    const { sig, file, ...body } = r;
+    const ok = await ed.verifyAsync(b64(sig), new TextEncoder().encode(canonical(body)), pub);
+    return ok ? { ok: true } : { ok: false, why: "signature does not match" };
+  } catch (e) { return { ok: false, why: e.message }; }
+}
+let RECEIPTS = [];
+window.showRaw = (i) => { const p = $("#raw"); p.hidden = false; p.textContent = JSON.stringify(RECEIPTS[i], null, 2); p.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+async function load() {
+  let d;
+  try { d = await (await fetch(API + "/v1/proof", { cache: "no-store" })).json(); }
+  catch { $("#st").innerHTML = '<span class="dot"></span><span class="err">unreachable</span>'; return; }
+  $("#st").innerHTML = '<span class="dot on"></span>online';
+  $("#sb").textContent = (d.sandbox || "—") + " · no network";
+  $("#rate").textContent = Number(d.rate) + " " + d.currency + "/s";
+  $("#runs").textContent = d.trialRuns + " (" + d.trialSeconds + " s)";
+  $("#nid").textContent = d.node.id; $("#wk").textContent = (d.workers || []).join(", "); $("#net").textContent = d.network || "none";
+  if (d.trial) $("#tsec").textContent = d.trial.seconds;
+  RECEIPTS = d.receipts || [];
+  if (!RECEIPTS.length) { $("#rows").innerHTML = '<tr><td colspan="5" class="mute">No trial runs yet. Be the first: run the command above.</td></tr>'; return; }
+  const checks = await Promise.all(RECEIPTS.map(check));
+  $("#rows").innerHTML = RECEIPTS.map((r, i) => {
+    const c = checks[i], cmd = (r.execs || []).map((x) => x.cmd).join(" ; ");
+    return `<tr><td>${esc(new Date(r.closed).toLocaleString())}<br><span class="mute">${esc(short(r.session))}</span></td>
+      <td>${c.ok ? '<span class="ok">✓ valid</span>' : '<span class="err">✗ ' + esc(c.why) + "</span>"}<br><span class="mute">node ${esc(short(r.node.id))}</span></td>
+      <td>${esc(r.seconds)} s<br><span class="mute">${esc(r.paid)}</span></td>
+      <td>${esc(r.worker)}<br><span class="mute">${esc(cmd.length > 60 ? cmd.slice(0, 60) + "…" : cmd)}</span></td>
+      <td><button onclick="showRaw(${i})">JSON</button></td></tr>`;
+  }).join("");
+}
+load(); setInterval(load, 30000);
+</script>
+</body>
+</html>

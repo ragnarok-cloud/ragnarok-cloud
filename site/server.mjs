@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 
 const PORT = Number(process.env.PORT || 5820), HOST = process.env.HOST || "127.0.0.1";
 const ROOT = path.resolve(fileURLToPath(new URL("../web/", import.meta.url)));
-const PANEL = fileURLToPath(new URL("./panel.html", import.meta.url)), FUND = fileURLToPath(new URL("./fund.html", import.meta.url)), LEGACY = fileURLToPath(new URL("./legacy.html", import.meta.url)), DEPLOY = fileURLToPath(new URL("./deploy.html", import.meta.url));
+const PROOF = fileURLToPath(new URL("./proof.html", import.meta.url)), PANEL = fileURLToPath(new URL("./panel.html", import.meta.url)), FUND = fileURLToPath(new URL("./fund.html", import.meta.url)), LEGACY = fileURLToPath(new URL("./legacy.html", import.meta.url)), DEPLOY = fileURLToPath(new URL("./deploy.html", import.meta.url));
 // what /fund needs to take a deposit; the vault is unset until the contract is deployed
 const CLOUD = { vault: process.env.RAGNAROK_VAULT || null, token: process.env.RAGNAROK_TOKEN || "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
   currency: process.env.RAGNAROK_CURRENCY || "USDG", chainId: Number(process.env.RAGNAROK_CHAIN_ID || 4663), chainName: process.env.RAGNAROK_CHAIN_NAME || "Robinhood Chain",
@@ -58,8 +58,8 @@ async function ownerApi(req, res, p) {
 }
 
 function file(req, res, p) {
-  let f = p === "/panel" ? PANEL : p === "/fund" ? FUND : p === "/legacy" ? LEGACY : p === "/deploy" ? DEPLOY : path.join(ROOT, decodeURIComponent(p));
-  if (f !== PANEL && f !== FUND && f !== LEGACY && f !== DEPLOY && f !== ROOT && !f.startsWith(ROOT + path.sep)) return notFound(res);
+  let f = p === "/proof" ? PROOF : p === "/panel" ? PANEL : p === "/fund" ? FUND : p === "/legacy" ? LEGACY : p === "/deploy" ? DEPLOY : path.join(ROOT, decodeURIComponent(p));
+  if (f !== PROOF && f !== PANEL && f !== FUND && f !== LEGACY && f !== DEPLOY && f !== ROOT && !f.startsWith(ROOT + path.sep)) return notFound(res);
   try { if (fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); } catch { return notFound(res); }
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) return notFound(res);

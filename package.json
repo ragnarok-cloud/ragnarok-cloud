@@ -1,6 +1,6 @@
 {
   "name": "ragnarok-cloud",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Per-second compute for agents: run any command locally or in a Ragnarok Cloud sandbox, pay for the seconds it ran, get a signed receipt. Includes an MCP server.",
   "type": "module",
   "bin": {

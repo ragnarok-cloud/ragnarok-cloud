@@ -143,11 +143,15 @@ a{color:inherit}
     <section id="quickstart">
       <h2>Quickstart</h2>
       <p>Needs Node 18.17 or newer. The package has no dependencies.</p>
-<pre><code><span class="c"># run once without installing</span>
+<pre><code><span class="c"># run once on the public node: new accounts get one free trial, no wallet needed</span>
+npx ragnarok-cloud run --cloud -- echo hello
+
+<span class="c"># or run it on your own machine (simulated settlement)</span>
 npx ragnarok-cloud run -- echo hello
 
 <span class="c"># or install the command</span>
 npm install -g ragnarok-cloud</code></pre>
+      <p>The free trial is a few seconds of compute, one per account and a few per address per day. Trial receipts, including the command, are published on <a class="l" href="/proof">ragnarokcloud.com/proof</a>, where your browser checks every signature against the node key. Paid sessions are never published.</p>
       <p>Without <code>--cloud</code> the command runs on your own machine. Seconds are metered and the receipt is signed for real, but no money moves (<code>settlement: simulated</code>). Use it to see how billing works before you fund anything.</p>
 <pre><code>$ ragnarok run --budget 2.00 -- python scraper.py
 <span class="o">✓</span> session opened   0x7f3a…c21e
@@ -187,6 +191,7 @@ export RAGNAROK_CLOUD=https://api.ragnarokcloud.com</code></pre>
         <tr><td>Token</td><td>USDG <code>0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168</code></td></tr>
       </table>
       <p class="note"><b>Deposits pay for compute on this node.</b> They cannot be withdrawn back to the depositor. Unused session budget always returns to your balance.</p>
+      <p><b>What the vault owner can do.</b> <code>RagnarokVault</code> is a payment contract, not a savings product. The operator who deploys it can call <code>withdraw</code> to take the USDG that pays for running the node, and <code>setOwner</code> to hand the contract to a new operator. Both emit events, so every withdrawal is visible on Robinhood Chain. Deposit only what you plan to spend on compute. Once it is deployed its address is shown on <a class="l" href="/fund">/fund</a>, and its owner and every deposit and withdrawal can be read on the Robinhood Chain explorer; the source is <a class="l" href="https://github.com/ragnarok-cloud/ragnarok-cloud/blob/main/contracts/contracts/RagnarokVault.sol" target="_blank" rel="noopener">on GitHub</a>.</p>
     </section>
 
     <section id="limits">
