@@ -1,22 +1,24 @@
-// ragnarokcloud.com: serves web/ (the landing page), /studio (owner panel) and the token API.
-//   GET  /api/token                  public: the CA once set, dead-address balance, finished burns
-//   *    /api/studio/*               owner only (x-studio-key): token, buyback wallet, buyback and burn, supply burn
-// The studio key is generated on first start in data/burn/secrets.json (0600), or STUDIO_KEY in the environment.
+// ragnarokcloud.com: serves web/ (the landing page), /panel (owner panel) and the token API.
+//   GET  /api/token                  public: the CA once set, price, burned supply, dev balance, verified burn log
+//   POST /api/token/quote            public: a simulated buy & burn transaction for a dollar amount (the caller's wallet signs it)
+//   POST /api/token/burn             public: log a burn tx after checking it on-chain
+//   POST /api/owner/{nonce,verify,ca,logout}, GET /api/owner/me: owner wallet sign-in and the CA (see token.mjs)
+// The server holds no wallet key and sends no transaction.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import * as T from "./burn.mjs";
+import * as T from "./token.mjs";
 import * as V from "./vault.mjs";
 import { fileURLToPath } from "node:url";
 
 const PORT = Number(process.env.PORT || 5820), HOST = process.env.HOST || "127.0.0.1";
 const ROOT = path.resolve(fileURLToPath(new URL("../web/", import.meta.url)));
-const STUDIO = fileURLToPath(new URL("./studio.html", import.meta.url)), FUND = fileURLToPath(new URL("./fund.html", import.meta.url)), LEGACY = fileURLToPath(new URL("./legacy.html", import.meta.url)), DEPLOY = fileURLToPath(new URL("./deploy.html", import.meta.url));
+const PANEL = fileURLToPath(new URL("./panel.html", import.meta.url)), FUND = fileURLToPath(new URL("./fund.html", import.meta.url)), LEGACY = fileURLToPath(new URL("./legacy.html", import.meta.url)), DEPLOY = fileURLToPath(new URL("./deploy.html", import.meta.url));
 // what /fund needs to take a deposit; the vault is unset until the contract is deployed
 const CLOUD = { vault: process.env.RAGNAROK_VAULT || null, token: process.env.RAGNAROK_TOKEN || "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
   currency: process.env.RAGNAROK_CURRENCY || "USDG", chainId: Number(process.env.RAGNAROK_CHAIN_ID || 4663), chainName: process.env.RAGNAROK_CHAIN_NAME || "Robinhood Chain",
-  rpc: process.env.RAGNAROK_CHAIN_PUBLIC_RPC || "https://rpc.mainnet.chain.robinhood.com", explorer: process.env.RAGNAROK_EXPLORER || "https://explorer.mainnet.chain.robinhood.com",
+  rpc: process.env.RAGNAROK_CHAIN_PUBLIC_RPC || "https://rpc.mainnet.chain.robinhood.com", explorer: process.env.RAGNAROK_EXPLORER || "https://robinhoodchain.blockscout.com",
   confirmations: Number(process.env.RAGNAROK_CONFIRMATIONS || 3), node: process.env.RAGNAROK_NODE_URL || null };
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg",
   ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon", ".mp4": "video/mp4", ".webm": "video/webm", ".txt": "text/plain; charset=utf-8" };
@@ -29,38 +31,42 @@ const body = (req, limit = 16_384) => new Promise((ok, bad) => {
 });
 const ipOf = (req) => (req.headers["x-real-ip"] || req.socket.remoteAddress || "").toString();
 
-// wrong keys lock an address out for 10 minutes after 10 tries
-const digest = (x) => crypto.createHash("sha256").update(String(x)).digest(), misses = new Map();
-function studioOk(req) {
-  const ip = ipOf(req), now = Date.now(), m = (misses.get(ip) || []).filter((t) => now - t < 10 * 60_000);
-  if (m.length >= 10) return "locked";
-  if (crypto.timingSafeEqual(digest(req.headers["x-studio-key"] || ""), digest(T.STUDIO_KEY))) return "ok";
-  misses.set(ip, [...m, now]); if (misses.size > 5000) misses.clear(); return "bad";
-}
-async function studio(req, res, p) {
-  const a = studioOk(req);
-  if (a !== "ok") return send(res, a === "locked" ? 429 : 401, { error: a === "locked" ? "Too many wrong keys. Wait 10 minutes." : "Wrong studio key." });
-  const k = `${req.method} ${p.slice("/api/studio".length)}`;
-  if (k === "GET /status") return send(res, 200, await T.status());
-  if (k === "POST /token") return send(res, 200, await T.saveToken(await body(req)));
-  if (k === "POST /wallet") return send(res, 200, T.saveKey((await body(req)).privateKey || ""));
-  if (k === "DELETE /wallet") return send(res, 200, T.removeKey());
-  if (k === "POST /buyback") return send(res, 200, await T.buyback((await body(req)).usd));
-  if (k === "POST /supply") return send(res, 200, await T.burnSupply((await body(req)).usd));
-  if (k === "POST /burn-held") return send(res, 200, await T.burnHeld());
+// ---------- owner panel: wallet sign-in, CA, buy & burn ----------
+const COOKIE = "rgk_owner";
+const cookieOf = (req) => (/(?:^|;s*)rgk_owner=([0-9a-f]{64})/.exec(req.headers.cookie || "") || [])[1] || "";
+// POSTs must come from this site (with the SameSite=Strict cookie this stops cross-site requests)
+const sameOrigin = (req) => { try { return new URL(req.headers.origin || "").host === req.headers.host; } catch { return false; } };
+async function ownerApi(req, res, p) {
+  if (limited(req, 40)) return send(res, 429, { error: "Too many requests. Wait a minute." });
+  if (req.method === "POST" && !sameOrigin(req)) return send(res, 403, { error: "Use the panel on this site." });
+  const k = `${req.method} ${p}`, tok = cookieOf(req);
+  if (k === "GET /api/owner/me") return send(res, 200, { wallet: await T.session(tok), owners: (await T.owners()).length });
+  if (k === "POST /api/owner/nonce") return send(res, 200, T.nonce((await body(req)).wallet));
+  if (k === "POST /api/owner/verify") {
+    const b = await body(req), r = await T.verify(b.wallet, b.nonce, b.signature);
+    res.setHeader("set-cookie", `${COOKIE}=${r.token}; Path=/; Max-Age=${30 * 86400}; HttpOnly; Secure; SameSite=Strict`);
+    return send(res, 200, { wallet: r.wallet });
+  }
+  if (k === "POST /api/owner/logout") { if (tok) T.logout(tok); res.setHeader("set-cookie", `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict`); return send(res, 200, { ok: true }); }
+  if (k === "POST /api/owner/ca") {
+    const w = await T.session(tok); if (!w) return send(res, 401, { error: "Sign in with the owner wallet first." });
+    return send(res, 200, await T.setCa((await body(req)).ca, w));
+  }
+  if (k === "POST /api/token/quote") { const b = await body(req); return send(res, 200, await T.quote(b.usd, b.wallet)); }
+  if (k === "POST /api/token/burn") return send(res, 200, await T.recordBurn((await body(req)).tx));
   return send(res, 404, { error: "Not found." });
 }
 
 function file(req, res, p) {
-  let f = p === "/studio" ? STUDIO : p === "/fund" ? FUND : p === "/legacy" ? LEGACY : p === "/deploy" ? DEPLOY : path.join(ROOT, decodeURIComponent(p));
-  if (f !== STUDIO && f !== FUND && f !== LEGACY && f !== DEPLOY && f !== ROOT && !f.startsWith(ROOT + path.sep)) return notFound(res);
+  let f = p === "/panel" ? PANEL : p === "/fund" ? FUND : p === "/legacy" ? LEGACY : p === "/deploy" ? DEPLOY : path.join(ROOT, decodeURIComponent(p));
+  if (f !== PANEL && f !== FUND && f !== LEGACY && f !== DEPLOY && f !== ROOT && !f.startsWith(ROOT + path.sep)) return notFound(res);
   try { if (fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); } catch { return notFound(res); }
   fs.stat(f, (err, st) => {
     if (err || !st.isFile()) return notFound(res);
     const ext = path.extname(f), headers = { "content-type": TYPES[ext] || "application/octet-stream",
       "cache-control": ext === ".html" ? "no-cache" : "public, max-age=604800", "x-content-type-options": "nosniff" };
     if (ext === ".html") Object.assign(headers, { "x-frame-options": "DENY", "content-security-policy": "frame-ancestors 'none'" });
-    if (f === STUDIO) Object.assign(headers, { "x-robots-tag": "noindex", "x-frame-options": "DENY", "referrer-policy": "no-referrer" });
+    if (f === PANEL) Object.assign(headers, { "x-robots-tag": "noindex", "x-frame-options": "DENY", "referrer-policy": "no-referrer" });
     // ranges, so the hero video can seek and Safari will play it
     const range = req.headers.range && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
     if (range && (ext === ".mp4" || ext === ".webm")) {
@@ -121,7 +127,8 @@ http.createServer(async (req, res) => {
   try {
     if (p === "/api/token" && req.method === "GET") return send(res, 200, await T.publicView());
     if (p === "/api/cloud" && req.method === "GET") return send(res, 200, CLOUD);
-    if (p.startsWith("/api/studio/")) return await studio(req, res, p);
+    if (p.startsWith("/api/owner/") || p === "/api/token/quote" || p === "/api/token/burn") return await ownerApi(req, res, p);
+    if (p === "/studio" || p === "/studio/") { res.writeHead(301, { location: "/panel" }); return res.end(); }
     if (p.startsWith("/api/vault") || p.startsWith("/api/app/") || p.startsWith("/api/legacy/")) return await vaultApi(req, res, p);
     if (p.startsWith("/api/")) return send(res, 404, { error: "Not found." });
     if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, { error: "Method not allowed." });

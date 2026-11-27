@@ -832,31 +832,31 @@ html,body{overflow-x:clip}
       <span class="oro oro-tk" id="oroTk" role="img" aria-label="$RAGNAROK token emblem"><i class="o-glow"></i><i class="o-core"></i><i class="o-ring"></i></span>
       <p class="kick2">The token</p>
       <h2>$RAGNAROK</h2>
-      <p>Bought back and burned, every 30 minutes, like the nine realms in Surtr's fire.</p>
+      <p>Bought back with ETH and burned for good, like the nine realms in Surtr's fire. Every burn is a transaction anyone can check.</p>
       <div class="vrow"><a class="btn" id="tkBuy" target="_blank" rel="noopener">Buy on Pons</a><a class="btn ghost" href="#burns">See every burn</a></div>
     </div>
     <div class="burn" aria-live="off">
-      <small>Next burn window in</small>
-      <strong id="burnT">--:--</strong>
+      <small>Burned so far</small>
+      <strong id="burnT">—</strong>
       <div class="ca"><span id="tkCA">…</span><button class="chip sm" id="tkCopy">Copy</button></div>
     </div>
   </div>
   <div class="howburn">
-    <div class="panel rv"><span class="k">01</span><h3>Every trade pays a small fee</h3><p>Each buy or sell sends a small fee, taken by the token's contracts inside the trade.</p></div>
-    <div class="panel rv"><span class="k">02</span><h3>The fee fills a burn pot</h3><p>Part of it goes to a burn pot contract that, at most every 30 minutes, spends what it holds buying $RAGNAROK.</p></div>
-    <div class="panel rv"><span class="k">03</span><h3>The tokens are destroyed</h3><p>What the pot buys is burned with the token's own burn, so the supply truly shrinks. Nothing is parked at a dead address.</p></div>
+    <div class="panel rv"><span class="k">01</span><h3>The team buys back with ETH</h3><p>Buybacks are paid in ETH from the team's own wallet, sized in dollars, on the Pons curve or on the Uniswap pool after graduation.</p></div>
+    <div class="panel rv"><span class="k">02</span><h3>Straight to 0x…dEaD</h3><p>The tokens a buyback buys go to the dead address inside the same transaction. They never sit in anyone's wallet first.</p></div>
+    <div class="panel rv"><span class="k">03</span><h3>Checked on-chain</h3><p>A burn shows up in the list below only after its transaction is verified on Robinhood Chain, so every number here can be checked.</p></div>
   </div>
   <div class="tkstats rv" id="burns">
     <div><span>Burned</span><strong id="tkBurned">—</strong></div>
     <div><span>Supply left</span><strong id="tkLeft">—</strong></div>
-    <div><span>Burns</span><strong id="tkBurns">—</strong><small id="tkLast"></small></div>
-    <div><span>ETH in the pot</span><strong id="tkPotEth">—</strong></div>
+    <div><span>Buybacks</span><strong id="tkBurns">—</strong><small id="tkLast"></small></div>
+    <div><span>Spent on buybacks</span><strong id="tkPotEth">—</strong></div>
   </div>
   <div class="panel rv" style="margin-top:18px">
     <h3>Every burn</h3>
     <p id="tkStatus" aria-live="polite"></p>
     <div class="scroll"><table class="log burns"><thead><tr><th>When</th><th class="num">$RAGNAROK burned</th><th>Transaction</th></tr></thead><tbody id="tkRows"></tbody></table></div>
-    <div class="vrow" style="margin:14px 0 0"><a class="chip linkchip" id="tkExp" target="_blank" rel="noopener">Token on explorer</a><a class="chip linkchip" id="tkPot" target="_blank" rel="noopener">Burn pot on explorer</a></div>
+    <div class="vrow" style="margin:14px 0 0"><a class="chip linkchip" id="tkExp" target="_blank" rel="noopener">Token on explorer</a><a class="chip linkchip" id="tkPot" target="_blank" rel="noopener">Dead address on explorer</a></div>
   </div>
 </section>
 
@@ -1131,8 +1131,6 @@ if (layer){
 const TOKEN = {
   symbol: 'RAGNAROK',
   address: '',          // token contract on Robinhood Chain, e.g. 0x…
-  burnPot: '',          // burn pot contract that buys back and burns
-  startSupply: 1e9,     // supply at launch, before any burn
   explorer: 'https://robinhoodchain.blockscout.com',
   buyUrl: 'https://ponsfamily.com/launchpad/'   // the token address is appended
 };
@@ -1729,49 +1727,43 @@ function landing(){
   addEventListener('hashchange', () => { if (location.hash === '#vault') openVault(); });
 }
 
-/* ---------- $RAGNAROK: buyback & burn, read from the chain ---------- */
+/* ---------- $RAGNAROK: buyback & burn. The site server reads the chain and verifies every burn (site/token.mjs). ---------- */
 function tokenSystem(){
-  const T = TOKEN, live = /^0x[0-9a-fA-F]{40}$/.test(T.address);
+  const T = TOKEN, DEAD = '0x000000000000000000000000000000000000dEaD';
   const short = a => a.slice(0, 6) + '…' + a.slice(-4);
   const fmtN = n => Number(n).toLocaleString('en-US', {maximumFractionDigits:0});
-  const units = (v, d = 18) => { const s = String(v).padStart(d + 1, '0'); return Number(s.slice(0, -d) + '.' + s.slice(-d, -d + 6)); };
+  const when = t => new Date(t).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
   const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
-  const status = m => set('#tkStatus', m);
-  $('#tkCA').textContent = live ? T.address : 'Contract address posted at launch';
-  $('#tkCopy').disabled = !live;
-  $('#tkCopy').addEventListener('click', () => live && copy(T.address, 'Contract address copied'));
   const link = (id, url) => { const a = $(id); if (!a) return; if (url){ a.href = url; a.removeAttribute('aria-disabled'); } else { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); } };
-  link('#tkBuy', live ? T.buyUrl + T.address : '');
-  link('#tkExp', live ? T.explorer + '/address/' + T.address : '');
-  link('#tkPot', /^0x[0-9a-fA-F]{40}$/.test(T.burnPot) ? T.explorer + '/address/' + T.burnPot : '');
-  // next window: the pot may act at most every 30 minutes
-  const tick = () => { const now = new Date(), next = new Date(now); next.setSeconds(0, 0); next.setMinutes(now.getMinutes() < 30 ? 30 : 60); const s = Math.max(0, Math.round((next - now) / 1000)); set('#burnT', String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')); };
-  tick(); setInterval(tick, 1000);
-  if (!live){
-    ['#tkBurned','#tkLeft','#tkBurns','#tkPotEth'].forEach(id => set(id, '—')); set('#tkLast', 'not live yet');
-    $('#tkRows').innerHTML = '<tr><td colspan="3" class="empty-row">Every burn will be listed here, read straight from the chain, once $' + T.symbol + ' is live.</td></tr>';
-    status('Waiting for launch. Burn stats switch on as soon as the contract address is set.');
-    return;
-  }
-  const api = T.explorer + '/api/v2';
-  const get = p => fetch(api + p, {headers:{accept:'application/json'}}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
-  const load = async () => {
-    try {
-      const tk = await get('/tokens/' + T.address), dec = +tk.decimals || 18, supply = units(tk.total_supply, dec);
-      set('#tkBurned', fmtN(Math.max(0, T.startSupply - supply))); set('#tkLeft', fmtN(supply));
-      if (/^0x[0-9a-fA-F]{40}$/.test(T.burnPot)){
-        const [pot, tr] = await Promise.all([get('/addresses/' + T.burnPot), get('/addresses/' + T.burnPot + '/token-transfers?type=ERC-20')]);
-        set('#tkPotEth', units(pot.coin_balance || '0').toFixed(4) + ' ETH');
-        const burns = (tr.items || []).filter(i => i.type === 'token_burning' && i.token?.address_hash?.toLowerCase() === T.address.toLowerCase());
-        set('#tkBurns', burns.length + (tr.next_page_params ? '+' : ''));
-        set('#tkLast', burns[0] ? new Date(burns[0].timestamp).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : 'none yet');
-        $('#tkRows').innerHTML = burns.length ? burns.slice(0, 25).map(b => '<tr><td>' + esc(new Date(b.timestamp).toLocaleString('en-GB', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})) + '</td><td class="num">' + esc(fmtN(units(b.total.value, dec))) + '</td><td><a href="' + esc(T.explorer + '/tx/' + b.transaction_hash) + '" rel="noopener" target="_blank">' + esc(short(b.transaction_hash)) + '</a></td></tr>').join('') : '<tr><td colspan="3" class="empty-row">No burns yet.</td></tr>';
-      }
-      status('Read from Robinhood Chain at ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) + '. Refreshes every minute.');
-    } catch {
-      status('Live burn data could not load in this preview, which blocks outside requests. On your own domain it reads straight from the chain.');
+  let ca = /^0x[0-9a-fA-F]{40}$/.test(T.address) ? T.address : '';
+  $('#tkCopy').addEventListener('click', () => ca && copy(ca, 'Contract address copied'));
+  const show = d => {
+    ca = d && d.live && d.ca ? d.ca : ca;
+    const live = !!ca, ex = (d && d.explorer) || T.explorer;
+    $('#tkCA').textContent = live ? ca : 'Contract address posted at launch';
+    $('#tkCopy').disabled = !live;
+    link('#tkBuy', live ? ((d && d.buy) || T.buyUrl + ca) : '');
+    link('#tkExp', live ? ex + '/token/' + ca : '');
+    link('#tkPot', live ? ex + '/address/' + DEAD : '');
+    if (!live || !d || !d.live){
+      ['#tkBurned','#tkLeft','#tkBurns','#tkPotEth','#burnT'].forEach(id => set(id, '—')); set('#tkLast', live ? '' : 'not live yet');
+      $('#tkRows').innerHTML = '<tr><td colspan="3" class="empty-row">Every burn will be listed here, checked on-chain, once $' + esc(T.symbol) + ' is live.</td></tr>';
+      set('#tkStatus', live ? 'Reading Robinhood Chain…' : 'Waiting for launch. Burn stats switch on as soon as the contract address is posted.');
+      return;
     }
+    set('#tkBurned', d.burned == null ? '—' : fmtN(d.burned));
+    set('#burnT', d.burnedPct == null ? '—' : d.burnedPct.toFixed(2) + '%');
+    set('#tkLeft', d.totalSupply == null || d.burned == null ? '—' : fmtN(d.totalSupply - d.burned));
+    const t = d.totals || {}, buys = (d.burns || []).filter(b => b.kind === 'buyback');
+    set('#tkBurns', String(t.buybacks || 0)); set('#tkLast', buys[0] ? 'last ' + when(buys[0].t) : 'none yet');
+    set('#tkPotEth', t.buybackUsd ? '$' + t.buybackUsd.toLocaleString('en-US') : t.buybackEth ? t.buybackEth + ' ETH' : '$0');
+    const kind = {buyback:'buyback', dev:'dev burn', burn:'burn'};
+    $('#tkRows').innerHTML = (d.burns || []).length ? d.burns.slice(0, 25).map(b => '<tr><td>' + esc(when(b.t)) + ' · ' + esc(kind[b.kind] || b.kind) + '</td><td class="num">' + esc(fmtN(b.amount)) + '</td><td><a href="' + esc(ex + '/tx/' + b.tx) + '" target="_blank" rel="noopener">' + esc(short(b.tx)) + '</a></td></tr>').join('')
+      : '<tr><td colspan="3" class="empty-row">No burns yet. Each one appears here after its transaction is checked on-chain.</td></tr>';
+    set('#tkStatus', 'Read from Robinhood Chain at ' + new Date().toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'}) + '. Refreshes every minute.');
   };
+  show(null);
+  const load = () => fetch('/api/token', {headers:{accept:'application/json'}}).then(r => r.ok ? r.json() : null).then(show).catch(() => {});
   load(); setInterval(load, 60000);
 }
 

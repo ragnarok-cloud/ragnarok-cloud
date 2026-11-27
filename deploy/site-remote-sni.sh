@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install/update the Ragnarök website (landing page, vault server, docs, /fund, /deploy, /legacy, /studio) on a box whose :443
+# Install/update the Ragnarök website (landing page, vault server, docs, /fund, /deploy, /legacy, /panel) on a box whose :443
 # is an nginx `stream` SNI router forwarding other names to http-block servers on 127.0.0.1:8443 with proxy_protocol.
 # This is only the website + vault server. The Cloud compute node needs its own server (deploy/install.sh).
 # Run on the VPS:  DOMAIN=example.com bash /tmp/site-remote-sni.sh   (expects /tmp/ragnarok-site.tgz)

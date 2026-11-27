@@ -13,7 +13,7 @@ h1{font-weight:900}h2,h3{font-weight:700}
 a{color:inherit}
 ::selection{background:#e6e1d6;color:#050505}
 </style>`;
-for (const rel of ["web/docs/index.html", "site/fund.html", "site/studio.html"]) {
+for (const rel of ["web/docs/index.html", "site/fund.html"]) {
   const f = path.join(ROOT, rel); let s = fs.readFileSync(f, "utf8");
   s = s.replace(/<img src="\/img\/logo-64\.png" srcset="[^"]*"/g, '<img src="/img/inline-1.webp"');
   s = s.replace(/href="\/(favicon\.ico|favicon-32\.png|favicon-16\.png|apple-touch-icon\.png)"/g, 'href="/img/inline-1.webp"');

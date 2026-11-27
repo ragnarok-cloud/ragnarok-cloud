@@ -1,6 +1,6 @@
 // One command to fill in the launch details everywhere (site, docs, CLI, SDKs, packages, deploy files).
 //   node tools/configure.cjs --domain ragnarok.example --github myorg/ragnarok-cloud --x myhandle \
-//        --ca 0x… --burnpot 0x… --npm --pypi
+//        --ca 0x… --npm --pypi   (the CA is normally posted from /panel)
 // Every flag is optional; run it again whenever something new is known. Shows what changed.
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
@@ -43,7 +43,6 @@ if (args.x) st.x = args.x.replace(/^@/, "");
 const idx = path.join(ROOT, "web/index.html");
 let h = fs.readFileSync(idx, "utf8"); const h0 = h;
 if (args.ca) { h = h.replace(/address: '[^']*',(\s*\/\/ token contract)/, `address: '${args.ca}',$1`); st.ca = args.ca; }
-if (args.burnpot) { h = h.replace(/burnPot: '[^']*',(\s*\/\/ burn pot)/, `burnPot: '${args.burnpot}',$1`); st.burnpot = args.burnpot; }
 if (args.npm) st.npm = true;
 if (args.pypi) st.pypi = true;
 if (args.github) st.githubLive = true;

@@ -22,7 +22,7 @@ $ ragnarok run --cloud --worker python --budget 2.00 -- python scraper.py
 | Vault MCP connector | `packages/vault-mcp/` | `npx ragnarok-vault-mcp` |
 | Ragnarök node (sandboxes, ledger, deposits) | `server/`, `deploy/` | `sudo DOMAIN=… bash deploy/install.sh` |
 | Deposit vault contract | `contracts/` | deploy from the browser at `/deploy` |
-| Website, vault, docs, fund, legacy, studio | `web/`, `site/` | `cd site && npm ci && node server.mjs` |
+| Website, vault, docs, fund, legacy, owner panel | `web/`, `site/` | `cd site && npm ci && node server.mjs` |
 
 Full docs: https://ragnarokcloud.com/docs
 
