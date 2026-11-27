@@ -4,13 +4,13 @@
 // RAGNAROK_APP_KEY. Every fetch is logged by the server in the owner's Saga log, and a revoked key fails on its next request.
 //
 //   RAGNAROK_APP_KEY   the app key from the vault's Apps tab (rgk_…)            required
-//   RAGNAROK_URL       the vault server                                           default https://ragnarokforge.xyz
+//   RAGNAROK_URL       the vault server                                           default https://ragnarokcloud.com
 import crypto from "node:crypto";
 import readline from "node:readline";
 
 const VERSION = "1.0.0";
 const KEY = (process.env.RAGNAROK_APP_KEY || "").trim();
-const BASE = (process.env.RAGNAROK_URL || "https://ragnarokforge.xyz").replace(/\/+$/, "");
+const BASE = (process.env.RAGNAROK_URL || "https://ragnarokcloud.com").replace(/\/+$/, "");
 const kid = crypto.createHash("sha256").update("rgk-app-id:" + KEY).digest("hex");
 const aes = crypto.createHash("sha256").update("rgk-app-enc:" + KEY).digest();
 

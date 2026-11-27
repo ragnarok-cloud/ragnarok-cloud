@@ -8,4 +8,4 @@ MCP connector for a Ragnarök Vault. Gives one AI app read access to the halls i
 
 Tools: `search`, `list_halls`, `read_memory`, `recent`, `suggest`, `ask_self`. Every fetch is logged in the owner's Saga log; a revoked key fails on its next request. `npx ragnarok-vault-mcp --check` prints what a key can read.
 
-Env: `RAGNAROK_APP_KEY` (required), `RAGNAROK_URL` (default https://ragnarokforge.xyz). No dependencies. MIT.
+Env: `RAGNAROK_APP_KEY` (required), `RAGNAROK_URL` (default https://ragnarokcloud.com). No dependencies. MIT.

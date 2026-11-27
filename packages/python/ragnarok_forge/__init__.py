@@ -33,7 +33,7 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey,
 __version__ = "0.3.0"
 __all__ = ["Forge", "Session", "Result", "ForgeError", "verify_receipt", "quote", "canonical", "DEFAULT_CLOUD", "DEFAULT_RATE"]
 
-DEFAULT_CLOUD = "https://api.ragnarokforge.xyz"
+DEFAULT_CLOUD = "https://api.ragnarokcloud.com"
 DEFAULT_RATE = "0.0004"  # USDG per second
 
 

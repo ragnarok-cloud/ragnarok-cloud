@@ -2,7 +2,7 @@
   "name": "ragnarok-site",
   "private": true,
   "type": "module",
-  "description": "ragnarokforge.xyz: the landing page, the public token view and the owner studio",
+  "description": "ragnarokcloud.com: the landing page, the public token view and the owner studio",
   "scripts": {
     "start": "node server.mjs"
   },

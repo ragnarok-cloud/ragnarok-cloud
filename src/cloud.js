@@ -5,8 +5,8 @@ import { join } from "node:path";
 import { nodeKey, home, verifyReceipt } from "./receipt.js";
 import { signRequest } from "./auth.js";
 
-// Used only when you pass a bare --cloud: the public node at ragnarokforge.xyz. Pass --cloud <url> for any other node.
-export const DEFAULT_CLOUD = "https://api.ragnarokforge.xyz";
+// Used only when you pass a bare --cloud: the public node at ragnarokcloud.com. Pass --cloud <url> for any other node.
+export const DEFAULT_CLOUD = "https://api.ragnarokcloud.com";
 
 export function client(url = process.env.RAGNAROK_CLOUD, { dir = home() } = {}) {
   if (!url) throw new Error("no cloud node given: pass --cloud <url> or set RAGNAROK_CLOUD");

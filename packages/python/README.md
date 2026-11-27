@@ -4,7 +4,7 @@ Per-second compute for agents. Open a Forge sandbox, run commands, pay only for 
 
 ```sh
 pip install ragnarok-forge
-export RAGNAROK_CLOUD=https://api.ragnarokforge.xyz
+export RAGNAROK_CLOUD=https://api.ragnarokcloud.com
 ```
 
 ```python

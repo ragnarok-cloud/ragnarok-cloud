@@ -30,7 +30,7 @@ Environment=RAGNAROK_IDLE=120
 #Environment=RAGNAROK_VAULT=0x...
 #Environment=RAGNAROK_VAULT_FROM=<deploy block>
 #Environment=RAGNAROK_TOKEN=0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168
-#Environment=RAGNAROK_FUND_URL=https://ragnarokforge.xyz/fund
+#Environment=RAGNAROK_FUND_URL=https://ragnarokcloud.com/fund
 ExecStart=/usr/bin/node /opt/ragnarok/server/main.js
 Restart=on-failure
 RestartSec=3

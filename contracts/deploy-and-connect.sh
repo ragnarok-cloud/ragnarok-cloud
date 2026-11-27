@@ -1,5 +1,5 @@
 #!/bin/bash
-# Deploy RagnarokVault to Robinhood Chain and connect it to the ragnarokforge.xyz node in one go.
+# Deploy RagnarokVault to Robinhood Chain and connect it to the ragnarokcloud.com node in one go.
 # Run from your own machine: ./contracts/deploy-and-connect.sh
 # The deployer key is read without echo, kept only in this process, and never written to disk or sent to the server.
 set -euo pipefail
@@ -24,4 +24,4 @@ FROM=$(echo "$OUT" | sed -nE 's/.*RAGNAROK_VAULT_FROM=([0-9]+).*/\1/p')
 echo "Connecting $VAULT (block $FROM) to the node…"
 ssh "$HOST" "/root/ragnarok-vault-connect.sh $VAULT $FROM"
 echo
-echo "Done. Deposits: https://ragnarokforge.xyz/fund"
+echo "Done. Deposits: https://ragnarokcloud.com/fund"

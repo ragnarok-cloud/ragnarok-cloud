@@ -50,7 +50,7 @@ async function call(name, a = {}) {
       try { out = await s.exec(cmd); } finally { rc = await s.stop(); }
       return `exit ${out.code ?? out.signal}${out.closed ? " (stopped: budget ran out)" : ""}\n--- stdout\n${cut(out.stdout)}\n--- stderr\n${cut(out.stderr, 4000)}\n--- receipt\n${rc.seconds}s · paid ${rc.paid} · refund ${rc.refund} · ${rc.settlement} · session ${rc.session}`;
     }
-    if (process.env.RAGNAROK_MCP_LOCAL !== "1") return "No Forge node set. Add RAGNAROK_CLOUD (e.g. https://api.ragnarokforge.xyz) to this MCP server's env, or RAGNAROK_MCP_LOCAL=1 to run on this machine without a sandbox.";
+    if (process.env.RAGNAROK_MCP_LOCAL !== "1") return "No Forge node set. Add RAGNAROK_CLOUD (e.g. https://api.ragnarokcloud.com) to this MCP server's env, or RAGNAROK_MCP_LOCAL=1 to run on this machine without a sandbox.";
     const s = await open({ cloud: false, budget, worker: "local" });
     const res = await s.exec(cmd, { stdin: "ignore" }).catch((e) => ({ code: 1, stdout: "", stderr: e.message }));
     const r = await s.stop();

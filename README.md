@@ -8,7 +8,7 @@ Per-second compute and a private memory vault for AI agents, on Robinhood Chain.
 
 ```
 $ ragnarok run --cloud --worker python --budget 2.00 -- python scraper.py
-✓ session opened   0x7f3a…c21e  https://api.ragnarokforge.xyz
+✓ session opened   0x7f3a…c21e  https://api.ragnarokcloud.com
   rate 0.0004 USDG/s · budget 2.00 USDG · worker python · node 0x3a93…306e
 ⧗ metered   412s  ████████████  0.1648 USDG
 ✓ receipt signed   ~/.ragnarok/receipts/0x7f3a….json
@@ -24,7 +24,7 @@ $ ragnarok run --cloud --worker python --budget 2.00 -- python scraper.py
 | Deposit vault contract | `contracts/` | deploy from the browser at `/deploy` |
 | Website, vault, docs, fund, legacy, studio | `web/`, `site/` | `cd site && npm ci && node server.mjs` |
 
-Full docs: https://ragnarokforge.xyz/docs
+Full docs: https://ragnarokcloud.com/docs
 
 ## The Forge
 
@@ -32,7 +32,7 @@ Your account is an ed25519 key the CLI creates at `~/.ragnarok/node.key`. No sig
 
 ```sh
 npx ragnarok-forge fund                 # your account id + a link to fund it with USDG
-export RAGNAROK_CLOUD=https://api.ragnarokforge.xyz
+export RAGNAROK_CLOUD=https://api.ragnarokcloud.com
 ragnarok run --worker python --budget 0.05 -- python -c "print(6*7)"
 ragnarok verify <session id>            # any edit to any field breaks the signature
 ```
@@ -58,7 +58,7 @@ ragnarok verify <session id>            # any edit to any field breaks the signa
 
 ```js
 import ragnarok from "ragnarok-forge";
-const s = await ragnarok.open({ worker: "python", budget: "0.25", cloud: "https://api.ragnarokforge.xyz" });
+const s = await ragnarok.open({ worker: "python", budget: "0.25", cloud: "https://api.ragnarokcloud.com" });
 const out = await s.exec("python main.py");   // { code, stdout, stderr }
 const receipt = await s.stop();                // verified, saved under ~/.ragnarok/receipts
 ```
@@ -73,7 +73,7 @@ print(s.receipt["paid"])
 ### MCP
 
 ```json
-{ "mcpServers": { "forge": { "command": "npx", "args": ["-y", "ragnarok-forge", "mcp"], "env": { "RAGNAROK_CLOUD": "https://api.ragnarokforge.xyz" } } } }
+{ "mcpServers": { "forge": { "command": "npx", "args": ["-y", "ragnarok-forge", "mcp"], "env": { "RAGNAROK_CLOUD": "https://api.ragnarokcloud.com" } } } }
 ```
 
 ### Receipts

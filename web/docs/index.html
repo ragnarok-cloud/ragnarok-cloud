@@ -164,7 +164,7 @@ ragnarok account --cloud  <span class="c"># your account id and balance</span>
 ragnarok run --cloud --worker python --budget 0.05 -- python -c "print(6*7)"
 
 <span class="c"># or set it once for every command</span>
-export RAGNAROK_CLOUD=https://api.ragnarokforge.xyz</code></pre>
+export RAGNAROK_CLOUD=https://api.ragnarokcloud.com</code></pre>
       <ul>
         <li>Opening a session holds the budget from your balance. Stopping it pays for the seconds the sandbox was up and returns the rest.</li>
         <li>When the budget runs out the sandbox is destroyed.</li>
@@ -177,7 +177,7 @@ export RAGNAROK_CLOUD=https://api.ragnarokforge.xyz</code></pre>
       <h2>Fund your account</h2>
       <p>Balances are paid in USDG on Robinhood Chain through the RagnarokVault contract. The node credits your account after 3 confirmations.</p>
       <h3>In the browser</h3>
-      <p>Run <code>ragnarok fund</code> for your account id and a ready link, or <code>ragnarok account</code> for the id alone, then open <a class="l" href="/fund">ragnarokforge.xyz/fund</a>. Connect a wallet, approve USDG and deposit. The CLI also prints a link with your account already filled in.</p>
+      <p>Run <code>ragnarok fund</code> for your account id and a ready link, or <code>ragnarok account</code> for the id alone, then open <a class="l" href="/fund">ragnarokcloud.com/fund</a>. Connect a wallet, approve USDG and deposit. The CLI also prints a link with your account already filled in.</p>
       <h3>From a wallet or script</h3>
       <p>Approve the vault for the amount, then call <code>deposit(bytes20 account, uint256 amount)</code>. USDG has 6 decimals, so 1 USDG is <code>1000000</code>.</p>
       <table>
@@ -244,7 +244,7 @@ export RAGNAROK_CLOUD=https://api.ragnarokforge.xyz</code></pre>
       <h2>JavaScript SDK</h2>
 <pre><code>import ragnarok from "ragnarok-forge";
 
-const session = await ragnarok.open({ worker: "python", seconds: 600, cloud: "https://api.ragnarokforge.xyz" });
+const session = await ragnarok.open({ worker: "python", seconds: 600, cloud: "https://api.ragnarokcloud.com" });
 const out = await session.exec("python main.py");   <span class="c">// { code, stdout, stderr }</span>
 const receipt = await session.stop();
 
@@ -278,7 +278,7 @@ print(s.receipt["seconds"], s.receipt["paid"], s.receipt["refund"])</code></pre>
     "forge": {
       "command": "npx",
       "args": ["-y", "ragnarok-forge", "mcp"],
-      "env": { "RAGNAROK_CLOUD": "https://api.ragnarokforge.xyz" }
+      "env": { "RAGNAROK_CLOUD": "https://api.ragnarokcloud.com" }
     }
   }
 }</code></pre>
@@ -295,7 +295,7 @@ print(s.receipt["seconds"], s.receipt["paid"], s.receipt["refund"])</code></pre>
 
     <section id="api">
       <h2>HTTP API</h2>
-      <p>Base URL <code>https://api.ragnarokforge.xyz</code>. The CLI and SDK sign requests for you.</p>
+      <p>Base URL <code>https://api.ragnarokcloud.com</code>. The CLI and SDK sign requests for you.</p>
       <table>
         <tr><th>Endpoint</th><th>Returns</th></tr>
         <tr><td><code>GET /v1/node</code></td><td>Node id, rate, workers, deposit details. Public.</td></tr>

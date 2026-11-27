@@ -13,8 +13,8 @@ dependencies = ["cryptography>=3.4"]
 keywords = ["agents", "compute", "sandbox", "receipts", "ed25519"]
 
 [project.urls]
-Homepage = "https://ragnarokforge.xyz"
-Documentation = "https://ragnarokforge.xyz/docs"
+Homepage = "https://ragnarokcloud.com"
+Documentation = "https://ragnarokcloud.com/docs"
 Source = "https://github.com/ragnarokforge/ragnarok-forge"
 
 [tool.setuptools]
