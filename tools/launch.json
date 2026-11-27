@@ -1,6 +1,7 @@
 {
   "domain": "ragnarokcloud.com",
   "github": "ragnarokforge/ragnarok-forge",
-  "x": "ragnarokforge",
-  "githubLive": true
+  "x": "ragnarok_cloud",
+  "githubLive": true,
+  "npm": true
 }
