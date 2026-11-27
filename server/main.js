@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // the Forge node.
 //   node server/main.js                          serve the API
-//   node server/main.js credit <account> <USDC>  add funds to an account (operator only, runs against the local ledger)
+//   node server/main.js credit <account> <USDG>  add funds to an account (operator only, runs against the local ledger)
 //   node server/main.js account <account>        show an account
 // Config (env): RAGNAROK_HOST 127.0.0.1, RAGNAROK_PORT 8787, RAGNAROK_DATA ./data, RAGNAROK_RATE 0.0004,
 //   RAGNAROK_RUNNER docker|process, RAGNAROK_NETWORK none, RAGNAROK_MEMORY 512m, RAGNAROK_CPUS 1,
@@ -35,7 +35,7 @@ if (cmd === "allow" || cmd === "deny") {
 
 if (cmd === "credit") {
   const [account, amount, ...note] = args;
-  if (!/^0x[0-9a-f]{40}$/.test(account ?? "") || !amount) { console.error("usage: credit <account 0x…40 hex> <USDC> [note]"); process.exit(2); }
+  if (!/^0x[0-9a-f]{40}$/.test(account ?? "") || !amount) { console.error("usage: credit <account 0x…40 hex> <USDG> [note]"); process.exit(2); }
   const a = ledger.credit(account, toMicro(amount), note.join(" "));
   const cur = env.RAGNAROK_CURRENCY || "USDG";
   console.log(`credited ${amount} ${cur} · ${a.id} balance ${fromMicro(a.balance, 6)} ${cur}`);

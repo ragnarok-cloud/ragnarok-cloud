@@ -99,7 +99,7 @@ test("the budget stops a long command and the sandbox", async () => {
   const r = await s.stop();
   assert.equal(r.status, "budget_exhausted");
   assert.equal(r.seconds, 2);
-  assert.equal(r.refund, "0.000000 USDC");
+  assert.equal(r.refund, "0.000000 USDG");
 });
 
 test("a private node only opens sessions for allowed accounts", async () => {

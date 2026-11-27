@@ -1,7 +1,7 @@
 // Sandboxes. "docker" is the real one: one locked-down container per session.
 // "process" runs commands as plain local processes in a temp dir with NO isolation; it exists for tests only
 // and refuses to start unless the server is bound to localhost.
-import { spawn, execFile } from "node:child_process";
+import { spawn, execFile, execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -68,6 +68,11 @@ function wire(child, onData) {
       child.on("error", (e) => resolve({ code: 127, signal: null, error: e.code === "ABORT_ERR" ? "aborted" : e.message }));
       child.on("close", (code, signal) => resolve({ code, signal }));
     }),
-    kill: () => { try { child.pid && process.kill(-child.pid, "SIGKILL"); } catch {} try { child.kill("SIGKILL"); } catch {} },
+    kill: () => {
+      // the whole process group: sh plus whatever it started (on Windows: the process tree)
+      if (process.platform === "win32" && child.pid) { try { execFileSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" }); } catch {} }
+      else { try { child.pid && process.kill(-child.pid, "SIGKILL"); } catch {} }
+      try { child.kill("SIGKILL"); } catch {}
+    },
   };
 }

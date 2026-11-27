@@ -1,4 +1,4 @@
-// Ledger: accounts, held funds and sessions in SQLite (node:sqlite). All money is integer micro-USDC.
+// Ledger: accounts, held funds and sessions in SQLite (node:sqlite). All money is integer micro-USDG.
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
