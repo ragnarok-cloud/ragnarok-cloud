@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs · Ragnarök Forge</title>
+<title>Docs · Ragnarök Cloud</title>
 <link rel="icon" href="/img/inline-1.webp" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/inline-1.webp">
 <link rel="apple-touch-icon" href="/img/inline-1.webp">
-<meta name="description" content="How to run commands on the Forge, fund an account, and verify signed receipts.">
+<meta name="description" content="How to run commands on Ragnarök Cloud, fund an account, and verify signed receipts.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <style>
@@ -111,9 +111,9 @@ a{color:inherit}
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><img src="/img/inline-1.webp" width="26" height="26" alt="">RAGNARÖK<small>Docs</small></a>
   <div class="r">
-    <a class="ico" href="https://www.npmjs.com/package/ragnarok-forge" target="_blank" rel="noopener" aria-label="ragnarok-forge on npm" title="ragnarok-forge on npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></a>
+    <a class="ico" href="https://www.npmjs.com/package/ragnarok-cloud" target="_blank" rel="noopener" aria-label="ragnarok-cloud on npm" title="ragnarok-cloud on npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg></a>
     <span class="ico soon" role="img" aria-label="X account coming soon" title="X account coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span>
-    <a class="star" href="https://github.com/ragnarokforge/ragnarok-forge" target="_blank" rel="noopener">GitHub</a>
+    <a class="star" href="https://github.com/ragnarok-cloud/ragnarok-cloud" target="_blank" rel="noopener">GitHub</a>
     <a class="cta" href="/fund">Fund account</a>
   </div>
 </div></header>
@@ -137,17 +137,17 @@ a{color:inherit}
   </nav>
 
   <main>
-    <h1>Ragnarök Forge docs</h1>
+    <h1>Ragnarök Cloud docs</h1>
     <p class="lede">Wrap any command, pay only for the seconds it ran, and get back a receipt signed by the node that ran it.</p>
 
     <section id="quickstart">
       <h2>Quickstart</h2>
       <p>Needs Node 18.17 or newer. The package has no dependencies.</p>
 <pre><code><span class="c"># run once without installing</span>
-npx ragnarok-forge run -- echo hello
+npx ragnarok-cloud run -- echo hello
 
 <span class="c"># or install the command</span>
-npm install -g ragnarok-forge</code></pre>
+npm install -g ragnarok-cloud</code></pre>
       <p>Without <code>--cloud</code> the command runs on your own machine. Seconds are metered and the receipt is signed for real, but no money moves (<code>settlement: simulated</code>). Use it to see how billing works before you fund anything.</p>
 <pre><code>$ ragnarok run --budget 2.00 -- python scraper.py
 <span class="o">✓</span> session opened   0x7f3a…c21e
@@ -213,7 +213,7 @@ export RAGNAROK_CLOUD=https://api.ragnarokcloud.com</code></pre>
         <tr><td><code>ragnarok verify &lt;file&gt;</code></td><td>Checks a receipt's signature. Any edit to any field breaks it.</td></tr>
         <tr><td><code>ragnarok whoami</code></td><td>Your key's id and public key.</td></tr>
         <tr><td><code>ragnarok fund</code></td><td>Your account id and the link to fund it.</td></tr>
-        <tr><td><code>ragnarok mcp</code></td><td>Runs the Forge as an MCP server over stdio. See <a class="l" href="#mcp">MCP</a>.</td></tr>
+        <tr><td><code>ragnarok mcp</code></td><td>Runs Ragnarök Cloud as an MCP server over stdio. See <a class="l" href="#mcp">MCP</a>.</td></tr>
       </table>
       <p><code>run</code> exits with the command's own exit code, or 124 when the budget ran out.</p>
     </section>
@@ -242,7 +242,7 @@ export RAGNAROK_CLOUD=https://api.ragnarokcloud.com</code></pre>
 
     <section id="sdk">
       <h2>JavaScript SDK</h2>
-<pre><code>import ragnarok from "ragnarok-forge";
+<pre><code>import ragnarok from "ragnarok-cloud";
 
 const session = await ragnarok.open({ worker: "python", seconds: 600, cloud: "https://api.ragnarokcloud.com" });
 const out = await session.exec("python main.py");   <span class="c">// { code, stdout, stderr }</span>
@@ -255,19 +255,19 @@ ragnarok.verifyReceipt(receipt);                    <span class="c">// { ok: tru
     <section id="python">
       <h2>Python SDK</h2>
       <p>Same account as the CLI (<code>~/.ragnarok/node.key</code>), same receipts folder. Needs Python 3.9+.</p>
-<pre><code>pip install ragnarok-forge
+<pre><code>pip install ragnarok-cloud
 
-from ragnarok_forge import Forge
+from ragnarok_cloud import Cloud
 
-forge = Forge()                       <span class="c"># RAGNAROK_CLOUD, or the public node</span>
-print(forge.fund_url())               <span class="c"># fund this account</span>
+cloud = Cloud()                       <span class="c"># RAGNAROK_CLOUD, or the public node</span>
+print(cloud.fund_url())               <span class="c"># fund this account</span>
 
-with forge.open("python", budget="0.25") as s:
+with cloud.open("python", budget="0.25") as s:
     r = s.run("python -c 'print(6*7)'")
     print(r.code, r.stdout)           <span class="c"># 0 42</span>
 
 print(s.receipt["seconds"], s.receipt["paid"], s.receipt["refund"])</code></pre>
-      <p><code>forge.run(cmd, worker, budget)</code> does open, run and stop in one call and returns <code>(result, receipt)</code>. <code>verify_receipt(r)</code> checks any receipt; <code>quote(seconds)</code> prices a run.</p>
+      <p><code>cloud.run(cmd, worker, budget)</code> does open, run and stop in one call and returns <code>(result, receipt)</code>. <code>verify_receipt(r)</code> checks any receipt; <code>quote(seconds)</code> prices a run.</p>
     </section>
 
     <section id="mcp">
@@ -275,20 +275,20 @@ print(s.receipt["seconds"], s.receipt["paid"], s.receipt["refund"])</code></pre>
       <p>Give Claude, Cursor or any MCP client a sandbox it pays for by the second. Add this to the client's MCP config:</p>
 <pre><code>{
   "mcpServers": {
-    "forge": {
+    "ragnarok-cloud": {
       "command": "npx",
-      "args": ["-y", "ragnarok-forge", "mcp"],
+      "args": ["-y", "ragnarok-cloud", "mcp"],
       "env": { "RAGNAROK_CLOUD": "https://api.ragnarokcloud.com" }
     }
   }
 }</code></pre>
       <table>
         <tr><th>Tool</th><th>What it does</th></tr>
-        <tr><td><code>forge_run</code></td><td>Runs <code>{cmd, worker, budget}</code> in a fresh sandbox and returns exit code, output and the receipt.</td></tr>
-        <tr><td><code>forge_account</code></td><td>Account id, balance, held funds, recent sessions.</td></tr>
-        <tr><td><code>forge_quote</code></td><td>What a number of seconds costs.</td></tr>
-        <tr><td><code>forge_receipts</code></td><td>Receipts saved on this machine.</td></tr>
-        <tr><td><code>forge_verify</code></td><td>Checks a saved receipt's signature.</td></tr>
+        <tr><td><code>ragnarok_run</code></td><td>Runs <code>{cmd, worker, budget}</code> in a fresh sandbox and returns exit code, output and the receipt.</td></tr>
+        <tr><td><code>ragnarok_account</code></td><td>Account id, balance, held funds, recent sessions.</td></tr>
+        <tr><td><code>ragnarok_quote</code></td><td>What a number of seconds costs.</td></tr>
+        <tr><td><code>ragnarok_receipts</code></td><td>Receipts saved on this machine.</td></tr>
+        <tr><td><code>ragnarok_verify</code></td><td>Checks a saved receipt's signature.</td></tr>
       </table>
       <p class="note">Without <code>RAGNAROK_CLOUD</code> the server refuses to run anything, unless you set <code>RAGNAROK_MCP_LOCAL=1</code>: then commands run on your own machine with no sandbox.</p>
     </section>
@@ -348,7 +348,7 @@ print(s.receipt["seconds"], s.receipt["paid"], s.receipt["refund"])</code></pre>
     <section id="node">
       <h2>Run a node</h2>
       <p>A node runs strangers' code, so give it a server of its own. On a fresh Ubuntu 22.04/24.04 server with DNS pointing at it:</p>
-<pre><code>git clone https://github.com/ragnarokforge/ragnarok-forge.git && cd ragnarok-forge
+<pre><code>git clone https://github.com/ragnarok-cloud/ragnarok-cloud.git && cd ragnarok-cloud
 sudo DOMAIN=api.example.com bash deploy/install.sh</code></pre>
       <p>The script installs Docker, gVisor, Node 22 and Caddy, pulls the four worker images and starts the service. Limits live in <code>deploy/ragnarok.service</code>. To take deposits, deploy <code>contracts/RagnarokVault.sol</code> and set <code>RAGNAROK_VAULT</code> and <code>RAGNAROK_VAULT_FROM</code>.</p>
     </section>
@@ -356,8 +356,8 @@ sudo DOMAIN=api.example.com bash deploy/install.sh</code></pre>
 </div>
 
 <footer><div class="wrap">
-  <span>Ragnarök Forge · per-second compute and a memory vault for agents</span>
-  <nav><a href="/">Home</a><a href="/fund">Fund</a><a href="https://www.npmjs.com/package/ragnarok-forge" target="_blank" rel="noopener">npm</a><a href="https://github.com/ragnarokforge/ragnarok-forge" target="_blank" rel="noopener">GitHub</a></nav>
+  <span>Ragnarök Cloud · per-second compute and a memory vault for agents</span>
+  <nav><a href="/">Home</a><a href="/fund">Fund</a><a href="https://www.npmjs.com/package/ragnarok-cloud" target="_blank" rel="noopener">npm</a><a href="https://github.com/ragnarok-cloud/ragnarok-cloud" target="_blank" rel="noopener">GitHub</a></nav>
 </div></footer>
 
 <script>

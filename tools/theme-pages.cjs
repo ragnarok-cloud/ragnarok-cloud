@@ -20,11 +20,11 @@ for (const rel of ["web/docs/index.html", "site/fund.html", "site/studio.html"])
   s = s.replace(/(<img src="\/img\/inline-1\.webp"[^>]*>)ragnarok/g, "$1RAGNARÖK");
   s = s.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]*" rel="stylesheet">/g, "");
   if (!s.includes('id="rgk-theme"')) s = s.replace("</head>", FONTS + "\n" + STYLE + "\n</head>");
-  s = s.replace(/<title>[^<]*<\/title>/, (t) => t.replace(/Ragnarok/g, "Ragnarök Forge"));
+  s = s.replace(/<title>[^<]*<\/title>/, (t) => t.replace(/Ragnarok/g, "Ragnarök Cloud"));
   if (rel === "web/docs/index.html") {
     s = s.replace("<code>0x5649715C2B4084f3fA9528fC03143E53EACd14C7</code>", '<code id="vaultAddr">posted here once the vault is live</code>');
     if (!s.includes("vaultAddr').textContent=c.vault")) s = s.replace("</body>", `<script>fetch('/api/cloud').then(r=>r.json()).then(c=>{if(c.vault)document.getElementById('vaultAddr').textContent=c.vault}).catch(()=>{})</script>\n</body>`);
-    s = s.replace(/Ragnarok docs/g, "Ragnarök Forge docs");
+    s = s.replace(/Ragnarok docs/g, "Ragnarök Cloud docs");
   }
   fs.writeFileSync(f, s); console.log("themed", rel);
 }

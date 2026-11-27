@@ -1,6 +1,6 @@
 {
   "name": "ragnarok-vault-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP connector for a Ragnarök Vault: lets one AI app read the halls its key was granted, and suggest memories to the owner's Ravens.",
   "type": "module",
   "bin": {
@@ -24,13 +24,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ragnarokforge/ragnarok-forge.git",
+    "url": "git+https://github.com/ragnarok-cloud/ragnarok-cloud.git",
     "directory": "packages/vault-mcp"
   },
   "license": "MIT",
-  "author": "Ragnarok Forge (https://github.com/ragnarokforge)",
-  "homepage": "https://github.com/ragnarokforge/ragnarok-forge/tree/main/packages/vault-mcp#readme",
+  "author": "Ragnarok Cloud (https://github.com/ragnarok-cloud)",
+  "homepage": "https://github.com/ragnarok-cloud/ragnarok-cloud/tree/main/packages/vault-mcp#readme",
   "bugs": {
-    "url": "https://github.com/ragnarokforge/ragnarok-forge/issues"
+    "url": "https://github.com/ragnarok-cloud/ragnarok-cloud/issues"
   }
 }

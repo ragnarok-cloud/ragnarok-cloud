@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install/update the Ragnarök website (landing page, vault server, docs, /fund, /deploy, /legacy, /studio) on a box whose :443
 # is an nginx `stream` SNI router forwarding other names to http-block servers on 127.0.0.1:8443 with proxy_protocol.
-# This is only the website + vault server. The Forge compute node needs its own server (deploy/install.sh).
+# This is only the website + vault server. The Cloud compute node needs its own server (deploy/install.sh).
 # Run on the VPS:  DOMAIN=example.com bash /tmp/site-remote-sni.sh   (expects /tmp/ragnarok-site.tgz)
 #   GET_CERT=1  also gets a Let's Encrypt certificate with `certbot certonly --webroot` once DNS points here.
 # Never uses `certbot --nginx` (it would add a listen 443 that collides with the stream router).

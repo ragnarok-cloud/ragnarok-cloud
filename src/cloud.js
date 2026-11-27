@@ -1,4 +1,4 @@
-// the Forge client: every request is signed with your local ed25519 key (~/.ragnarok/node.key).
+// Ragnarök Cloud client: every request is signed with your local ed25519 key (~/.ragnarok/node.key).
 // That key is your account; there are no API keys. Fund it by giving the node operator your account id.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

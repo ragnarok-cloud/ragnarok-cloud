@@ -1,5 +1,5 @@
 [Unit]
-Description=Ragnarok Forge node
+Description=Ragnarok Cloud node
 After=network-online.target docker.service
 Requires=docker.service
 

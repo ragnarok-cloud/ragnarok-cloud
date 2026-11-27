@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install/update the Forge node (the compute API) on a box whose :443 is an nginx `stream` SNI router
+# Install/update Ragnarök Cloud node (the compute API) on a box whose :443 is an nginx `stream` SNI router
 # forwarding other names to http-block servers on 127.0.0.1:8443 with proxy_protocol.
 # Needs Docker with gVisor (runsc) already registered; refuses to start sandboxes without it.
 # Run on the VPS:  DOMAIN=api.example.com bash /tmp/node-remote-sni.sh   (expects /tmp/ragnarok-node.tgz)
@@ -26,7 +26,7 @@ grep -q '^RAGNAROK_FUND_URL=' "$ENVF" || echo "RAGNAROK_FUND_URL=https://${DOMAI
 NODE=$(command -v node)
 cat > /etc/systemd/system/$SVC.service <<UNIT
 [Unit]
-Description=Ragnarök Forge node ($DOMAIN)
+Description=Ragnarök Cloud node ($DOMAIN)
 After=network-online.target docker.service
 Requires=docker.service
 [Service]
@@ -72,7 +72,7 @@ CONF=/etc/nginx/conf.d/$DOMAIN.conf
 CERT=/etc/letsencrypt/live/$DOMAIN/fullchain.pem
 write_conf() {
 {
-  echo "# Ragnarök Forge node: $DOMAIN. Port 80 serves the ACME challenge; HTTPS arrives via the SNI router on :443 -> 127.0.0.1:8443."
+  echo "# Ragnarök Cloud node: $DOMAIN. Port 80 serves the ACME challenge; HTTPS arrives via the SNI router on :443 -> 127.0.0.1:8443."
   echo "server {"
   echo "  listen 80; listen [::]:80; server_name $DOMAIN;"
   echo "  location ^~ /.well-known/acme-challenge/ { root $WEB; default_type text/plain; }"

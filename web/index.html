@@ -453,7 +453,7 @@ nav .links a.cur{color:#fff}
 .token>img{z-index:0}.token::before{z-index:1}.token>:not(img){z-index:2}
 @media(max-width:600px){.hero .row{row-gap:12px}.hero .row>span:nth-child(3){flex-basis:100%;border-left:0;padding-left:0}}
 
-/* ===== The Forge ===== */
+/* ===== The Cloud ===== */
 .forge .fg-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .forge .sub{margin-bottom:28px}
 .fg-term{border:1px solid #ffffff2e;background:#070707;box-shadow:0 30px 80px -40px #000,inset 0 1px 0 #ffffff10;overflow:hidden}
@@ -583,7 +583,7 @@ html,body{overflow-x:clip}
 
 <nav id="nav" aria-label="Main">
   <a class="logo" href="#top"><span class="oro oro-nav" id="oroNav" aria-hidden="true"><i class="o-glow"></i><i class="o-core"></i><i class="o-ring"></i></span>RAGNARÖK</a>
-  <div class="links"><a href="#sagas" class="hm">Sagas</a><a href="#realms" class="hm">Realms</a><a href="#pantheon">Pantheon</a><a href="#hoard">Vault</a><a href="#forge">Forge</a><a href="#token">$RAGNAROK</a><a href="#end" class="hm">The End</a><a href="/docs">Docs</a><a data-fg="npm" class="hm" target="_blank" rel="noopener">npm</a><a data-fg="x" class="hm" target="_blank" rel="noopener">X</a><a data-fg="github" class="navgit" target="_blank" rel="noopener" aria-label="Ragnarök on GitHub"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundL">Sound off</span></button></div>
+  <div class="links"><a href="#sagas" class="hm">Sagas</a><a href="#realms" class="hm">Realms</a><a href="#pantheon">Pantheon</a><a href="#hoard">Vault</a><a href="#forge">Cloud</a><a href="#token">$RAGNAROK</a><a href="#end" class="hm">The End</a><a href="/docs">Docs</a><a data-fg="npm" class="hm" target="_blank" rel="noopener">npm</a><a data-fg="x" class="hm" target="_blank" rel="noopener">X</a><a data-fg="github" class="navgit" target="_blank" rel="noopener" aria-label="Ragnarök on GitHub"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><button class="sound" id="sound" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="soundL">Sound off</span></button></div>
 </nav>
 
 <header class="hero" id="top">
@@ -761,13 +761,13 @@ html,body{overflow-x:clip}
 <section class="band forge" id="forge" data-dots="odin" data-side="right">
   <div class="fg-hero">
     <div>
-      <p class="kick2 rv">The Forge</p>
+      <p class="kick2 rv">The Cloud</p>
       <h2 class="sec rv">Compute by the second, forged for agents</h2>
       <p class="sub rv">In the dwarven forge of Brokkr and Eitri, your agents rent sandboxes by the second: shell, Python, Node or Ubuntu, locked down and wiped when the budget runs out. Every request is signed by the agent's own key, and every session ends in a sealed receipt.</p>
-      <div class="vrow rv"><a class="btn" href="#fgStart">Light the forge</a><a class="btn ghost" href="#fgFlow">How it works</a></div>
+      <div class="vrow rv"><a class="btn" href="#fgStart">Start computing</a><a class="btn ghost" href="#fgFlow">How it works</a></div>
     </div>
-    <div class="fg-term rv" aria-label="Example forge session">
-      <div class="fg-bar"><i></i><i></i><i></i><span>forge · session</span></div>
+    <div class="fg-term rv" aria-label="Example cloud session">
+      <div class="fg-bar"><i></i><i></i><i></i><span>ragnarok · session</span></div>
       <pre id="fgTerm" aria-live="off"></pre>
     </div>
   </div>
@@ -812,7 +812,7 @@ html,body{overflow-x:clip}
   <div class="fg-cta rv" id="fgStart">
     <div>
       <p class="kick2">Rent your first sandbox</p><h3 class="fg-h3">One command lights the forge</h3>
-      <div class="fg-install"><code id="fgCmd">npx ragnarok-forge run -- echo hello</code><button class="chip sm" id="fgCopy" type="button">Copy</button></div>
+      <div class="fg-install"><code id="fgCmd">npx ragnarok-cloud run -- echo hello</code><button class="chip sm" id="fgCopy" type="button">Copy</button></div>
       <div class="vrow fg-links"><a class="btn" id="fgGit" target="_blank" rel="noopener">View on GitHub</a><a class="btn ghost" id="fgFund" target="_blank" rel="noopener">Fund your account</a></div>
       <div class="vrow fg-chips"><a class="chip linkchip" id="fgDocs" target="_blank" rel="noopener">Docs</a><a class="chip linkchip" id="fgNpm" target="_blank" rel="noopener">npm</a><a class="chip linkchip" id="fgX" target="_blank" rel="noopener">X</a></div>
       <p class="note" id="fgNote">The X link opens at launch. Docs and funding work now.</p>
@@ -885,8 +885,8 @@ html,body{overflow-x:clip}
 
 <footer>
   <span class="rune">ᚱᚨᚷᚾᚨᚱᛟᚲ</span>
-  <div class="fnav" role="navigation" aria-label="Footer"><a href="#hoard">Vault</a><a href="#forge">Forge</a><a href="#token">$RAGNAROK</a><a href="/docs">Docs</a><a href="/fund">Fund</a><a data-fg="npm" target="_blank" rel="noopener">npm</a><a data-fg="github" target="_blank" rel="noopener">GitHub</a><a data-fg="x" target="_blank" rel="noopener">X</a></div>
-  <p class="fg-tag">The Forge · per-second compute for agents · Robinhood Chain</p>
+  <div class="fnav" role="navigation" aria-label="Footer"><a href="#hoard">Vault</a><a href="#forge">Cloud</a><a href="#token">$RAGNAROK</a><a href="/docs">Docs</a><a href="/fund">Fund</a><a data-fg="npm" target="_blank" rel="noopener">npm</a><a data-fg="github" target="_blank" rel="noopener">GitHub</a><a data-fg="x" target="_blank" rel="noopener">X</a></div>
+  <p class="fg-tag">The Cloud · per-second compute for agents · Robinhood Chain</p>
   <p>Ragnarök, a hall of the Norse gods, and a vault for your memory. Artwork: public-domain paintings and engravings via Wikimedia Commons, upscaled and toned to monochrome.</p>
   <ul>
     <li>Surtr: J. C. Dollman, c. 1909</li><li>Odin the Wanderer: Georg von Rosen, 1886</li><li>Thor's fight with the giants: Mårten Eskil Winge, 1872</li><li>Thor: Max Friedrich Koch, 1905</li><li>Frigg: Emil Doepler, c. 1905</li><li>Freyja and the necklace: J. Doyle Penrose, 1890</li><li>Týr and Fenrir: John Bauer, 1911</li><li>Heimdall at Bifröst: Emil Doepler, c. 1905</li><li>Baldr: Elmer Boyd Smith, 1902</li><li>Loki and Sigyn: Mårten Eskil Winge, 1863</li><li>Hel: Johannes Gehrts, 1889</li><li>Víðarr and Fenrir: W. G. Collingwood, 1908</li><li>Ragnarök: Louis Moe; F. W. Heine, 1882</li><li>Yggdrasil: Oluf O. Bagge, 1847</li><li>Valhalla: Max Brückner, 1896</li><li>The ride of the Valkyries: William T. Maud, c. 1890</li>
@@ -1867,18 +1867,18 @@ io2.observe(T);io2.observe(document.querySelector('.fg-meter'));
 <script>
 (()=>{const $=id=>document.getElementById(id);if(!$('forge'))return;
 /* ===== Forge links: fill these in at launch ===== */
-const FORGE={docs:'/docs',github:'https://github.com/ragnarokforge/ragnarok-forge',npm:'https://www.npmjs.com/package/ragnarok-forge',x:'',fund:'/fund'};
+const FORGE={docs:'/docs',github:'https://github.com/ragnarok-cloud/ragnarok-cloud',npm:'https://www.npmjs.com/package/ragnarok-cloud',x:'',fund:'/fund'};
 [['fgDocs','docs'],['fgGit','github'],['fgNpm','npm'],['fgX','x'],['fgFund','fund']].forEach(([id,k])=>{const a=$(id);if(!a)return;if(FORGE[k]){a.href=FORGE[k];a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='Link opens at launch'}});
 if(Object.values(FORGE).every(Boolean))$('fgNote').remove();
 document.querySelectorAll('[data-fg]').forEach(a=>{const u=FORGE[a.dataset.fg];if(u)a.href=u;else a.remove()});
 // seamless tech strip
 const st=document.querySelector('.fg-stack-in');if(st)st.innerHTML+=st.innerHTML.replace(/<span>/g,'<span aria-hidden="true">');
 // list-your-own card
-const wk=$('fgWorkers');if(wk){const b=document.createElement('a');b.className='fg-w add rv in';b.href='#fgStart';b.innerHTML='<span class="rune" aria-hidden="true">ᛜ</span><b>Run your own node</b><small>One install script turns your own server into a Forge node, with your own rate and your own vault.</small><span class="rate"><span>your node</span><span>your rate</span></span>';wk.appendChild(b)}
+const wk=$('fgWorkers');if(wk){const b=document.createElement('a');b.className='fg-w add rv in';b.href='#fgStart';b.innerHTML='<span class="rune" aria-hidden="true">ᛜ</span><b>Run your own node</b><small>One install script turns your own server into a Ragnarök node, with your own rate and your own vault.</small><span class="rate"><span>your node</span><span>your rate</span></span>';wk.appendChild(b)}
 // code tabs
-const C={py:'<span class="c"># pip install ragnarok-forge</span>\nfrom ragnarok_forge import Forge\n\nforge = Forge()  <span class="c"># key: ~/.ragnarok/node.key</span>\nwith forge.open(<span class="s">"python"</span>, budget=<span class="s">"2.00"</span>) as s:\n    print(s.run(<span class="s">"python train.py"</span>).stdout)\n\nr = s.receipt  <span class="c"># signed by the node, verified</span>\nprint(r[<span class="s">"seconds"</span>], r[<span class="s">"paid"</span>], r[<span class="s">"refund"</span>])',
-cli:'<span class="c"># your account id + a link to fund it</span>\n$ npx ragnarok-forge fund\n$ export RAGNAROK_CLOUD=https://api.ragnarokcloud.com\n$ ragnarok run --worker python --budget 2.00 -- python train.py\n<span class="c">✓ settled 0.1648 USDG · refund 1.8352 USDG</span>\n$ ragnarok verify 0x7f3a…\n<span class="c">✓ signature valid</span>',
-mcp:'{\n  "mcpServers": {\n    "forge": {\n      "command": "npx",\n      "args": [<span class="s">"-y"</span>, <span class="s">"ragnarok-forge"</span>, <span class="s">"mcp"</span>],\n      "env": { "RAGNAROK_CLOUD": <span class="s">"https://api.ragnarokcloud.com"</span> }\n    }\n  }\n}'};
+const C={py:'<span class="c"># pip install ragnarok-cloud</span>\nfrom ragnarok_cloud import Cloud\n\ncloud = Cloud()  <span class="c"># key: ~/.ragnarok/node.key</span>\nwith cloud.open(<span class="s">"python"</span>, budget=<span class="s">"2.00"</span>) as s:\n    print(s.run(<span class="s">"python train.py"</span>).stdout)\n\nr = s.receipt  <span class="c"># signed by the node, verified</span>\nprint(r[<span class="s">"seconds"</span>], r[<span class="s">"paid"</span>], r[<span class="s">"refund"</span>])',
+cli:'<span class="c"># your account id + a link to fund it</span>\n$ npx ragnarok-cloud fund\n$ export RAGNAROK_CLOUD=https://api.ragnarokcloud.com\n$ ragnarok run --worker python --budget 2.00 -- python train.py\n<span class="c">✓ settled 0.1648 USDG · refund 1.8352 USDG</span>\n$ ragnarok verify 0x7f3a…\n<span class="c">✓ signature valid</span>',
+mcp:'{\n  "mcpServers": {\n    "ragnarok-cloud": {\n      "command": "npx",\n      "args": [<span class="s">"-y"</span>, <span class="s">"ragnarok-cloud"</span>, <span class="s">"mcp"</span>],\n      "env": { "RAGNAROK_CLOUD": <span class="s">"https://api.ragnarokcloud.com"</span> }\n    }\n  }\n}'};
 const code=$('fgCode'),tabs=[...document.querySelectorAll('.fg-tabs button')];
 code.innerHTML=C.py;
 tabs.forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-selected')==='true')return;tabs.forEach(x=>x.setAttribute('aria-selected',x===b));code.classList.add('sw');setTimeout(()=>{code.innerHTML=C[b.dataset.t];code.classList.remove('sw')},220)}));

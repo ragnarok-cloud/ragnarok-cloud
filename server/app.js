@@ -1,4 +1,4 @@
-// the Forge API.
+// Ragnarök Cloud API.
 //   GET  /v1/node                    who this node is, its rate and workers (public)
 //   GET  /v1/account                 your balance and recent sessions (signed)
 //   POST /v1/sessions                open a sandbox; the budget is held from your balance (signed)

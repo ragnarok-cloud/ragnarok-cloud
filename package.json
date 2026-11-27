@@ -1,7 +1,7 @@
 {
-  "name": "ragnarok-forge",
+  "name": "ragnarok-cloud",
   "version": "0.3.0",
-  "description": "Per-second compute for agents: run any command locally or in a Ragnarok Forge sandbox, pay for the seconds it ran, get a signed receipt. Includes an MCP server.",
+  "description": "Per-second compute for agents: run any command locally or in a Ragnarok Cloud sandbox, pay for the seconds it ran, get a signed receipt. Includes an MCP server.",
   "type": "module",
   "bin": {
     "ragnarok": "bin/ragnarok.js"
@@ -32,9 +32,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ragnarokforge/ragnarok-forge.git"
+    "url": "git+https://github.com/ragnarok-cloud/ragnarok-cloud.git"
   },
-  "homepage": "https://github.com/ragnarokforge/ragnarok-forge#readme",
-  "author": "Ragnarok Forge (https://github.com/ragnarokforge)",
+  "homepage": "https://github.com/ragnarok-cloud/ragnarok-cloud#readme",
+  "author": "Ragnarok Cloud (https://github.com/ragnarok-cloud)",
   "license": "MIT"
 }

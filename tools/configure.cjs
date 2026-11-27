@@ -1,12 +1,12 @@
 // One command to fill in the launch details everywhere (site, docs, CLI, SDKs, packages, deploy files).
-//   node tools/configure.cjs --domain ragnarok.example --github myorg/ragnarok-forge --x myhandle \
+//   node tools/configure.cjs --domain ragnarok.example --github myorg/ragnarok-cloud --x myhandle \
 //        --ca 0x… --burnpot 0x… --npm --pypi
 // Every flag is optional; run it again whenever something new is known. Shows what changed.
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, "..");
 const SKIP = new Set(["node_modules", ".git", "template", "tools", "artifacts", "cache", "data"]);
 const STATE = path.join(ROOT, "tools", "launch.json");
-const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { domain: "ragnarokforge.xyz", github: "ragnarokforge/ragnarok-forge", x: "ragnarokforge" };
+const st = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : { domain: "ragnarokcloud.com", github: "ragnarok-cloud/ragnarok-cloud", x: "ragnarok_cloud" };
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, all) => (v.startsWith("--") ? [...a, [v.slice(2), all[i + 1] && !all[i + 1].startsWith("--") ? all[i + 1] : true]] : a), []));
 const isAddr = (a) => /^0x[0-9a-fA-F]{40}$/.test(a || "");
 const bad = (m) => { console.error("✗ " + m); process.exit(2); };
@@ -39,7 +39,7 @@ if (args.domain) st.domain = args.domain.toLowerCase();
 if (args.github) st.github = args.github;
 if (args.x) st.x = args.x.replace(/^@/, "");
 
-// the landing page: token, burn pot and the Forge links
+// the landing page: token, burn pot and Ragnarök Cloud links
 const idx = path.join(ROOT, "web/index.html");
 let h = fs.readFileSync(idx, "utf8"); const h0 = h;
 if (args.ca) { h = h.replace(/address: '[^']*',(\s*\/\/ token contract)/, `address: '${args.ca}',$1`); st.ca = args.ca; }
@@ -50,7 +50,7 @@ if (args.github) st.githubLive = true;
 if (args.x) st.xLive = true;
 const F = { docs: "/docs", fund: "/fund",
   github: st.githubLive ? `https://github.com/${st.github}` : "",
-  npm: st.npm ? "https://www.npmjs.com/package/ragnarok-forge" : "",
+  npm: st.npm ? "https://www.npmjs.com/package/ragnarok-cloud" : "",
   x: st.xLive ? `https://x.com/${st.x}` : "" };
 h = h.replace(/const FORGE=\{[^}]*\};/, `const FORGE={docs:'${F.docs}',github:'${F.github}',npm:'${F.npm}',x:'${F.x}',fund:'${F.fund}'};`);
 const missing = ["github", "npm", "x"].filter((k) => !F[k]);

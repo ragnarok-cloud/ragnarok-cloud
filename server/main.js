@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// the Forge node.
+// Ragnarök Cloud node.
 //   node server/main.js                          serve the API
 //   node server/main.js credit <account> <USDG>  add funds to an account (operator only, runs against the local ledger)
 //   node server/main.js account <account>        show an account

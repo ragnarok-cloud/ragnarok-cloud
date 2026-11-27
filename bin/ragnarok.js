@@ -22,7 +22,7 @@ ${bold("Usage")}
   ragnarok verify <receipt.json | session id>
   ragnarok whoami
   ragnarok fund [--cloud url]                 link to fund your account
-  ragnarok mcp                                 run the Forge as an MCP server (stdio)
+  ragnarok mcp                                 run Ragnarök Cloud as an MCP server (stdio)
 
 ${bold("Examples")}
   ragnarok run --budget 2.00 -- python scraper.py

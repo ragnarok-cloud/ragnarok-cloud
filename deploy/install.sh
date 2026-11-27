@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sets up a Forge node on a fresh Ubuntu 22.04/24.04 server that runs nothing else.
+# Sets up a Ragnarök node on a fresh Ubuntu 22.04/24.04 server that runs nothing else.
 # Run as root:  DOMAIN=api.example.com bash deploy/install.sh
 # Strangers' code will run on this machine (inside locked-down containers). Do not use a server that hosts other sites.
 set -euo pipefail
@@ -44,7 +44,7 @@ fi
 id ragnarok >/dev/null 2>&1 || useradd --system --home /var/lib/ragnarok --create-home --shell /usr/sbin/nologin ragnarok
 usermod -aG docker ragnarok
 
-[ -d "$REPO_DIR/.git" ] || git clone https://github.com/ragnarokforge/ragnarok-forge.git "$REPO_DIR"
+[ -d "$REPO_DIR/.git" ] || git clone https://github.com/ragnarok-cloud/ragnarok-cloud.git "$REPO_DIR"
 git -C "$REPO_DIR" pull --ff-only
 
 for img in alpine:3.20 python:3.12-slim node:22-slim ubuntu:24.04; do docker pull -q "$img"; done

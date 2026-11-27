@@ -1,9 +1,9 @@
-"""ragnarok-forge: per-second compute for agents, from Python.
+"""ragnarok-cloud: per-second compute for agents, from Python.
 
-    from ragnarok_forge import Forge
+    from ragnarok_cloud import Cloud
 
-    forge = Forge()                      # node from RAGNAROK_CLOUD, key from ~/.ragnarok/node.key (same as the CLI)
-    s = forge.open("python", budget="0.25")
+    cloud = Cloud()                      # node from RAGNAROK_CLOUD, key from ~/.ragnarok/node.key (same as the CLI)
+    s = cloud.open("python", budget="0.25")
     print(s.run("python -c 'print(6*7)'").stdout)
     receipt = s.stop()                   # signed by the node, verified here, saved to ~/.ragnarok/receipts/
     print(receipt["seconds"], receipt["paid"], receipt["refund"])
@@ -31,13 +31,13 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey, Ed25519PublicKey
 
 __version__ = "0.3.0"
-__all__ = ["Forge", "Session", "Result", "ForgeError", "verify_receipt", "quote", "canonical", "DEFAULT_CLOUD", "DEFAULT_RATE"]
+__all__ = ["Cloud", "Session", "Result", "CloudError", "verify_receipt", "quote", "canonical", "DEFAULT_CLOUD", "DEFAULT_RATE"]
 
 DEFAULT_CLOUD = "https://api.ragnarokcloud.com"
 DEFAULT_RATE = "0.0004"  # USDG per second
 
 
-class ForgeError(Exception):
+class CloudError(Exception):
     def __init__(self, message: str, status: Optional[int] = None):
         super().__init__(message)
         self.status = status
@@ -92,7 +92,7 @@ def _load_key(d: Path) -> tuple[Ed25519PrivateKey, str]:
             pass
     k = serialization.load_pem_private_key(f.read_bytes(), password=None)
     if not isinstance(k, Ed25519PrivateKey):
-        raise ForgeError(f"{f} is not an ed25519 key")
+        raise CloudError(f"{f} is not an ed25519 key")
     pub = base64.b64encode(k.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)).decode()
     return k, pub
 
@@ -110,14 +110,14 @@ class Result:
         return self.code == 0
 
 
-class Forge:
-    """A client for one Forge node. `cloud` defaults to RAGNAROK_CLOUD, then the public node."""
+class Cloud:
+    """A client for one Ragnarök node. `cloud` defaults to RAGNAROK_CLOUD, then the public node."""
 
     def __init__(self, cloud: Optional[str] = None, home_dir: Optional[str] = None, timeout: float = 600):
         url = (cloud or os.environ.get("RAGNAROK_CLOUD") or DEFAULT_CLOUD).rstrip("/")
         host = url.split("://", 1)[-1].split("/", 1)[0].split(":")[0]
         if not (url.startswith("https://") or (url.startswith("http://") and host in ("localhost", "127.0.0.1", "[::1]"))):
-            raise ForgeError("cloud nodes must use https (plain http is allowed for localhost only)")
+            raise CloudError("cloud nodes must use https (plain http is allowed for localhost only)")
         self.url = url
         self.dir = Path(home_dir) if home_dir else home()
         self._key, self.pub = _load_key(self.dir)
@@ -144,9 +144,9 @@ class Forge:
                 msg = json.loads(e.read().decode()).get("error") or f"HTTP {e.code}"
             except Exception:
                 msg = f"HTTP {e.code}"
-            raise ForgeError(msg, e.code) from None
+            raise CloudError(msg, e.code) from None
         except urllib.error.URLError as e:
-            raise ForgeError(f"cannot reach {self.url}: {e.reason}") from None
+            raise CloudError(f"cannot reach {self.url}: {e.reason}") from None
 
     def _json(self, method: str, path: str, body: Optional[dict] = None) -> dict:
         with self._open(method, path, body) as r:
@@ -197,8 +197,8 @@ class Forge:
 
 
 class Session:
-    def __init__(self, forge: Forge, s: dict):
-        self.forge, self.info = forge, s
+    def __init__(self, cloud: Cloud, s: dict):
+        self.cloud, self.info = cloud, s
         self.id: str = s["session"]
         self.node: str = s.get("node", "")
         self.worker: str = s.get("worker", "")
@@ -209,7 +209,7 @@ class Session:
         """Run a shell command in the sandbox and wait for it. Output is collected as it streams."""
         out = {"stdout": [], "stderr": []}
         exit_: dict = {}
-        with self.forge._open("POST", f"/v1/sessions/{self.id}/exec", {"cmd": cmd}) as r:
+        with self.cloud._open("POST", f"/v1/sessions/{self.id}/exec", {"cmd": cmd}) as r:
             for line in r:
                 line = line.strip()
                 if not line:
@@ -226,13 +226,13 @@ class Session:
         """Close the sandbox, settle, and return the node-signed receipt (verified and saved locally)."""
         if self.receipt:
             return self.receipt
-        r = self.forge._json("POST", f"/v1/sessions/{self.id}/stop")["receipt"]
+        r = self.cloud._json("POST", f"/v1/sessions/{self.id}/stop")["receipt"]
         ok, why = verify_receipt(r)
         if not ok:
-            raise ForgeError("the node returned a receipt that does not verify: " + why)
+            raise CloudError("the node returned a receipt that does not verify: " + why)
         if r["node"]["id"] != self.node:
-            raise ForgeError("the receipt was signed by a different node than the one that opened the session")
-        d = self.forge.dir / "receipts"
+            raise CloudError("the receipt was signed by a different node than the one that opened the session")
+        d = self.cloud.dir / "receipts"
         d.mkdir(parents=True, exist_ok=True)
         (d / f"{r['session']}.json").write_text(json.dumps(r, indent=2) + "\n")
         self.receipt = r

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# From the dev machine: package the Forge node and install it on the shared SNI-router VPS.
+# From the dev machine: package Ragnarök Cloud node and install it on the shared SNI-router VPS.
 #   DOMAIN=api.example.com HOSTIP=203.194.113.116 SSH_KEY=~/.ssh/peppy_vps [GET_CERT=1] bash deploy/push-node.sh
 # A server of its own is safer for a public node: see deploy/install.sh.
 set -euo pipefail

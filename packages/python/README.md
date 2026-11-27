@@ -1,19 +1,19 @@
-# ragnarok-forge (Python)
+# ragnarok-cloud (Python)
 
-Per-second compute for agents. Open a Forge sandbox, run commands, pay only for the seconds it was up, get a receipt signed by the node.
+Per-second compute for agents. Open a Ragnarök sandbox, run commands, pay only for the seconds it was up, get a receipt signed by the node.
 
 ```sh
-pip install ragnarok-forge
+pip install ragnarok-cloud
 export RAGNAROK_CLOUD=https://api.ragnarokcloud.com
 ```
 
 ```python
-from ragnarok_forge import Forge
+from ragnarok_cloud import Cloud
 
-forge = Forge()
-print(forge.account)          # your account id: fund it at forge.fund_url()
+cloud = Cloud()
+print(cloud.account)          # your account id: fund it at cloud.fund_url()
 
-with forge.open("python", budget="0.25") as s:
+with cloud.open("python", budget="0.25") as s:
     r = s.run("python -c 'print(6*7)'")
     print(r.code, r.stdout)    # 0 42
 

@@ -1,8 +1,8 @@
-# Ragnarök Forge
+# Ragnarök Cloud
 
 Per-second compute and a private memory vault for AI agents, on Robinhood Chain.
 
-- **The Forge**: wrap any command, run it in a locked-down sandbox, pay only for the seconds it ran (USDG), get back a receipt signed by the node that ran it.
+- **The Cloud**: wrap any command, run it in a locked-down sandbox, pay only for the seconds it ran (USDG), get back a receipt signed by the node that ran it.
 - **The Vault**: what your AI apps should know about you, encrypted in your browser. Each app gets its own key and only the halls you allow; every read is logged and folded into hourly Runestones.
 - **$RAGNAROK**: the token, on Pons.
 
@@ -17,27 +17,27 @@ $ ragnarok run --cloud --worker python --budget 2.00 -- python scraper.py
 
 | Piece | Where | Install |
 | --- | --- | --- |
-| CLI + JS SDK + Forge MCP server | `bin/`, `src/` | `npx ragnarok-forge --help` |
-| Python SDK | `packages/python/` | `pip install ragnarok-forge` |
+| CLI + JS SDK + compute MCP server | `bin/`, `src/` | `npx ragnarok-cloud --help` |
+| Python SDK | `packages/python/` | `pip install ragnarok-cloud` |
 | Vault MCP connector | `packages/vault-mcp/` | `npx ragnarok-vault-mcp` |
-| Forge node (sandboxes, ledger, deposits) | `server/`, `deploy/` | `sudo DOMAIN=… bash deploy/install.sh` |
+| Ragnarök node (sandboxes, ledger, deposits) | `server/`, `deploy/` | `sudo DOMAIN=… bash deploy/install.sh` |
 | Deposit vault contract | `contracts/` | deploy from the browser at `/deploy` |
 | Website, vault, docs, fund, legacy, studio | `web/`, `site/` | `cd site && npm ci && node server.mjs` |
 
 Full docs: https://ragnarokcloud.com/docs
 
-## The Forge
+## The Cloud
 
 Your account is an ed25519 key the CLI creates at `~/.ragnarok/node.key`. No sign-up, no API key: every request is signed with that key.
 
 ```sh
-npx ragnarok-forge fund                 # your account id + a link to fund it with USDG
+npx ragnarok-cloud fund                 # your account id + a link to fund it with USDG
 export RAGNAROK_CLOUD=https://api.ragnarokcloud.com
 ragnarok run --worker python --budget 0.05 -- python -c "print(6*7)"
 ragnarok verify <session id>            # any edit to any field breaks the signature
 ```
 
-- **Two modes.** Without a node the command runs on your own machine: seconds are metered and the receipt is signed for real, but no money moves (`settlement: simulated`). With `--cloud` / `RAGNAROK_CLOUD` it runs in a sandbox on a Forge node and pays from your balance there (`settlement: ledger`).
+- **Two modes.** Without a node the command runs on your own machine: seconds are metered and the receipt is signed for real, but no money moves (`settlement: simulated`). With `--cloud` / `RAGNAROK_CLOUD` it runs in a sandbox on a Ragnarök node and pays from your balance there (`settlement: ledger`).
 - **Workers:** `shell` (Alpine 3.20), `python` (3.12), `node` (22), `ubuntu` (24.04). Each session is one container under gVisor, no network, read-only root, writable `/work`, capped memory, CPU and processes.
 - **Billing:** per started second, 0.0004 USDG/s by default, in integers so it never rounds wrong. Opening a session holds the budget; stopping pays the seconds used and returns the rest. When the budget runs out the sandbox is destroyed.
 
@@ -52,20 +52,20 @@ ragnarok verify <session id>            # any edit to any field breaks the signa
 | `ragnarok receipts [--json]` | Receipts on this machine, newest first. |
 | `ragnarok verify <file \| session id>` | Checks a receipt's signature. |
 | `ragnarok whoami` | Your key's id and public key. |
-| `ragnarok mcp` | The Forge as an MCP server (stdio): `forge_run`, `forge_account`, `forge_quote`, `forge_receipts`, `forge_verify`. |
+| `ragnarok mcp` | The Cloud as an MCP server (stdio): `ragnarok_run`, `ragnarok_account`, `ragnarok_quote`, `ragnarok_receipts`, `ragnarok_verify`. |
 
 ### SDKs
 
 ```js
-import ragnarok from "ragnarok-forge";
+import ragnarok from "ragnarok-cloud";
 const s = await ragnarok.open({ worker: "python", budget: "0.25", cloud: "https://api.ragnarokcloud.com" });
 const out = await s.exec("python main.py");   // { code, stdout, stderr }
 const receipt = await s.stop();                // verified, saved under ~/.ragnarok/receipts
 ```
 
 ```python
-from ragnarok_forge import Forge
-with Forge().open("python", budget="0.25") as s:
+from ragnarok_cloud import Cloud
+with Cloud().open("python", budget="0.25") as s:
     print(s.run("python main.py").stdout)
 print(s.receipt["paid"])
 ```
@@ -73,7 +73,7 @@ print(s.receipt["paid"])
 ### MCP
 
 ```json
-{ "mcpServers": { "forge": { "command": "npx", "args": ["-y", "ragnarok-forge", "mcp"], "env": { "RAGNAROK_CLOUD": "https://api.ragnarokcloud.com" } } } }
+{ "mcpServers": { "ragnarok-cloud": { "command": "npx", "args": ["-y", "ragnarok-cloud", "mcp"], "env": { "RAGNAROK_CLOUD": "https://api.ragnarokcloud.com" } } } }
 ```
 
 ### Receipts
@@ -128,7 +128,7 @@ Tools: `search`, `list_halls`, `read_memory`, `recent`, `suggest`, `ask_self`.
 A node runs strangers' code. Give it a server of its own.
 
 ```sh
-git clone https://github.com/ragnarokforge/ragnarok-forge.git && cd ragnarok-forge
+git clone https://github.com/ragnarok-cloud/ragnarok-cloud.git && cd ragnarok-cloud
 sudo DOMAIN=api.example.com bash deploy/install.sh
 sudo -u ragnarok RAGNAROK_DATA=/var/lib/ragnarok node /opt/ragnarok/server/main.js credit 0x… 5.00   # optional manual credit
 ```
