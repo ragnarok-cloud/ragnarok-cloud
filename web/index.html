@@ -815,7 +815,7 @@ html,body{overflow-x:clip}
       <div class="fg-install"><code id="fgCmd">npx ragnarok-cloud run -- echo hello</code><button class="chip sm" id="fgCopy" type="button">Copy</button></div>
       <div class="vrow fg-links"><a class="btn" id="fgGit" target="_blank" rel="noopener">View on GitHub</a><a class="btn ghost" id="fgFund" target="_blank" rel="noopener">Fund your account</a></div>
       <div class="vrow fg-chips"><a class="chip linkchip" id="fgDocs" target="_blank" rel="noopener">Docs</a><a class="chip linkchip" id="fgNpm" target="_blank" rel="noopener">npm</a><a class="chip linkchip" id="fgX" target="_blank" rel="noopener">X</a></div>
-      <p class="note" id="fgNote">The X link opens at launch. Docs and funding work now.</p>
+      <p class="note" id="fgNote"></p>
     </div>
     <div class="fg-code">
       <div class="fg-tabs" role="tablist"><button role="tab" aria-selected="true" data-t="py">Python</button><button role="tab" aria-selected="false" data-t="cli">CLI</button><button role="tab" aria-selected="false" data-t="mcp">MCP</button></div>
@@ -1867,7 +1867,7 @@ io2.observe(T);io2.observe(document.querySelector('.fg-meter'));
 <script>
 (()=>{const $=id=>document.getElementById(id);if(!$('forge'))return;
 /* ===== Forge links: fill these in at launch ===== */
-const FORGE={docs:'/docs',github:'https://github.com/ragnarok-cloud/ragnarok-cloud',npm:'https://www.npmjs.com/package/ragnarok-cloud',x:'',fund:'/fund'};
+const FORGE={docs:'/docs',github:'https://github.com/ragnarok-cloud/ragnarok-cloud',npm:'https://www.npmjs.com/package/ragnarok-cloud',x:'https://x.com/ragnarok_cloud',fund:'/fund'};
 [['fgDocs','docs'],['fgGit','github'],['fgNpm','npm'],['fgX','x'],['fgFund','fund']].forEach(([id,k])=>{const a=$(id);if(!a)return;if(FORGE[k]){a.href=FORGE[k];a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.title='Link opens at launch'}});
 if(Object.values(FORGE).every(Boolean))$('fgNote').remove();
 document.querySelectorAll('[data-fg]').forEach(a=>{const u=FORGE[a.dataset.fg];if(u)a.href=u;else a.remove()});
