@@ -231,11 +231,22 @@ $("#caBtn").onclick = async () => {
   if (!ca) { msg($("#caMsg"), "Paste the 0x… contract address (42 characters).", "err"); return; }
   const btn = $("#caBtn"); btn.disabled = true;
   try {
-    if (!(await ensureWallet())) return;
-    const who = await api("/api/owner/me");
-    if ((who.wallet || "") !== me) { msg($("#caMsg"), "Sign the message in your wallet (free, sends nothing)…"); await signIn(); }
+    // signed in already (30-day session): Enter posts straight away, no wallet needed
+    const who = await api("/api/owner/me").catch(() => ({}));
+    if (!who.wallet) {
+      if (!(await ensureWallet())) return;
+      msg($("#caMsg"), "First time only: sign the message in your wallet (free, sends nothing)…"); await signIn();
+      $("#logout").classList.remove("hide");
+    }
     msg($("#caMsg"), "Checking the CA on Pons and posting it…");
-    const r = await api("/api/owner/ca", { method: "POST", body: { ca } });
+    let r;
+    try { r = await api("/api/owner/ca", { method: "POST", body: { ca } }); }
+    catch (e) {   // session expired or removed: sign in once more, then retry
+      if (e.status !== 401) throw e;
+      if (!(await ensureWallet())) return;
+      msg($("#caMsg"), "Session expired: sign the message in your wallet (free, sends nothing)…"); await signIn();
+      r = await api("/api/owner/ca", { method: "POST", body: { ca } });
+    }
     msg($("#caMsg"), `✓ Live on ragnarokcloud.com: ${esc(r.ca)} ($${esc(r.symbol)})`, "ok");
     $("#caIn").value = ""; $("#logout").classList.remove("hide");
     await load(); await refreshMine();
@@ -308,7 +319,11 @@ $("#connect").onclick = async () => { try { await ensureWallet(); } catch (e) { 
 $("#logout").onclick = async () => { await api("/api/owner/logout", { method: "POST" }).catch(() => {}); $("#logout").classList.add("hide"); msg($("#caMsg"), "Signed out of the panel.", "ok"); };
 (async () => {
   await load();
-  api("/api/owner/me").then((w) => { if (w.wallet) $("#logout").classList.remove("hide"); }).catch(() => {});
+  api("/api/owner/me").then((w) => {
+    if (w.wallet) { $("#logout").classList.remove("hide"); msg($("#caMsg"), `Signed in as ${short(w.wallet)}. Paste a CA and press Enter, no wallet needed.`, "ok"); }
+    else msg($("#caMsg"), "Not signed in. The first Enter connects your owner wallet for one free signature; after that Enter alone posts for 30 days.");
+  }).catch(() => {});
+  $("#caIn").focus();
   const p = providers[0]?.provider || window.ethereum;
   if (p) { try { const a = await p.request({ method: "eth_accounts" }); if (a?.[0]) { eth = p; me = a[0].toLowerCase(); await ensureChain().catch(() => {}); showWallet(); refreshMine(); } } catch {} }
 })();
